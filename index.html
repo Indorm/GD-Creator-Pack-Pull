@@ -584,6 +584,7 @@
   .duel-scale-title{font-weight:900;letter-spacing:2.5px;font-size:12px;color:#fbbf24}
   .duel-scale-title span{display:block;font-size:9px;color:#8492ad;letter-spacing:1.5px;margin-top:2px}
   .duel-scale-labels{display:flex;justify-content:space-between;font-weight:900;font-size:12px;margin-top:2px;padding:0 6px}
+  .duel-scale-labels span{max-width:46%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .duel-scale-note{font-size:10.5px;color:#8492ad;margin-top:2px}
   @media(max-width:820px){.duel-layout{flex-direction:column}.duel-scalecol{width:100%;position:static;order:-1}}
   @media(max-width:760px){.bcard{width:118px;height:176px}.bcard img.bart{height:96px}.duel-empty{width:118px;height:176px}.duel-slot{min-height:184px}}
@@ -1242,7 +1243,7 @@
 
         <div class="duel-board" id="duelPlayerBoard"></div>
         <div class="duel-sidehead">
-          <span class="dname">YOU</span>
+          <span class="dname" id="duelPlayerName">YOU</span>
           <span class="duel-energy" id="duelPlayerEnergy"></span>
           <span style="flex:1"></span>
           <span class="small" id="duelPlayerInfo"></span>
@@ -2900,7 +2901,7 @@ function computePoints(){
 }
 function renderLeaderboard(){
   const p=computePoints();
-  const name = "You";
+  const name = discordDisplayName(state.discord);
   const ownsSecret = state.collection.some(i=>{ const c=CARD_BY_ID[i.cardId]; return c && c.rarity==="Secret"; });
   $("lbSecretChip").style.display = ownsSecret ? "" : "none";
   const ownsExotic = state.collection.some(i=>{ const c=CARD_BY_ID[i.cardId]; return c && c.rarity==="Exotic"; });
@@ -2913,7 +2914,7 @@ function renderLeaderboard(){
   $("lbHoloCount").textContent = p.effectCount;
   $("lbRows").innerHTML =
     '<div class="lb-row you"><span class="lb-rank">1</span>'+
-    '<span class="lb-name">'+esc(name)+'<span class="lb-you-tag">YOU</span></span>'+
+    '<span class="lb-name">'+esc(name)+'</span>'+
     '<span class="lb-pts">'+p.total.toLocaleString()+'</span></div>';
 }
 $("closeLeaderboardBtn").addEventListener("click", closeCollection);
@@ -4150,7 +4151,7 @@ function renderRecentTrades(){
 /* Community pulls = only players who have logged into the game with Discord (plus you).
    With no server yet, that directory is local to this browser, so right now it's just your own pulls. */
 function mergedCommunityFeed(){
-  const mine=(state.pullHistory||[]).map(h=>({player:((state.playerName||"").trim())||"You", cardId:h.cardId, variant:h.variant||null, at:h.pulledAt, mine:true}));
+  const mine=(state.pullHistory||[]).map(h=>({player:discordDisplayName(state.discord), cardId:h.cardId, variant:h.variant||null, at:h.pulledAt, mine:true}));
   return mine.sort((a,b)=>b.at-a.at).slice(0,12);
 }
 function renderCommunityPulls(){
@@ -4778,6 +4779,7 @@ function renderDuel(){
   const pf=$("duelPackFace");
   if(pf && !pf.src){ const srcImg=document.querySelector("#foilFaceWrap img"); if(srcImg) pf.src=srcImg.src; }
   $("duelOppName").textContent=duel.oppName;
+  { const dpn=$("duelPlayerName"); if(dpn) dpn.textContent=discordDisplayName(state.discord); }
   { const oa=$("duelOppAvatar"), want = duel.mode==="bot" ? SCOOBERT_IMG : (duel.oppAvatar||"");
     if(want){ if(oa.dataset.for!==want){ oa.src=want; oa.dataset.for=want; } oa.style.display=""; }
     else oa.style.display="none"; }
@@ -4785,7 +4787,7 @@ function renderDuel(){
   $("duelBotInfo").textContent="Pile: "+duel.bot.deck.length+" · Hand: "+duel.bot.hand.length;
   $("duelPlayerInfo").textContent="Pile: "+duel.player.deck.length+" · Hand: "+duel.player.hand.length;
   $("duelBotHand").innerHTML=duel.bot.hand.map(()=>'<span class="duel-back"><img src="'+packSmileySrc()+'" alt=""></span>').join("");
-  $("duelScaleL").textContent="YOU";
+  $("duelScaleL").textContent=discordDisplayName(state.discord).toUpperCase();
   $("duelScaleR").textContent=duel.oppName.toUpperCase();
   ensureDuelScale();
   const playable = duel.turn==="player" && !duel.over && duel.selected>=0;
