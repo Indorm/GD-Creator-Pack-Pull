@@ -3607,10 +3607,10 @@ const BADGE_DEFS=[
   {id:"business", name:"Business at Work!", icon:"💼", desc:"Complete a trade with another player.", progress:()=>(state.badgeStats.everTrade||(state.recentTrades||[]).some(t=>t.status==="ACCEPTED"))?1:0, target:1, stages:[{name:"Business at Work!",target:1,icon:"business",desc:"Complete a trade with another player."}]},
   {id:"mythtrade",name:"Mythical Trade", icon:"💎", desc:"Get a Mythical or rarer card from a trade.", progress:()=>state.badgeStats.everMythicTrade?1:0, target:1, stages:[{name:"Mythical Trade",target:1,icon:"mythtrade",desc:"Get a Mythical or rarer card from a trade."}]},
   {id:"scoobertbeat",name:":)",        icon:"🐶", desc:"Beat Scoobert in a duel.", progress:()=>state.badgeStats.everBeatScoobert?1:0, target:1, stages:[{name:":)",target:1,icon:"scoobertbeat",desc:"Beat Scoobert in a duel."}]},
-  {id:"duel",    name:"Duelist",     icon:"🏆", desc:"Win duels to climb every stage.", progress:()=>Math.min(state.badgeStats.duelWins||0,15), target:15, stages:[
-    {name:"WINNER!",target:1,icon:"winner",desc:"Win a duel against anyone."},
-    {name:"Medalist",target:5,icon:"medalist",desc:"Win 5 duels against anyone."},
-    {name:"Champion",target:15,icon:"champion",desc:"Win 15 duels against anyone."}]}
+  {id:"duel",    name:"Duelist",     icon:"🏆", desc:"Beat real players in duels to climb every stage. (Scoobert wins don't count here — see the \":)\" badge.)", progress:()=>Math.min(state.badgeStats.duelWins||0,15), target:15, stages:[
+    {name:"WINNER!",target:1,icon:"winner",desc:"Win a duel against a real player."},
+    {name:"Medalist",target:5,icon:"medalist",desc:"Win 5 duels against real players."},
+    {name:"Champion",target:15,icon:"champion",desc:"Win 15 duels against real players."}]}
 ];
 let badgeToastQueue=[];
 let newBadgesTimer=null;
@@ -4634,23 +4634,34 @@ function buildDuelScaleSVG(){
     '<circle cx="110" cy="52" r="6" fill="#f59e0b" stroke="#92400e" stroke-width="1.5"/>'+
   '</svg>';
 }
+function spawnPanOrb(hostId){
+  const host=document.getElementById(hostId); if(!host) return null;
+  const NS="http://www.w3.org/2000/svg";
+  const g=document.createElementNS(NS,"g");
+  const c=document.createElementNS(NS,"circle");
+  c.setAttribute("r","6.2"); c.setAttribute("fill","url(#duelOrbG)"); c.setAttribute("stroke","#0369a1"); c.setAttribute("stroke-width","1.1");
+  const h=document.createElementNS(NS,"circle");
+  h.setAttribute("cx","-2"); h.setAttribute("cy","-2.2"); h.setAttribute("r","1.8"); h.setAttribute("fill","#ffffff"); h.setAttribute("opacity",".85");
+  g.appendChild(c); g.appendChild(h); host.appendChild(g);
+  /* Single-file spawn: dead-center column, fast initial velocity - orbs rain down one at a time in a line. */
+  return {el:g, x:Math.random()*8-4, y:-95-Math.random()*10, vx:Math.random()*24-12, vy:300, r:6.2, asleep:false, overflow:false};
+}
 function syncPanOrbs(side,count,hostId){
   const arr = side==="L" ? scaleSim.orbsL : scaleSim.orbsR;
   const host=document.getElementById(hostId); if(!host) return;
-  const NS="http://www.w3.org/2000/svg";
-  while(arr.length<count){
-    const g=document.createElementNS(NS,"g");
-    const c=document.createElementNS(NS,"circle");
-    c.setAttribute("r","6.2"); c.setAttribute("fill","url(#duelOrbG)"); c.setAttribute("stroke","#0369a1"); c.setAttribute("stroke-width","1.1");
-    const h=document.createElementNS(NS,"circle");
-    h.setAttribute("cx","-2"); h.setAttribute("cy","-2.2"); h.setAttribute("r","1.8"); h.setAttribute("fill","#ffffff"); h.setAttribute("opacity",".85");
-    g.appendChild(c); g.appendChild(h); host.appendChild(g);
-    /* randomized spawn: every orb drops in normally - if the pan is overcrowded, the pile physics knocks an existing orb off (see scaleTick) */
-    arr.push({el:g, x:Math.random()*44-22, y:-80-Math.random()*16, vx:Math.random()*56-28, vy:Math.random()*60, r:6.2, asleep:false, overflow:false});
+  const pendKey=side==="L" ? "pendingL" : "pendingR";
+  const spawnKey=side==="L" ? "spawnL" : "spawnR";
+  const desired=Math.max(0,count);
+  const total=arr.length+(scaleSim[pendKey]||0);
+  if(total<desired){
+    scaleSim[pendKey]=desired-total;
+    const first=spawnPanOrb(hostId);
+    if(first){ arr.push(first); scaleSim[pendKey]--; scaleSim[spawnKey]=performance.now(); }
+  } else if(total>desired){
+    while(arr.length>desired){ const o=arr.pop(); if(o.el.parentNode) o.el.remove(); }
+    scaleSim[pendKey]=Math.max(0, desired-arr.length);
+    arr.forEach(o=>{ o.asleep=false; });
   }
-  const shrunk=arr.length>count;
-  while(arr.length>count){ const o=arr.pop(); if(o.el.parentNode) o.el.remove(); }
-  if(shrunk) arr.forEach(o=>{ o.asleep=false; });
 }
 function syncDuelScaleOrbs(){
   if(!duel||!scaleSim) return;
@@ -4660,7 +4671,7 @@ function syncDuelScaleOrbs(){
 function ensureDuelScale(){
   const host=$("duelScaleSvg"); if(!host) return;
   if(!host.querySelector("svg")) host.innerHTML=buildDuelScaleSVG();
-  if(!scaleSim) scaleSim={angle:0,vel:0,swayL:0,swayLv:0,swayR:0,swayRv:0,orbsL:[],orbsR:[],last:performance.now()};
+  if(!scaleSim) scaleSim={angle:0,vel:0,swayL:0,swayLv:0,swayR:0,swayRv:0,orbsL:[],orbsR:[],pendingL:0,pendingR:0,spawnL:0,spawnR:0,last:performance.now()};
   syncDuelScaleOrbs();
   if(!scaleLoopOn){ scaleLoopOn=true; requestAnimationFrame(scaleTick); }
 }
@@ -4690,10 +4701,15 @@ function scaleTick(now){
     L:[SCALE_PIVOT.x-cos*SCALE_HALF, SCALE_PIVOT.y-sin*SCALE_HALF],
     R:[SCALE_PIVOT.x+cos*SCALE_HALF, SCALE_PIVOT.y+sin*SCALE_HALF]
   };
-  [["L","scalePanL",scaleSim.swayL,scaleSim.orbsL],["R","scalePanR",scaleSim.swayR,scaleSim.orbsR]].forEach(function(cfg){
+  [["L","scalePanL",scaleSim.swayL,scaleSim.orbsL,"scaleOrbsL","pendingL","spawnL"],["R","scalePanR",scaleSim.swayR,scaleSim.orbsR,"scaleOrbsR","pendingR","spawnR"]].forEach(function(cfg){
     const pan=document.getElementById(cfg[1]), e=ends[cfg[0]];
     if(pan) pan.setAttribute("transform","translate("+e[0].toFixed(2)+" "+e[1].toFixed(2)+") rotate("+cfg[2].toFixed(3)+")");
     const arr=cfg[3];
+    /* Queued orbs rain down fast in single file: one new orb every 60ms down the center column. */
+    if((scaleSim[cfg[5]]||0)>0 && now-(scaleSim[cfg[6]]||0)>=60){
+      const orb=spawnPanOrb(cfg[4]);
+      if(orb){ arr.push(orb); scaleSim[cfg[5]]--; scaleSim[cfg[6]]=now; }
+    }
     /* Orb pile physics: gravity, bowl floor, rim walls, circle collisions, sleep when settled */
     const OR=6.2, MIN_D=OR*2*0.96;
     const floorY=function(x){ const t=Math.max(0,Math.min(1,(x+42)/84)); return 38+42*t*(1-t)-5.0; };
@@ -5097,8 +5113,11 @@ function duelEndDuel(winnerKey){
   duel.over=true; duel.winner=winnerKey; duel.turn="over"; duel.selected=-1;
   if(winnerKey==="player"){
     ensureBadgeData();
-    state.badgeStats.everDuelWin=true;
-    state.badgeStats.duelWins=(state.badgeStats.duelWins||0)+1;
+    if(duel.mode==="online"){
+      /* Winner/Duelist badges only count wins against real logged-in players. */
+      state.badgeStats.everDuelWin=true;
+      state.badgeStats.duelWins=(state.badgeStats.duelWins||0)+1;
+    }
     if(duel.mode==="bot") state.badgeStats.everBeatScoobert=true;
     checkBadges();
   }
@@ -5169,7 +5188,7 @@ function duelBotPlay(){
         .sort((x,y)=>b.hand[x].rip-b.hand[y].rip);
       const totalGluRip=gIdx.reduce((s,i)=>s+b.hand[i].rip,0);
       let gi=gIdx.find(i=>b.hand[i].rip>=needed);
-      if(gi===undefined && totalGluRip>=needed) gi=gIdx[0];
+      if(gi===undefined && (totalGluRip>=needed || (b.energy<=1 && target.cost>=3))) gi=gIdx[0];
       if(gi!==undefined && duelBotBestSlot(target)>=0){
         const gc=b.hand[gi]; b.hand.splice(gi,1); b.energy+=gc.rip; ripped=true;
         duelLog(duel.oppName+" rips "+gc.name+" for +"+gc.rip+"⚡ to afford "+target.name+".");
@@ -5219,12 +5238,17 @@ function duelBotPlay(){
 function duelBotChoosePull(){
   const b=duel.bot;
   if(b.hand.length>=6) return;
-  const canPlay=b.hand.some(c=>c.cost<=b.energy);
+  const real=b.hand.filter(c=>c.cardId!=="glungus"&&c.cardId!=="glungus-v1");
+  const canPlayReal=real.some(c=>c.cost<=b.energy);
+  const expensive=real.filter(c=>c.cost>b.energy && (c.cost>=3||c.dmg>=3));
+  const gap=expensive.length ? Math.min.apply(null, expensive.map(c=>c.cost-b.energy)) : Infinity;
   let pullGlungus=false;
-  if(!b.deck.length) pullGlungus=true;
-  else if(b.hand.length<=1) pullGlungus=true;
-  else if(!canPlay && b.hand.length<=3) pullGlungus=true;
-  else if(Math.random()<0.25) pullGlungus=true;
+  if(!b.deck.length) pullGlungus=true;                 /* own deck empty: Glungus Deck is the only option */
+  else if(b.hand.length<=2) pullGlungus=false;          /* running low on hand: draw a real card from his own deck */
+  else if(gap===1) pullGlungus=true;                    /* one Glungus rip enables the better card he wants */
+  else if(!canPlayReal && b.hand.length<=3) pullGlungus=true; /* stuck with only expensive cards: fodder to rip */
+  else if(b.energy<=1 && expensive.length) pullGlungus=true;  /* low energy with big cards waiting: rip fodder */
+  else if(Math.random()<0.15) pullGlungus=true;
   if(pullGlungus){
     const gc=makeGlungusCard();
     b.hand.push(gc);
