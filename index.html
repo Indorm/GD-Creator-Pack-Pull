@@ -5175,6 +5175,9 @@ function duelBotBestSlot(card){
 function duelBotPlay(){
   const b=duel.bot; let guard=0, boardRips=0, handRips=0;
   const value=c=>c.dmg*2+c.hp+c.cost*2+((c.effect&&c.effect!=="spike")?2:0);
+  /* Slightly dumber at NORMAL-card rips only (Glungus rips stay sharp): sometimes he just doesn't spot the board sacrifice. */
+  const forgetBoardRip=Math.random()<0.2;
+  const animateRip=el=>{ if(el){ try{ duelRipAnimation(el); }catch(e){} } };
   while(guard++<20){
     /* Rip a cheap sacrifice to afford a better unaffordable card: Glungus in hand first
        (smallest rip that covers the gap, or several Glungus combined), then sometimes a
@@ -5190,15 +5193,16 @@ function duelBotPlay(){
       let gi=gIdx.find(i=>b.hand[i].rip>=needed);
       if(gi===undefined && (totalGluRip>=needed || (b.energy<=1 && target.cost>=3))) gi=gIdx[0];
       if(gi!==undefined && duelBotBestSlot(target)>=0){
-        const gc=b.hand[gi]; b.hand.splice(gi,1); b.energy+=gc.rip; ripped=true;
+        const gc=b.hand[gi]; animateRip(document.querySelector("#duelGlungusPile .duel-deck-top")); b.hand.splice(gi,1); b.energy+=gc.rip; ripped=true;
         duelLog(duel.oppName+" rips "+gc.name+" for +"+gc.rip+"⚡ to afford "+target.name+".");
         break;
       }
-      if(boardRips<1){
-        const sacs=b.board.map((c,i)=>({c:c,i:i})).filter(x=>x.c && x.c.effect!=="spike" && x.c.cardId!=="funtime-doggie" && x.c.cardId!=="spike" && x.c.rip>=needed && value(target)>=value(x.c)+5)
+      if(boardRips<1 && !forgetBoardRip){
+        const sacs=b.board.map((c,i)=>({c:c,i:i})).filter(x=>x.c && x.c.effect!=="spike" && x.c.cardId!=="funtime-doggie" && x.c.cardId!=="spike" && x.c.rip>=needed && value(target)>=value(x.c)+8)
           .sort((x,y)=>(((y.c.hp<y.c.maxHp)?1:0)-((x.c.hp<x.c.maxHp)?1:0)) || (value(x.c)-value(y.c)));
         if(sacs.length){
           const sc=sacs[0].c, slot=sacs[0].i;
+          animateRip(document.querySelector('#duelBotBoard .duel-slot[data-slot="'+slot+'"] .bcard'));
           b.board[slot]=null; b.energy+=sc.rip; boardRips++; ripped=true;
           duelLog(duel.oppName+" rips "+sc.name+" for +"+sc.rip+"⚡ to afford "+target.name+".");
           break;
@@ -5221,13 +5225,15 @@ function duelBotPlay(){
     if(!b.hand.length) break;
     if(!b.board.includes(null)) break;
     const minCost=Math.min.apply(null,b.hand.map(c=>c.cost));
-    if(b.energy<minCost && handRips<1){
+    if(b.energy<minCost && handRips<1 && Math.random()>=0.2){
       /* Stuck with nothing playable: rip the weakest hand card (never the best card we're saving up for) to bank energy. */
       const bestValue=Math.max.apply(null,b.hand.map(c=>value(c)));
       let ri=-1;
       b.hand.forEach((c,i)=>{ if(value(c)<bestValue && (ri<0 || value(c)<value(b.hand[ri]))) ri=i; });
       if(ri>=0){
-        const rc=b.hand[ri]; b.hand.splice(ri,1); b.energy+=rc.rip; handRips++;
+        const rc=b.hand[ri];
+        animateRip((rc.cardId==="glungus"||rc.cardId==="glungus-v1") ? document.querySelector("#duelGlungusPile .duel-deck-top") : (document.querySelectorAll("#duelBotHand .duel-back")[ri]||document.querySelector("#duelGlungusPile .duel-deck-top")));
+        b.hand.splice(ri,1); b.energy+=rc.rip; handRips++;
         duelLog(duel.oppName+" rips "+rc.name+" for +"+rc.rip+"⚡.");
         continue;
       }
