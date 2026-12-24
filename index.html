@@ -904,12 +904,12 @@
       <label class="fcheck"><input type="checkbox" class="cf-rarity" value="Uncommon"> <span style="color:#22c55e">Uncommon</span> <span class="fcount" data-count-for="Uncommon">0</span></label>
       <label class="fcheck"><input type="checkbox" class="cf-rarity" value="Rare"> <span style="color:#60a5fa">Rare</span> <span class="fcount" data-count-for="Rare">0</span></label>
       <label class="fcheck"><input type="checkbox" class="cf-rarity" value="Legendary"> <span style="color:#f59e0b">Legendary</span> <span class="fcount" data-count-for="Legendary">0</span></label>
-      <label class="fcheck"><input type="checkbox" class="cf-rarity" value="Special"> Special <span class="fcount" data-count-for="Special">0</span></label>
       <label class="fcheck"><input type="checkbox" class="cf-rarity" value="Mythical"> <span style="color:#e879f9">Mythical</span> <span class="fcount" data-count-for="Mythical">0</span></label>
       <label class="fcheck"><input type="checkbox" class="cf-rarity" value="Apex"> <span style="color:#ef4444">Apex</span> <span class="fcount" data-count-for="Apex">0</span></label>
       <label class="fcheck"><input type="checkbox" class="cf-rarity" value="Exotic"> <span class="rainbow-text">Exotic</span> <span class="fcount" data-count-for="Exotic">0</span></label>
       <span class="extra-lab">Extra:</span>
       <label class="fcheck"><input type="checkbox" class="cf-rarity" value="Secret"> Secret <span class="fcount" data-count-for="Secret">0</span></label>
+      <label class="fcheck"><input type="checkbox" class="cf-rarity" value="Special"> Special <span class="fcount" data-count-for="Special">0</span></label>
       <span style="flex-basis:100%;height:0"></span>
       <span class="extra-lab">Effects:</span>
       <label class="fcheck"><input type="checkbox" class="cf-effect" value="Holo"> <span style="color:#22d3ee">Holo</span> <span class="fcount" id="holoCount">0</span></label>
@@ -977,11 +977,11 @@
         <span class="rarity-chip" style="border-color:#22c55e66;color:#86efac"><span class="dot" style="background:#22c55e"></span>Uncommon <b>20</b></span>
         <span class="rarity-chip" style="border-color:#3b82f666;color:#93c5fd"><span class="dot" style="background:#3b82f6"></span>Rare <b>35</b></span>
         <span class="rarity-chip" style="border-color:#f59e0b66;color:#fcd34d"><span class="dot" style="background:#f59e0b"></span>Legendary <b>50</b></span>
-        <span class="rarity-chip" id="lbSpecialChip" style="border-color:#e2e8f088;color:#e2e8f0"><span class="dot" style="background:#e2e8f0"></span>Special <b>75</b></span>
         <span class="rarity-chip" style="border-color:#c026d366;color:#f0abfc"><span class="dot" style="background:#c026d3"></span>Mythical <b>100</b></span>
         <span class="rarity-chip" style="border-color:#ef444466;color:#fca5a5"><span class="dot" style="background:#ef4444"></span>Apex <b>200</b></span>
         <span class="rarity-chip" id="lbSecretChip" style="border-color:#fde04788;color:#fde047"><span class="dot" style="background:#fde047"></span>Secret <b>150</b></span>
         <span class="rarity-chip" id="lbExoticChip" style="border-color:#ec489988;color:#f9a8d4"><span class="dot" style="background:#ec4899"></span>Exotic <b>500</b></span>
+        <span class="rarity-chip" id="lbSpecialChip" style="border-color:#e2e8f088;color:#e2e8f0"><span class="dot" style="background:#e2e8f0"></span>Special <b>75</b></span>
       </div>
 
       <div class="lb-table">
@@ -1533,7 +1533,7 @@ const RARITY_INFO = {
   Apex:      {rank:6, chance:0.2738,color:"#ef4444", pts:200},
   Secret:    {rank:7, chance:0.67,color:"#fde047", pts:150},
   Exotic:    {rank:8, chance:0.0190476,color:"#ec4899", pts:500},
-  Special:   {rank:4.5, chance:1.33,color:"#e2e8f0", pts:75}
+  Special:   {rank:9, chance:1.33,color:"#e2e8f0", pts:75}
 };
 const POOLS = {
   Common: ["Tride","Voxicat","XenderGame","Zobros","Riot","Vortrox","SDslayer","Bimms","Krmal","Funnygame","Viprin","Mulpan","Xaro","Jeyzor","Lemon","Darnoc","TriAxis","Sohn9024","TheRealSalad","Minesap","Zepheron","Galofuf","Lithifusion","Unzor","nikrodox","Waboo","sneze","Presta","Loltad","Sillow","CooperMitchel","AntGam3r","NexusGD","GuitarHeroStyles","Gd Colon","StallionGD","GeoBlitzy","Netermind","Vernosis","TrusTa","JudeLow","Razing717","Lappwv","Mizukii","ItsLuminous","Majin","teminite","Juniper","Voltage"],
@@ -1855,7 +1855,7 @@ function loadState(){
       (st.collection||[]).forEach(inst=>{
         if(inst.variant===undefined){
           const c=CARD_BY_ID[inst.cardId];
-          inst.variant=(c && c.rank>=4.5) ? "Holo" : null;
+          inst.variant=(c && c.rank>=5) ? "Holo" : null;
         }
       });
       return st;
@@ -2225,7 +2225,7 @@ function tearOpenPack(openAll, packElOverride){
       const pityBonus = state.pityPacks>=7 ? (state.pityBonus||0) : 0;
       const luckBoosted = manualSingle && state.indivChain>=3 && i===consumed*3-1;
       const def=pullOne(openAll, pityBonus, luckBoosted?1.4:1);
-      if(def.rank>=4.5){ packHadMythic=true; state.pityPacks=0; state.pityBonus=0; }
+      if(def.rank>=5){ packHadMythic=true; state.pityPacks=0; state.pityBonus=0; }
       else if(state.pityPacks>=7){ state.pityBonus=Math.min(30,(state.pityBonus||0)+1); }
       const isNew=!seen.has(def.id); seen.add(def.id);
       pulls.push({def, isNew, uid:uid(), variant:rollVariant(openAll)});
@@ -2262,7 +2262,7 @@ function tearOpenPack(openAll, packElOverride){
       s.packsOpened+=consumed;
       pulls.forEach(p=>{
         s.pullsTotal++;
-        if(p.def.rank>=4.5) s.mythicOrRarerPulled++;
+        if(p.def.rank>=5) s.mythicOrRarerPulled++;
         if(p.def.rarity==="Legendary") s.legendaryPulled=(s.legendaryPulled||0)+1;
         if(p.def.rarity==="Secret") s.secretPulled=(s.secretPulled||0)+1;
         if(p.variant==="Holo") s.holoPulled++;
@@ -2280,7 +2280,7 @@ function tearOpenPack(openAll, packElOverride){
     if(consumed===1){
       /* Mythical+ cards are queued last in a single pack (rarest finally) */
       pulls.sort((a,b)=>{
-        const am=(a.def.rank>=4.5||a.def.rarity==="Special")?1:0, bm=(b.def.rank>=4.5||b.def.rarity==="Special")?1:0;
+        const am=(a.def.rank>=5||a.def.rarity==="Special")?1:0, bm=(b.def.rank>=5||b.def.rarity==="Special")?1:0;
         if(am!==bm) return am-bm;
         if(am&&bm) return a.def.rank-b.def.rank;
         return 0;
@@ -2406,9 +2406,9 @@ function showReveal(pulls, mode){
             front.appendChild(flag);
           }
         }
-        playSound(card.rank>=6 ? "secret" : card.rank>=4.5 ? "mythical" : card.rank>=4 ? "legendary" : "flip");
+        playSound(card.rank>=6 ? "secret" : card.rank>=5 ? "mythical" : card.rank>=4 ? "legendary" : "flip");
         if(el.classList.contains("spotlit")) clearSpotlight(el);
-        if(currentRevealMode==="multi" && (card.rank>=4.5||card.rarity==="Special")) queueMythicPopup(card, p.variant||null);
+        if(currentRevealMode==="multi" && (card.rank>=5||card.rarity==="Special")) queueMythicPopup(card, p.variant||null);
         /* Badge/quest popups wait until after the relevant card flips (generic ones wait for every card) */
         if(badgeToastQueue.length || questToastQueue.length){
           const allFlipped = revealedCount>=pulls.length;
@@ -2423,7 +2423,7 @@ function showReveal(pulls, mode){
           if(p.variant==="Holo") takeQ("holo");
           if(p.variant==="Xmas Spirit") takeQ("spirit");
           if(p.variant==="Jolly") takeQ("jolly");
-          if(card.rank>=4.5) takeQ("lucky");
+          if(card.rank>=5) takeQ("lucky");
           if(card.rarity==="Legendary") takeQ("legendpull");
           if(card.rarity==="Secret") takeQ("classified");
           if(allFlipped){ flushQuestLabels.push(...questToastQueue.map(q=>q.label)); questToastQueue.length=0; }
@@ -2571,9 +2571,11 @@ function renderRecentPulls(){
 }
 function renderTop10(){
   const wrap=$("top10");
-  /* one entry per unique card (duplicates grouped with an ×N badge), rarest first */
+  /* one entry per unique card (duplicates grouped with an ×N badge), rarest first.
+     Top-10 priority only: Special falls behind Mythical here (it still displays in the Extra groups elsewhere). */
+  const top10Priority=card=>card.rarity==="Special" ? 4.5 : card.rank;
   const top=groupInstances(rarestInstances())
-    .sort((a,b)=> (b.card.rank-a.card.rank) || (b.total-a.total) || (b.newest-a.newest))
+    .sort((a,b)=> (top10Priority(b.card)-top10Priority(a.card)) || (b.total-a.total) || (b.newest-a.newest))
     .slice(0,10);
   if(top.length===0){
     wrap.innerHTML='<div class="empty-state">No cards yet — tear open a pack above!<br><span class="small">Your 10 rarest cards will appear here.</span></div>';
@@ -2751,9 +2753,9 @@ function openCardChances(){
     return '<div class="history-line" style="border-color:#263048;cursor:default;margin-bottom:8px"><span style="width:10px;height:10px;border-radius:50%;flex:none;background:'+e.color+'"></span><span class="history-text"><b>'+name+'</b> <span class="small">(+'+e.boost+'% points)</span></span><span class="history-when">'+e.chance+'% · '+oneInTxt+'</span></div>';
   };
   const totalEffectChance=Math.round(Object.values(EFFECTS).reduce((s,e)=>s+e.chance,0)*10)/10;
-  $("chancesBody").innerHTML=["Common","Uncommon","Rare","Legendary","Special","Mythical","Apex","Exotic"].map(rowFor).join("")
+  $("chancesBody").innerHTML=["Common","Uncommon","Rare","Legendary","Mythical","Apex","Exotic"].map(rowFor).join("")
     +'<div style="font-weight:900;font-size:13px;letter-spacing:1.5px;color:#8b98b5;margin:14px 2px 8px">Extra:</div>'
-    +["Secret"].map(rowFor).join("")
+    +["Secret","Special"].map(rowFor).join("")
     +'<div style="font-weight:900;font-size:13px;letter-spacing:1.5px;color:#8b98b5;margin:14px 2px 8px">Effects:</div>'
     +["Jolly","Xmas","Holo","Xmas Spirit"].map(effectRowFor).join("")
     +'<div class="small" style="margin-top:2px;line-height:1.6">Rolled per card, on top of its rarity — any effect: <b>'+totalEffectChance+'%</b> total (Normal '+(100-totalEffectChance)+'%). With <b>Open All</b>, each effect drops by 1%: Jolly '+Math.round((EFFECTS.Jolly.chance-1)*10)/10+'% · Xmas '+Math.round((EFFECTS.Xmas.chance-1)*10)/10+'% · Holo '+Math.round((EFFECTS.Holo.chance-1)*10)/10+'% · Xmas Spirit '+Math.round((EFFECTS["Xmas Spirit"].chance-1)*10)/10+'%.</div>';
@@ -3377,7 +3379,7 @@ async function initBackendSave(){
           merged.discord=state.discord;
           merged.collection=(merged.collection||[])
             .filter(inst=>CARD_BY_ID[inst.cardId])
-            .map(inst=>({...inst, variant:(inst.variant===undefined ? ((CARD_BY_ID[inst.cardId] && CARD_BY_ID[inst.cardId].rank>=4.5) ? "Holo" : null) : inst.variant)}));
+            .map(inst=>({...inst, variant:(inst.variant===undefined ? ((CARD_BY_ID[inst.cardId] && CARD_BY_ID[inst.cardId].rank>=5) ? "Holo" : null) : inst.variant)}));
           state=merged;
           save();
         }
@@ -3769,7 +3771,7 @@ function generateTraderDeck(name){
   CARDS.forEach(card=>{
     if(rng()<(chanceByRank[card.rank]||.1)){
       let copies=1+(rng()<.3?1:0)+(rng()<.12?1:0);
-      if(card.rank>=6||card.rarity==="Special") copies=1;
+      if(card.rank>=6) copies=1;
       for(let i=0;i<copies;i++){
         instances.push({uid:"sim-"+name+"-"+card.id+"-"+instances.length, cardId:card.id, variant:rollVariantSeeded(rng), pulledAt:Date.now()-Math.floor(rng()*2592000000)});
       }
@@ -4019,7 +4021,7 @@ $("ovConfirmBtn").addEventListener("click", ()=>{
   traderState.wants.clear(); traderState.offers.clear();
   ensureBadgeData();
   state.badgeStats.everTrade=true;
-  if(incoming.some(({card})=>card.rank>=4.5)) state.badgeStats.everMythicTrade=true;
+  if(incoming.some(({card})=>card.rank>=5)) state.badgeStats.everMythicTrade=true;
   recordTrade({dir:"from", name:traderState.name, give:outgoing.length, get:incoming.length, status:"ACCEPTED"});
   checkBadges();
   save();
@@ -4097,7 +4099,7 @@ function acceptReviewedTrade(){
   save();
   ensureBadgeData();
   state.badgeStats.everTrade=true;
-  if(offerCard && offerCard.rank>=4.5) state.badgeStats.everMythicTrade=true;
+  if(offerCard && offerCard.rank>=5) state.badgeStats.everMythicTrade=true;
   recordTrade({dir:"to", name:t.name, give:1, get:1, status:"ACCEPTED"});
   checkBadges();
   closeTradeReview();
