@@ -1320,7 +1320,7 @@
           </ul>
           <h3>Special Cards &amp; Effects</h3>
           <ul>
-            <li><b>Glungus Deck (∞):</b> every pull is a <b>Glungus</b> — 0⚔ / 1♥, costs 0⚡, rips for 1⚡. Rare roll: <b>1 in 30</b> Glungus pulls is <b>V1</b> (Special rarity — “When did he get here?”) who rips for <b>3⚡</b>. Scoobert also chooses each turn between his own deck and the Glungus Deck.</li>
+            <li><b>Glungus Deck (∞):</b> every pull is a <b>Glungus</b> — 0⚔ / 1♥, costs 0⚡, rips for 1⚡. Rare roll: <b>1 in 50</b> Glungus pulls is <b>V1</b> (Special rarity — “When did he get here?”) who rips for <b>3⚡</b>. Scoobert also chooses each turn between his own deck and the Glungus Deck.</li>
             <li><b>Funtime Doggie:</b> costs 2⚡. When played, he fills <b>two empty lanes</b> as two separate 1⚔ / 1♥ copies — but if only one lane is free, he becomes a single 1♥ / 2⚔ copy instead.</li>
             <li>Two cards in each deck have a bonus effect — tap the symbol on any card in-game to see it:
               <b>Splash</b> (also hits adjacent enemies), <b>Wide Attack</b> (front + both diagonals, max 1 damage), <b>Flying</b> (damage goes straight to the scale), <b>Follower</b> (slides in empty spots adjacent to an attacking card), <b>Spike</b> is its own Rare card (one guaranteed in each deck's pile; can't attack, bounces adjacent damage back at the attacker, can't sit next to another Spike).</li>
@@ -4910,7 +4910,7 @@ function duelRipAnimation(el){
   setTimeout(()=>{ if(layer.parentNode) layer.remove(); },620);
 }
 function makeGlungusCard(){
-  if(Math.random()<1/30){
+  if(Math.random()<1/50){
     return {uid:uid(), cardId:"glungus-v1", name:"V1", rarity:"Special", tier:"Special", avatar:GLUNGUS_V1_IMG, color:"#e2e8f0", dmg:0, hp:1, maxHp:1, cost:0, rip:3, effect:null, quote:"When did he get here?"};
   }
   return {uid:uid(), cardId:"glungus", name:"Glungus", rarity:"Glungus", tier:"Common", avatar:GLUNGUS_IMG, color:"#94a3b8", dmg:0, hp:1, maxHp:1, cost:0, rip:1, effect:null};
