@@ -1449,7 +1449,7 @@
         <li>Cards and packs are virtual only. They have no real-world value and cannot be exchanged for money or prizes.</li>
         <li>A Discord login is required to play. You are responsible for your own Discord account and for your browser saves.</li>
         <li>Please don’t cheat, abuse bugs, or misuse other players’ names or accounts.</li>
-        <li>Progress saves via your Discord login and in your browser (on this device). Clearing your browser data, or switching browser/device, may lose your progress — it is not stored on Discord’s servers, and there are no cloud saves or sync.</li>
+        <li>Progress saves via your Discord login and in your browser (on this device). Clearing your browser data, or switching browser/device, may lose your progress — it is not stored on Discord’s servers. If the optional Pack Pull backend is enabled, progress also syncs to that backend under your Discord account.</li>
         <li>Features may change or be removed at any time. If you don’t agree with these terms, please don’t play.</li>
       </ul>
       <p class="small" style="color:#8492ad">Last updated: December 2026</p>
@@ -1472,8 +1472,8 @@
       <p style="margin:8px 0">In short: your game data stays in your browser. Here are the details:</p>
       <ul style="margin:8px 0 8px 18px;line-height:1.8">
         <li><b>Discord login:</b> when you log in, Discord shares your user ID, username, and avatar with this page. We never receive or store your Discord password.</li>
-        <li><b>Stored on your device:</b> progress saves via your Discord login and in your browser — your game progress and the list of players who have logged in on this browser are kept in this browser’s local storage under your Discord account on this device. It is not stored on Discord’s servers and does not sync across browsers/devices.</li>
-        <li><b>No game server:</b> there is no Pack Pull server or cloud account. Your data is not sent to us, and we don’t sell data or run ads/trackers in the game itself.</li>
+        <li><b>Stored on your device:</b> progress saves via your Discord login and in your browser — your game progress and the list of players who have logged in on this browser are kept in this browser’s local storage under your Discord account on this device. It is not stored on Discord’s servers. If the optional Pack Pull backend is enabled, your progress is also sent to and stored on that backend under your Discord account so it can sync across browsers/devices.</li>
+        <li><b>Optional backend:</b> the game can optionally sync progress to a Pack Pull backend (see the `server/` folder) under your Discord account. If it isn’t enabled, your data never leaves your browser. We don’t sell data or run ads/trackers in the game itself.</li>
         <li><b>Third parties:</b> logging in and loading Discord avatars make normal requests to Discord (and its CDN). Creator pictures come from official YouTube channels.</li>
         <li><b>Deleting your data:</b> clear this site’s data in your browser settings to erase your stored login and game progress from this device.</li>
       </ul>
@@ -1516,6 +1516,11 @@
 /* Paste your Discord Application CLIENT ID here (discord.com/developers -> your app -> OAuth2 -> Client ID).
    Leave empty to use the built-in setup guide + local invite tracking. */
 const DISCORD_CLIENT_ID = "1579479276078497886";
+/* Backend (server/ folder): paste your deployed backend URL here, e.g. "https://packpull-backend.onrender.com".
+   Leave empty to run browser-local only (Discord login still works via the implicit flow above). */
+const BACKEND_DEFAULT_BASE = "";
+let backendSyncEnabled=false, backendUser=null, backendSaveTimer=null, serverPlayers=[];
+function backendBase(){ return ((window.PACKPULL_BACKEND_URL||BACKEND_DEFAULT_BASE||"")+"").replace(/\/+$/,""); }
 
 /* ================= DATA ================= */
 const RARITY_INFO = {
@@ -1864,7 +1869,7 @@ function defaultState(){
     badgeStats:{holoUniqueIds:[],dryRarePacks:0,dryLegendaryPacks:0,everLegendary:false,everMythical:false,everSecret:false,everApex:false,everHolo:false,everTrade:false,everMythicTrade:false,everBeatScoobert:false,everDuelWin:false},
     pullHistory:[], soundOn:true, duelDeckIds:null};
 }
-function save(){ try{ localStorage.setItem(SAVE_KEY, JSON.stringify(state)); }catch(e){} }
+function save(){ try{ localStorage.setItem(SAVE_KEY, JSON.stringify(state)); }catch(e){} scheduleBackendSave(); }
 function tickRestock(){
   const now = Date.now(); let changed=false;
   if(state.packs>=MAX_PACKS){ if(state.nextRestockAt < now){ state.nextRestockAt = now+RESTOCK_MS; changed=true; } }
@@ -3271,7 +3276,10 @@ function registerKnownPlayer(u){
 }
 /* Real people only: players who have actually logged into the game with Discord on this browser (local directory - no server exists yet). */
 function searchableKnownPlayers(){
-  return loadKnownPlayers().filter(p=>p && p.id && (!state.discord || p.id!==state.discord.id));
+  const byId=new Map();
+  loadKnownPlayers().forEach(p=>{ if(p && p.id) byId.set(p.id,p); });
+  (serverPlayers||[]).forEach(p=>{ if(p && p.id) byId.set(p.id, Object.assign({}, byId.get(p.id)||{}, p)); });
+  return [...byId.values()].filter(p=>!state.discord || p.id!==state.discord.id);
 }
 function knownPlayerMatches(p, raw){
   const q=(raw||"").trim().replace(/^@+/,"").toLowerCase();
@@ -3317,6 +3325,13 @@ function renderDiscordArea(){
   updateDiscordGate();
 }
 function discordLogin(){
+  const base=backendBase();
+  if(base){
+    try{ const ref=new URLSearchParams(location.search).get("ref"); if(ref) sessionStorage.setItem("discordPendingRef", ref); }catch(_){}
+    const ret=(location.origin && location.origin!=="null") ? (location.origin+location.pathname) : location.href.split('#')[0].split('?')[0];
+    window.location.href=base+"/auth/login?return="+encodeURIComponent(ret);
+    return;
+  }
   if(!DISCORD_CLIENT_ID){ $("discordSetupModal").classList.add("open"); return; }
   try{
     const ref=new URLSearchParams(location.search).get("ref");
@@ -3325,6 +3340,53 @@ function discordLogin(){
   const redirectUri=(location.origin && location.origin!=="null") ? (location.origin+location.pathname) : location.href.split('#')[0].split('?')[0];
   const params=new URLSearchParams({client_id:DISCORD_CLIENT_ID, redirect_uri:redirectUri, response_type:"token", scope:"identify"});
   window.location.href="https://discord.com/oauth2/authorize?"+params.toString();
+}
+function scheduleBackendSave(){
+  if(!backendSyncEnabled || !backendUser) return;
+  clearTimeout(backendSaveTimer);
+  backendSaveTimer=setTimeout(()=>{
+    const base=backendBase(); if(!base) return;
+    fetch(base+"/api/save",{method:"POST", credentials:"include", headers:{"Content-Type":"application/json"}, body:JSON.stringify(state)}).catch(()=>{});
+  },600);
+}
+function refreshAfterBackendLoad(){
+  try{ renderHUD(); renderPackState(); renderTop10(); renderRecentPulls(); renderPullHistory(); renderLeaderboard(); renderQuests(); renderBadges(); renderRecentTrades(); renderCommunityPulls(); renderTradeBoard(); renderCollection(); resetPackUI(); }catch(e){}
+}
+async function initBackendSave(){
+  const base=backendBase(); if(!base) return false;
+  try{
+    const meRes=await fetch(base+"/api/me",{credentials:"include"});
+    if(!meRes.ok) return false;
+    const me=await meRes.json(); const user=me && me.user;
+    if(!user || !user.id) return false;
+    backendUser=user;
+    state.discord={id:user.id, username:user.username, avatar:user.avatar||null};
+    registerKnownPlayer(state.discord);
+    renderDiscordArea();
+    try{
+      const plRes=await fetch(base+"/api/players",{credentials:"include"});
+      if(plRes.ok){ const pj=await plRes.json(); if(pj && Array.isArray(pj.players)) serverPlayers=pj.players; }
+    }catch(e){}
+    try{
+      const saveRes=await fetch(base+"/api/save",{credentials:"include"});
+      if(saveRes.ok){
+        const payload=await saveRes.json();
+        if(payload && payload.exists && payload.save && Array.isArray(payload.save.collection)){
+          const merged=Object.assign(defaultState(), payload.save);
+          merged.discord=state.discord;
+          merged.collection=(merged.collection||[])
+            .filter(inst=>CARD_BY_ID[inst.cardId])
+            .map(inst=>({...inst, variant:(inst.variant===undefined ? ((CARD_BY_ID[inst.cardId] && CARD_BY_ID[inst.cardId].rank>=5) ? "Holo" : null) : inst.variant)}));
+          state=merged;
+          save();
+        }
+      }
+    }catch(e){}
+    backendSyncEnabled=true;
+    refreshAfterBackendLoad();
+    scheduleBackendSave();
+    return true;
+  }catch(e){ return false; }
 }
 $("closeDiscordSetup").addEventListener("click", ()=>$("discordSetupModal").classList.remove("open"));
 $("discordGateLoginBtn").addEventListener("click", discordLogin);
@@ -5306,7 +5368,7 @@ $("duelHowClose").addEventListener("click", ()=>$("duelHowPop").classList.remove
 $("duelHowPop").addEventListener("click", e=>{ if(e.target===$("duelHowPop")) $("duelHowPop").classList.remove("show"); });
 
 /* ================= INIT ================= */
-renderFoilFace(); renderOdds(); renderHUD(); renderTop10(); renderRecentPulls(); renderPackState(); renderLeaderboard(); renderQuests(); renderBadges(); renderPullHistory(); renderRecentTrades(); renderCommunityPulls(); renderTradeBoard(); checkDailyLogin(); checkBadges(); handleDiscordCallback(); renderDiscordArea();
+renderFoilFace(); renderOdds(); renderHUD(); renderTop10(); renderRecentPulls(); renderPackState(); renderLeaderboard(); renderQuests(); renderBadges(); renderPullHistory(); renderRecentTrades(); renderCommunityPulls(); renderTradeBoard(); checkDailyLogin(); checkBadges(); handleDiscordCallback(); renderDiscordArea(); initBackendSave();
 
 tickRestock(); renderHUD();
 </script>
