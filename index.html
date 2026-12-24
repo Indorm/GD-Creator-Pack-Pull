@@ -413,6 +413,8 @@
   .sell-toggle:hover{border-color:#f59e0b;color:#fde68a}
   .sell-toggle.active{background:#f59e0b;color:#1c1206;border-color:#f59e0b}
   .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:#111827;border:2px solid #38bdf8;color:#fff;font-weight:800;padding:13px 20px;border-radius:14px;z-index:500;transition:.35s;max-width:92vw;text-align:center;box-shadow:0 12px 30px #000c}
+  #updateBanner{position:fixed;top:10px;left:50%;transform:translateX(-50%) translateY(-18px);opacity:0;pointer-events:none;background:linear-gradient(90deg,#0ea5e9,#22d3ee,#a855f7);color:#fff;font-weight:900;font-size:13px;padding:9px 18px;border-radius:999px;z-index:600;transition:.35s;max-width:92vw;text-align:center;box-shadow:0 10px 26px #000c}
+  #updateBanner.show{opacity:1;transform:translateX(-50%) translateY(0)}
   .toast.show{transform:translateX(-50%) translateY(0)}
   /* ---- Leaderboard page ---- */
   .lb-wrap{max-width:900px;margin:4px auto 0;text-align:center}
@@ -1509,6 +1511,7 @@
 <div id="spotCone" aria-hidden="true"></div>
 <div id="mythicPopup" aria-hidden="true"><div class="popup-card" id="mythicPopupCard"></div></div>
 
+<div id="updateBanner" role="status">New update available — refreshing and updating automatically…</div>
 <div class="toast" id="toast"></div>
 <div id="newBadgesBar"><div class="new-badges-title">New badges!</div><div id="newBadgesRow"></div></div>
 
@@ -1517,6 +1520,32 @@
 /* Paste your Discord Application CLIENT ID here (discord.com/developers -> your app -> OAuth2 -> Client ID).
    Leave empty to use the built-in setup guide + local invite tracking. */
 const DISCORD_CLIENT_ID = "1579479276078497886";
+/* Game version — bump this AND version.txt on every deploy so open games notice the update,
+   show the top banner, refresh, and update automatically. */
+const GAME_VERSION = "1.24.0";
+let updateCheckStarted=false, updateReloading=false;
+async function checkForGameUpdate(){
+  if(updateReloading) return null;
+  try{
+    const bust=Date.now();
+    const r=await fetch("version.txt?v="+bust,{cache:"no-store",credentials:"omit"});
+    if(!r.ok) return null;
+    const latest=(await r.text()).trim();
+    if(latest && latest!==GAME_VERSION){
+      updateReloading=true;
+      const b=document.getElementById("updateBanner"); if(b) b.classList.add("show");
+      setTimeout(()=>{ try{ localStorage.setItem("gd-seen-version",latest); }catch(e){} location.href=location.href.split("#")[0].split("?")[0]+"?v="+bust; },3500);
+      return latest;
+    }
+    return latest||null;
+  }catch(e){ return null; }
+}
+function startUpdateChecks(){
+  if(updateCheckStarted) return; updateCheckStarted=true;
+  setTimeout(checkForGameUpdate,4000);
+  setInterval(checkForGameUpdate,60000);
+  document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") checkForGameUpdate(); });
+}
 /* Backend (server/ folder): paste your deployed backend URL here, e.g. "https://packpull-backend.onrender.com".
    Leave empty to run browser-local only (Discord login still works via the implicit flow above). */
 const BACKEND_DEFAULT_BASE = "";
@@ -5403,7 +5432,7 @@ $("duelHowClose").addEventListener("click", ()=>$("duelHowPop").classList.remove
 $("duelHowPop").addEventListener("click", e=>{ if(e.target===$("duelHowPop")) $("duelHowPop").classList.remove("show"); });
 
 /* ================= INIT ================= */
-renderFoilFace(); renderOdds(); renderHUD(); renderTop10(); renderRecentPulls(); renderPackState(); renderLeaderboard(); renderQuests(); renderBadges(); renderPullHistory(); renderRecentTrades(); renderCommunityPulls(); renderTradeBoard(); checkDailyLogin(); checkBadges(); handleDiscordCallback(); renderDiscordArea(); initBackendSave();
+renderFoilFace(); renderOdds(); renderHUD(); renderTop10(); renderRecentPulls(); renderPackState(); renderLeaderboard(); renderQuests(); renderBadges(); renderPullHistory(); renderRecentTrades(); renderCommunityPulls(); renderTradeBoard(); checkDailyLogin(); checkBadges(); handleDiscordCallback(); renderDiscordArea(); initBackendSave(); startUpdateChecks();
 
 tickRestock(); renderHUD();
 </script>
