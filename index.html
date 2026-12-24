@@ -542,6 +542,10 @@
   .trade-counter .tc-lab{font-size:10px;font-weight:900;letter-spacing:2px;color:#a5b4fc}
   .trade-counter .tc-val{font-size:19px;font-weight:900}
   .trade-avatar{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:21px;color:#fff;border:2.5px solid #5865F2;flex:none}
+  .player-results{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+  .player-result{display:inline-flex;align-items:center;gap:8px;border:1.5px solid #5865F2;background:#5865F212;color:#e2e8f0;border-radius:999px;padding:8px 14px;font-weight:900;cursor:pointer;font-family:inherit;font-size:13px}
+  .player-result:hover{background:#5865F233}
+  .player-result .small{font-weight:700}
   footer{color:var(--muted);font-size:12.5px;text-align:center;padding:26px 10px;line-height:1.7}
   .reset-btn{background:none;border:none;color:#64748b;text-decoration:underline;font-size:12px}
   .steps{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
@@ -1032,9 +1036,10 @@
       </div>
 
       <div class="trade-search">
-        <input class="trade-input" id="tradeSearchInput" type="text" placeholder="Search a Discord username…" autocomplete="off" maxlength="40">
+        <input class="trade-input" id="tradeSearchInput" type="text" placeholder="Search a nickname or username…" autocomplete="off" maxlength="40">
         <button class="btn-openall" id="tradeSearchBtn">🔍 Search</button>
       </div>
+      <div class="player-results" id="tradePlayerResults"></div>
       <div class="empty-state" id="tradeEmpty" style="margin-top:18px">Only players who have logged into Pack Pull with Discord can be found here. Search a Discord username above to view their deck. 🎁</div>
 
       <div id="tradeBoard" style="display:none">
@@ -1178,6 +1183,14 @@
           <button class="nav-pill" id="duelDeckBtn" style="font-size:15px;padding:14px 22px">🃏 Duel Deck</button>
         </div>
         <div id="duelLobbyMsg" style="margin-top:14px;font-weight:900;color:#fca5a5;min-height:20px"></div>
+        <div id="duelPlayerSearch" style="display:none;text-align:left;max-width:560px;margin:14px auto 0;border:1.5px solid var(--line);border-radius:16px;padding:14px;background:#0b0f18cc">
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <input id="duelPlayerSearchInput" type="text" placeholder="Search logged-in players by nickname or username…" autocomplete="off" maxlength="40" style="flex:1;min-width:200px;box-sizing:border-box;padding:11px 14px;border-radius:10px;border:1.5px solid var(--line);background:#04060b;color:#e2e8f0;font:inherit;font-weight:800">
+            <button class="btn-openall" id="duelPlayerSearchBtn" type="button">🔍 Search</button>
+          </div>
+          <div class="player-results" id="duelPlayerResults"></div>
+          <div class="small" style="margin-top:10px;text-align:center">Only players who have logged into Pack Pull with Discord can be found here.</div>
+        </div>
         <div id="duelDeckBuilder" style="display:none;text-align:left;margin-top:18px;border:1.5px solid var(--line);border-radius:16px;padding:16px;background:#0b0f18cc">
           <div style="display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap">
             <div style="flex:1;min-width:220px">
@@ -3192,11 +3205,33 @@ const KNOWN_PLAYERS_KEY="gd-known-players-v1";
 function loadKnownPlayers(){
   try{ const p=JSON.parse(localStorage.getItem(KNOWN_PLAYERS_KEY)||"[]"); return Array.isArray(p)?p:[]; }catch(e){ return []; }
 }
+function discordDisplayName(u){
+  if(!u) return "Player";
+  return u.nickname || u.global_name || u.username || "Player";
+}
 function registerKnownPlayer(u){
   if(!u || !u.id) return;
   const list=loadKnownPlayers().filter(p=>p.id!==u.id);
-  list.push({id:u.id, username:u.username, avatar:u.avatar||null, lastLogin:Date.now()});
+  list.push({id:u.id, username:u.username, nickname:discordDisplayName(u), avatar:u.avatar||null, lastLogin:Date.now()});
   try{ localStorage.setItem(KNOWN_PLAYERS_KEY, JSON.stringify(list)); }catch(e){}
+}
+/* Real people only: players who have actually logged into the game with Discord on this browser (local directory - no server exists yet). */
+function searchableKnownPlayers(){
+  return loadKnownPlayers().filter(p=>p && p.id && (!state.discord || p.id!==state.discord.id));
+}
+function knownPlayerMatches(p, raw){
+  const q=(raw||"").trim().replace(/^@+/,"").toLowerCase();
+  if(!q) return true;
+  return String(p.username||"").toLowerCase().includes(q)
+      || discordDisplayName(p).toLowerCase().includes(q)
+      || String(p.id||"").toLowerCase().includes(q.replace(/^#/,""));
+}
+function matchingKnownPlayers(raw){
+  return searchableKnownPlayers().filter(p=>knownPlayerMatches(p,raw))
+    .sort((a,b)=>discordDisplayName(a).localeCompare(discordDisplayName(b)));
+}
+function playerResultButtonsHTML(list){
+  return list.map(p=>'<button type="button" class="player-result" data-player-id="'+esc(p.id)+'">'+esc(discordDisplayName(p))+' <span class="small">@'+esc(p.username||"")+'</span></button>').join("");
 }
 function updateDiscordGate(){
   const ov=$("discordGateOverlay"); if(!ov) return;
@@ -3214,8 +3249,7 @@ function renderDiscordArea(){
   const u=state.discord;
   if(u && u.id){
     registerKnownPlayer(u);
-    el.innerHTML='<button class="nav-pill" id="discordUserBtn" title="Logged in with Discord — click to log out"><img src="'+discordAvatarUrl(u)+'" alt="" style="width:30px;height:30px;border-radius:50%;object-fit:cover"> '+esc(u.username)+'</button>';
-    $("discordUserBtn").addEventListener("click", ()=>{ state.discord=null; save(); renderDiscordArea(); renderLeaderboard(); toast("Logged out of Discord."); });
+    el.innerHTML='<span class="nav-pill" title="Logged in with Discord as '+esc(u.username||"")+'"><img src="'+discordAvatarUrl(u)+'" alt="" style="width:30px;height:30px;border-radius:50%;object-fit:cover"> '+esc(discordDisplayName(u))+'</span>';
   } else {
     el.innerHTML='<button class="nav-pill discord-login" id="discordLoginBtn">Login with Discord</button>';
     $("discordLoginBtn").addEventListener("click", discordLogin);
@@ -3243,7 +3277,7 @@ async function handleDiscordCallback(){
     const r=await fetch("https://discord.com/api/users/@me",{headers:{Authorization:"Bearer "+token}});
     const user=await r.json();
     if(!user || !user.id) return;
-    state.discord={id:user.id, username:user.username, avatar:user.avatar||null};
+    state.discord={id:user.id, username:user.username, nickname:user.global_name||user.username, avatar:user.avatar||null};
     save();
     renderDiscordArea();
     toast("✅ Logged in as "+user.username+"!");
@@ -3641,30 +3675,51 @@ function lowestCopy(instances, card){
 function tradeSortBest(a,b){
   return (b.card.rank-a.card.rank)||(b.total-a.total)||a.card.name.localeCompare(b.card.name);
 }
-function loadTrader(raw){
-  const name=(raw||"").trim().replace(/^@+/,"");
-  if(!name){ toast("Enter a Discord username to search."); return; }
-  if(!/^[A-Za-z0-9_.]{2,32}$/.test(name)){ toast("That doesn't look like a Discord username (2–32 letters, numbers, _ or .)."); return; }
-  if(state.discord && name.toLowerCase()===String(state.discord.username||"").toLowerCase()){ toast("That's you — pick another player to trade with."); return; }
-  if(name.toLowerCase()===((state.playerName||"").trim().toLowerCase())){ toast("That's you — pick another player to trade with."); return; }
-  /* Only players who have logged into the game with Discord are searchable.
-     With no server yet, that directory is local to this browser — so right now it only ever contains accounts that logged in here. */
-  const found=loadKnownPlayers().find(p=>String(p.username||"").toLowerCase()===name.toLowerCase());
-  if(!found){
-    traderState=null;
-    $("tradeEmpty").innerHTML="<b>No logged-in player found.</b><br>Only players who have logged into Pack Pull with Discord appear here — there's no server directory yet, so other players won't show up until accounts are stored server-side.";
-    renderTradeBoard();
-    toast("No player with that username has logged into the game.");
-    return;
-  }
-  traderState={name:found.username, discordId:found.id, deck:generateTraderDeck(found.id), wants:new Set(), offers:new Set()};
+function loadTraderPlayer(found){
+  if(!found) return;
+  traderState={name:discordDisplayName(found), displayName:discordDisplayName(found), username:found.username||"", discordId:found.id, deck:generateTraderDeck(found.id), wants:new Set(), offers:new Set()};
   resetTradeFilters();
   renderTradeBoard();
+}
+function renderTradePlayerResults(){
+  const wrap=$("tradePlayerResults"); if(!wrap) return;
+  const q=($("tradeSearchInput")||{}).value||"";
+  if(!q.trim()){ wrap.innerHTML=""; return; }
+  const list=matchingKnownPlayers(q);
+  wrap.innerHTML=list.length ? playerResultButtonsHTML(list)
+    : '<div class="small" style="text-align:center;margin-top:10px">No logged-in players match “'+esc(q.trim())+'”.</div>';
+  wrap.querySelectorAll("[data-player-id]").forEach(btn=>btn.addEventListener("click",()=>{
+    const p=searchableKnownPlayers().find(x=>x.id===btn.dataset.playerId);
+    if(p) loadTraderPlayer(p);
+  }));
+}
+function loadTrader(raw){
+  const name=(raw||"").trim().replace(/^@+/,"");
+  if(!name){ toast("Type part of a logged-in player's nickname or username to search."); renderTradePlayerResults(); return; }
+  /* Only real players who have logged into the game with Discord are searchable (matched by
+     nickname, username, or Discord ID). Partial spellings show the matching players below. */
+  const known=searchableKnownPlayers();
+  const lower=name.toLowerCase();
+  const found=known.find(p=>String(p.username||"").toLowerCase()===lower || discordDisplayName(p).toLowerCase()===lower || String(p.id||"").toLowerCase()===lower.replace(/^#/,""));
+  if(!found){
+    renderTradePlayerResults();
+    const matches=matchingKnownPlayers(name);
+    if(matches.length){ toast(matches.length===1 ? "One logged-in player matches — tap them below." : matches.length+" logged-in players match that spelling — tap one below."); }
+    else {
+      traderState=null;
+      $("tradeEmpty").innerHTML="<b>No logged-in player matches “"+esc(name)+"”.</b><br>Only players who have logged into Pack Pull with Discord appear here — there's no server directory yet, so other players won't show up until accounts are stored server-side.";
+      renderTradeBoard();
+      toast("No logged-in player matches that spelling.");
+    }
+    return;
+  }
+  loadTraderPlayer(found);
 }
 const TRADE_EMPTY_HTML='Only players who have logged into Pack Pull with Discord can be found here. Search a Discord username above to view their deck. 🎁';
 function resetTradeHome(){
   traderState=null;
   const inp=$("tradeSearchInput"); if(inp) inp.value="";
+  const tw=$("tradePlayerResults"); if(tw) tw.innerHTML="";
   resetTradeFilters();
   $("tradeEmpty").innerHTML=TRADE_EMPTY_HTML;
   renderTradeBoard();
@@ -3711,7 +3766,8 @@ function renderTradeBoard(){
   if(!traderState){ board.style.display="none"; empty.style.display=""; return; }
   empty.style.display="none"; board.style.display="block";
   const name=traderState.name;
-  $("tradePlayerName").textContent="@"+name;
+  const display=traderState.displayName||name;
+  $("tradePlayerName").textContent=display;
   const palette=["#5865F2","#a855f7","#22c55e","#f59e0b","#ef4444","#06b6d4"];
   let seed=0; for(const ch of name) seed+=ch.charCodeAt(0);
   const av=$("tradeAvatar");
@@ -3723,8 +3779,8 @@ function renderTradeBoard(){
   const myIds=new Set(yourGroups.map(g=>g.card.id));
   const theirShown=applyTradePanelFilter(theirGroups,"get",partnerIds,myIds);
   const yourShown=applyTradePanelFilter(yourGroups,"give",partnerIds,myIds);
-  const gtEl=$("getTitle"); if(gtEl) gtEl.textContent="You get from "+name;
-  const glEl=$("givePartnerLacksLab"); if(glEl) glEl.textContent=name+" doesn't have it";
+  const gtEl=$("getTitle"); if(gtEl) gtEl.textContent="You get from "+display;
+  const glEl=$("givePartnerLacksLab"); if(glEl) glEl.textContent=display+" doesn't have it";
   $("tradePlayerStats").textContent=theirGroups.length+" unique cards · "+traderState.deck.length+" copies";
   $("tradeDeckValue").innerHTML="Deck value<br><b style='color:#fbbf24;font-size:17px'>"+traderState.deck.reduce((s,i)=>{const c=CARD_BY_ID[i.cardId]; return s+(c?effectivePts(c,i.variant||null):0);},0).toLocaleString()+" pts</b>";
   $("theirDeck").innerHTML=theirGroups.length?(theirShown.length?theirShown.map(g=>tradeCardHTML(g, lowestCopy(g.instances,g.card), traderState.wants.has(g.card.id))).join(""):'<div class="empty-state" style="grid-column:1/-1">No cards match these filters.</div>'):'<div class="empty-state" style="grid-column:1/-1">Their deck is empty.</div>';
@@ -3777,6 +3833,7 @@ $("closeTradingBtn").addEventListener("click", closeCollection);
 $("tradeSearchBtn").addEventListener("click", ()=>loadTrader($("tradeSearchInput").value));
 document.querySelectorAll(".trade-filter-ctl").forEach(el=>{ el.addEventListener("input",renderTradeBoard); el.addEventListener("change",renderTradeBoard); });
 $("tradeSearchInput").addEventListener("keydown", e=>{ if(e.key==="Enter") loadTrader($("tradeSearchInput").value); });
+$("tradeSearchInput").addEventListener("input", renderTradePlayerResults);
 $("clearTradeBtn").addEventListener("click", ()=>{
   if(!traderState) return;
   traderState.wants.clear(); traderState.offers.clear();
@@ -3850,29 +3907,8 @@ function recordTrade(t){
   state.recentTrades=state.recentTrades.slice(0,12);
   save(); renderRecentTrades();
 }
-/* Incoming trade requests: generated from logged-in players (local directory until a server exists) */
-function ensureIncomingTradeRequest(){
-  state.incomingTrades=state.incomingTrades||[];
-  if(state.incomingTrades.length || !state.collection.length) return false;
-  const known=loadKnownPlayers().filter(p=>!state.discord || p.id!==state.discord.id);
-  if(!known.length) return false;
-  const partner=known[Math.floor(Math.random()*known.length)];
-  const deck=generateTraderDeck(partner.id);
-  if(!deck.length) return false;
-  const offerInst=deck[Math.floor(Math.random()*deck.length)];
-  const offerCard=CARD_BY_ID[offerInst.cardId]; if(!offerCard) return false;
-  const offerPts=effectivePts(offerCard,offerInst.variant||null);
-  let best=null, bestDiff=Infinity;
-  groupInstances(state.collection).forEach(g=>{
-    const c=lowestCopy(g.allCopies,g.card); if(!c) return;
-    const diff=Math.abs(effectivePts(g.card,c.variant||null)-offerPts);
-    if(diff<bestDiff){ bestDiff=diff; best=g.card; }
-  });
-  if(!best) return false;
-  state.incomingTrades.push({id:uid(), name:partner.username, discordId:partner.id, offerCardId:offerCard.id, offerVariant:offerInst.variant||null, wantCardId:best.id, at:Date.now()});
-  save();
-  return true;
-}
+/* Incoming trade requests are never generated automatically (that would be bots inventing requests).
+   Trades only happen when the player searches a real logged-in player and starts the trade themselves. */
 function giveStatusPill(card, copy){
   const owned=state.collection.filter(i=>i.cardId===card.id);
   const holoOwned=owned.filter(i=>i.variant==="Holo").length;
@@ -3958,8 +3994,8 @@ $("trRejectBtn").addEventListener("click", rejectReviewedTrade);
 $("tradeReviewOverlay").addEventListener("click", e=>{ if(e.target===$("tradeReviewOverlay")) closeTradeReview(); });
 function renderRecentTrades(){
   const wrap=$("recentTrades"); if(!wrap) return;
-  ensureIncomingTradeRequest();
-  const pending=(state.incomingTrades||[]).slice().sort((a,b)=>b.at-a.at);
+  if((state.incomingTrades||[]).length){ state.incomingTrades=[]; save(); }
+  const pending=[];
   const list=(state.recentTrades||[]).slice(0,6);
   let html=list.map(t=>{
     const accepted=t.status==="ACCEPTED";
@@ -5114,28 +5150,40 @@ function duelForfeit(){
   duelSetStatus("You forfeited the match");
   toast("You forfeited the match");
 }
-function duelSearchPlayer(){
-  if(duelSearching) return;
+function renderDuelPlayerResults(){
+  const wrap=$("duelPlayerResults"); if(!wrap) return;
+  const q=($("duelPlayerSearchInput")||{}).value||"";
+  const list=matchingKnownPlayers(q);
+  wrap.innerHTML=list.length ? playerResultButtonsHTML(list)
+    : '<div class="small" style="padding:8px 2px">No logged-in players'+(q.trim()?' match “'+esc(q.trim())+'”':" yet")+'.</div>';
+  wrap.querySelectorAll("[data-player-id]").forEach(btn=>btn.addEventListener("click",()=>{
+    const p=searchableKnownPlayers().find(x=>x.id===btn.dataset.playerId);
+    if(p) duelStartWithPlayer(p);
+  }));
+}
+function duelStartWithPlayer(p){
+  if(!p || duelSearching) return;
   duelSearching=true;
   $("duelLobby").style.display="none";
   $("duelSearchingBox").style.display="block";
+  const label=$("duelSearchingBox").querySelector(".duel-searching");
+  if(label) label.textContent="🔍 Connecting to "+discordDisplayName(p)+"…";
   duelTimers.push(setTimeout(()=>{
     duelSearching=false;
-    let opp=null;
-    try{
-      const known=loadKnownPlayers().filter(p=>!state.discord || p.id!==state.discord.id);
-      if(known.length) opp=known[Math.floor(Math.random()*known.length)];
-    }catch(e){}
-    if(!opp){
-      $("duelSearchingBox").style.display="none"; $("duelLobby").style.display="";
-      toast("No opponents found — no other logged-in players yet. Try the Bot!");
-      return;
-    }
-    startDuel("online", opp.username, discordAvatarUrl(opp));
-  },2600+Math.random()*1400));
+    if(label) label.textContent="🔍 Searching for an opponent…";
+    startDuel("online", discordDisplayName(p), discordAvatarUrl(p));
+  },900));
+}
+function duelSearchPlayer(){
+  const panel=$("duelPlayerSearch"); if(!panel) return;
+  const show=panel.style.display==="none";
+  panel.style.display=show?"":"none";
+  if(show){ renderDuelPlayerResults(); const inp=$("duelPlayerSearchInput"); if(inp) inp.focus(); }
 }
 function duelCancelSearch(){
   clearDuelTimers(); duelSearching=false;
+  const label=$("duelSearchingBox").querySelector(".duel-searching");
+  if(label) label.textContent="🔍 Searching for an opponent…";
   $("duelSearchingBox").style.display="none"; $("duelLobby").style.display="";
 }
 function openDuel(){
@@ -5166,6 +5214,16 @@ $("duelDeckAutofillBtn").addEventListener("click", ()=>{ setDuelDeckIds(fillDuel
 $("duelDeckSearch").addEventListener("input", renderDuelDeckBuilder);
 { const ba=$("duelBotBtnAvatar"); if(ba) ba.src=SCOOBERT_IMG; const oa=$("duelOppAvatar"); if(oa) oa.src=SCOOBERT_IMG; }
 $("duelSearchBtn").addEventListener("click", duelSearchPlayer);
+$("duelPlayerSearchInput").addEventListener("input", renderDuelPlayerResults);
+$("duelPlayerSearchBtn").addEventListener("click", ()=>{
+  const q=$("duelPlayerSearchInput").value.trim().replace(/^@+/,"").toLowerCase();
+  const list=matchingKnownPlayers(q);
+  const exact=list.find(p=>String(p.username||"").toLowerCase()===q || discordDisplayName(p).toLowerCase()===q || String(p.id||"").toLowerCase()===q.replace(/^#/,""));
+  if(exact) duelStartWithPlayer(exact);
+  else if(list.length===1) duelStartWithPlayer(list[0]);
+  else renderDuelPlayerResults();
+});
+$("duelPlayerSearchInput").addEventListener("keydown", e=>{ if(e.key==="Enter") $("duelPlayerSearchBtn").click(); });
 $("duelCancelSearchBtn").addEventListener("click", duelCancelSearch);
 $("duelEndTurnBtn").addEventListener("click", duelEndPlayerTurn);
 $("duelDeckPile").addEventListener("click", ()=>duelPlayerDraw("deck"));
