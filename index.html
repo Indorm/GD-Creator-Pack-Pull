@@ -5021,6 +5021,7 @@ async function duelAttackPhase(attKey){
     const c=a.c, i=a.i;
     if(atk.board[i]!==c || duel.over) continue;
     if(c.effect==="spike") continue;
+    if(c.cardId==="glungus"||c.cardId==="glungus-v1") continue; /* Glungus deals no damage and does not attack (no lunge animation) */
     if(c.effect==="splash"||c.effect==="wide") duelLungeNeighbors(attKey,i);
     await duelLunge(attKey,i,false);
     if(atk.board[i]!==c || duel.over) continue;
