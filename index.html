@@ -862,7 +862,8 @@
 
 <footer id="siteFooter">
   Fan-made pack-opening game. Not affiliated with RobTop Games. Creator profile pictures are from their official YouTube channels; Indorm (Secret) uses Pandemonium from Roblox Pressure.<br>
-  Progress auto-saves in your browser. <button class="reset-btn" id="resetBtn">Reset all progress</button>
+  Progress auto-saves in your browser. <button class="reset-btn" id="resetBtn">Reset all progress</button><br>
+  <a href="#" data-open-terms style="color:#93c5fd;font-weight:800">Terms of Service</a> · <a href="#" data-open-privacy style="color:#93c5fd;font-weight:800">Privacy Policy</a>
 </footer>
 
 <!-- ============ COLLECTION MODAL ============ -->
@@ -1426,6 +1427,58 @@
     <div class="small" style="font-size:15px;line-height:1.65;color:#c7d0e4;max-width:430px">This is a required step — log in with Discord below, approve access, and then you’ll be able to join the game.</div>
     <button id="discordGateLoginBtn" class="packs-open-btn" style="background:#5865F2;margin-top:22px;font-size:16px;padding:14px 34px">Log in with Discord</button>
     <div class="small" style="margin-top:16px">No Discord account? <a href="https://discord.com/register" target="_blank" rel="noopener" style="color:#93c5fd;font-weight:800">Create one for free</a></div>
+    <div class="small" style="margin-top:12px"><a href="#" data-open-terms style="color:#93c5fd;font-weight:800">Terms of Service</a> · <a href="#" data-open-privacy style="color:#93c5fd;font-weight:800">Privacy Policy</a></div>
+  </div>
+</div>
+
+<!-- ============ TERMS OF SERVICE ============ -->
+<div class="overlay" id="termsOverlay" style="z-index:400">
+  <div class="modal" style="max-width:640px">
+    <div class="modal-head">
+      <div>
+        <div class="coll-eyebrow">PACK PULL</div>
+        <div class="coll-title" style="font-size:26px">Terms of Service</div>
+      </div>
+      <div style="flex:1"></div>
+      <button class="nav-pill" data-close-legal>✕ Close</button>
+    </div>
+    <div class="small" style="font-size:14px;line-height:1.7;color:#c7d0e4">
+      <p style="margin:8px 0">By playing Pack Pull, you agree to these simple terms:</p>
+      <ul style="margin:8px 0 8px 18px;line-height:1.8">
+        <li>Pack Pull is a fan-made game. It is not affiliated with RobTop Games, Discord, or YouTube.</li>
+        <li>Cards and packs are virtual only. They have no real-world value and cannot be exchanged for money or prizes.</li>
+        <li>A Discord login is required to play. You are responsible for your own Discord account and for your browser saves.</li>
+        <li>Please don’t cheat, abuse bugs, or misuse other players’ names or accounts.</li>
+        <li>Progress is saved in your browser only. Clearing your browser data, or switching browser/device, may lose your progress — there are no cloud saves.</li>
+        <li>Features may change or be removed at any time. If you don’t agree with these terms, please don’t play.</li>
+      </ul>
+      <p class="small" style="color:#8492ad">Last updated: December 2026</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PRIVACY POLICY ============ -->
+<div class="overlay" id="privacyOverlay" style="z-index:400">
+  <div class="modal" style="max-width:640px">
+    <div class="modal-head">
+      <div>
+        <div class="coll-eyebrow">PACK PULL</div>
+        <div class="coll-title" style="font-size:26px">Privacy Policy</div>
+      </div>
+      <div style="flex:1"></div>
+      <button class="nav-pill" data-close-legal>✕ Close</button>
+    </div>
+    <div class="small" style="font-size:14px;line-height:1.7;color:#c7d0e4">
+      <p style="margin:8px 0">In short: your game data stays in your browser. Here are the details:</p>
+      <ul style="margin:8px 0 8px 18px;line-height:1.8">
+        <li><b>Discord login:</b> when you log in, Discord shares your user ID, username, and avatar with this page. We never receive or store your Discord password.</li>
+        <li><b>Stored on your device:</b> your game progress and the list of players who have logged in on this browser are kept in your browser’s local storage.</li>
+        <li><b>No game server:</b> there is no Pack Pull server or cloud account. Your data is not sent to us, and we don’t sell data or run ads/trackers in the game itself.</li>
+        <li><b>Third parties:</b> logging in and loading Discord avatars make normal requests to Discord (and its CDN). Creator pictures come from official YouTube channels.</li>
+        <li><b>Deleting your data:</b> clear this site’s data in your browser settings to erase your stored login and game progress from this device.</li>
+      </ul>
+      <p class="small" style="color:#8492ad">Last updated: December 2026</p>
+    </div>
   </div>
 </div>
 
@@ -3206,13 +3259,14 @@ function loadKnownPlayers(){
   try{ const p=JSON.parse(localStorage.getItem(KNOWN_PLAYERS_KEY)||"[]"); return Array.isArray(p)?p:[]; }catch(e){ return []; }
 }
 function discordDisplayName(u){
+  /* Show the player's Discord username (their handle/nickname), NOT their full global display name. */
   if(!u) return "Player";
-  return u.nickname || u.global_name || u.username || "Player";
+  return u.username || "Player";
 }
 function registerKnownPlayer(u){
   if(!u || !u.id) return;
   const list=loadKnownPlayers().filter(p=>p.id!==u.id);
-  list.push({id:u.id, username:u.username, nickname:discordDisplayName(u), avatar:u.avatar||null, lastLogin:Date.now()});
+  list.push({id:u.id, username:u.username, avatar:u.avatar||null, lastLogin:Date.now()});
   try{ localStorage.setItem(KNOWN_PLAYERS_KEY, JSON.stringify(list)); }catch(e){}
 }
 /* Real people only: players who have actually logged into the game with Discord on this browser (local directory - no server exists yet). */
@@ -3231,7 +3285,11 @@ function matchingKnownPlayers(raw){
     .sort((a,b)=>discordDisplayName(a).localeCompare(discordDisplayName(b)));
 }
 function playerResultButtonsHTML(list){
-  return list.map(p=>'<button type="button" class="player-result" data-player-id="'+esc(p.id)+'">'+esc(discordDisplayName(p))+' <span class="small">@'+esc(p.username||"")+'</span></button>').join("");
+  return list.map(p=>{
+    const dn=discordDisplayName(p);
+    const secondary=(p.username && p.username!==dn) ? ' <span class="small">@'+esc(p.username)+'</span>' : "";
+    return '<button type="button" class="player-result" data-player-id="'+esc(p.id)+'">'+esc(dn)+secondary+'</button>';
+  }).join("");
 }
 function updateDiscordGate(){
   const ov=$("discordGateOverlay"); if(!ov) return;
@@ -3249,7 +3307,9 @@ function renderDiscordArea(){
   const u=state.discord;
   if(u && u.id){
     registerKnownPlayer(u);
-    el.innerHTML='<span class="nav-pill" title="Logged in with Discord as '+esc(u.username||"")+'"><img src="'+discordAvatarUrl(u)+'" alt="" style="width:30px;height:30px;border-radius:50%;object-fit:cover"> '+esc(discordDisplayName(u))+'</span>';
+    el.innerHTML='<span class="nav-pill" style="cursor:default" title="Logged in with Discord as '+esc(u.username||"")+'"><img src="'+discordAvatarUrl(u)+'" alt="" style="width:30px;height:30px;border-radius:50%;object-fit:cover"> '+esc(discordDisplayName(u))+'</span>';
+    const profileEl=el.firstElementChild;
+    if(profileEl) profileEl.addEventListener("click", e=>{ e.preventDefault(); e.stopPropagation(); });
   } else {
     el.innerHTML='<button class="nav-pill discord-login" id="discordLoginBtn">Login with Discord</button>';
     $("discordLoginBtn").addEventListener("click", discordLogin);
@@ -3268,6 +3328,11 @@ function discordLogin(){
 }
 $("closeDiscordSetup").addEventListener("click", ()=>$("discordSetupModal").classList.remove("open"));
 $("discordGateLoginBtn").addEventListener("click", discordLogin);
+document.querySelectorAll("[data-open-terms]").forEach(a=>a.addEventListener("click", e=>{ e.preventDefault(); $("termsOverlay").classList.add("open"); }));
+document.querySelectorAll("[data-open-privacy]").forEach(a=>a.addEventListener("click", e=>{ e.preventDefault(); $("privacyOverlay").classList.add("open"); }));
+document.querySelectorAll("[data-close-legal]").forEach(b=>b.addEventListener("click", ()=>{ $("termsOverlay").classList.remove("open"); $("privacyOverlay").classList.remove("open"); }));
+$("termsOverlay").addEventListener("click", e=>{ if(e.target===$("termsOverlay")) $("termsOverlay").classList.remove("open"); });
+$("privacyOverlay").addEventListener("click", e=>{ if(e.target===$("privacyOverlay")) $("privacyOverlay").classList.remove("open"); });
 async function handleDiscordCallback(){
   let token=null;
   try{ token=new URLSearchParams(location.hash.slice(1)).get("access_token"); }catch(_){}
@@ -3277,7 +3342,7 @@ async function handleDiscordCallback(){
     const r=await fetch("https://discord.com/api/users/@me",{headers:{Authorization:"Bearer "+token}});
     const user=await r.json();
     if(!user || !user.id) return;
-    state.discord={id:user.id, username:user.username, nickname:user.global_name||user.username, avatar:user.avatar||null};
+    state.discord={id:user.id, username:user.username, avatar:user.avatar||null};
     save();
     renderDiscordArea();
     toast("✅ Logged in as "+user.username+"!");
