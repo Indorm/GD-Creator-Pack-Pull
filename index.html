@@ -292,6 +292,7 @@
   .art-pts .rate{display:block;font-size:9px;color:#65748f;font-weight:700;margin-top:1px}
   /* ---- pull effects: Holo / Jolly / Xmas / Xmas Spirit ---- */
   .art-variant{position:absolute;top:8px;right:8px;z-index:4;font-size:8.5px;font-weight:900;letter-spacing:.8px;padding:4px 8px;border-radius:6px;text-transform:uppercase;box-shadow:0 2px 8px #000a}
+  .art-variant-below{margin:8px 14px 0;align-self:flex-start;font-size:8.5px;font-weight:900;letter-spacing:.8px;padding:4px 8px;border-radius:6px;text-transform:uppercase;box-shadow:0 2px 8px #000a}
   .art-media.has-badge .art-variant{top:40px}
   .vtag-holo{background:linear-gradient(90deg,#f87171,#fbbf24,#4ade80,#60a5fa,#c084fc);color:#fff;text-shadow:0 1px 3px #000a;border:1px solid #ffffffcc}
   .vtag-jolly{background:#7f1d1de6;color:#fecaca;border:1px solid #ef4444}
@@ -2016,7 +2017,7 @@ function artMediaHTML(card, extraBadge="", variant=null){
   const cors = (card.avatar.indexOf("wikia")>-1 || card.avatar.indexOf("data:")===0) ? "" : ' crossorigin="anonymous"';
   const imgTag = deadAvatars.has(card.avatar) ? "" :
     '<img src="'+esc(card.avatar)+'" alt="'+esc(card.name)+' YouTube profile picture" loading="lazy" decoding="async"'+cors+' onload="avatarLoaded(this)" onerror="avatarDead(this)">';
-  const vtag = variant ? '<span class="art-variant vtag-'+slug(variant)+'">'+esc(variant)+'</span>' : "";
+  const vtag = variant ? '<span class="art-variant-below vtag-'+slug(variant)+'">'+esc(variant)+'</span>' : "";
   const hat = variant==="Jolly" ?
     '<span class="santa-hat" aria-hidden="true"><svg viewBox="0 0 84 64" xmlns="http://www.w3.org/2000/svg">'+
     '<path d="M12 48 C16 28 24 12 38 6 C50 1 64 6 67 15 C69 22 62 25 54 24 C48 23 44 27 42 34 C48 39 56 44 64 48 Z" fill="#d92323"/>'+
@@ -2031,7 +2032,7 @@ function artMediaHTML(card, extraBadge="", variant=null){
   return '<div class="art-media'+(extraBadge?" has-badge":"")+'">'+
     '<div class="art-initials" style="background:linear-gradient(150deg,'+card.color+'66,#0b1226)">'+esc(card.initials)+'</div>'+
     imgTag+hat+
-    '<span class="art-pill">'+esc(card.rarity)+'</span>'+vtag+extraBadge+'</div>';
+    '<span class="art-pill">'+esc(card.rarity)+'</span>'+extraBadge+'</div>'+vtag;
 }
 function artFootHTML(card, opts={}){
   const yt = (opts.yt===false || !card.yt) ? "" :
