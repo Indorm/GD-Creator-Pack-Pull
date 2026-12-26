@@ -182,7 +182,7 @@
   .pack-pop-cancel{margin-top:14px;background:none;border:none;color:#8492ad;font-weight:800;cursor:pointer;font-size:14px;padding:6px 14px}
   .pack-pop-cancel:hover{color:#e2e8f0}
   @media(max-width:760px){.pack-overlay .flip-card{width:156px;height:252px}}
-  .flip-card{width:180px;height:291px;perspective:900px;cursor:pointer}
+  .flip-card{width:180px;height:291px;perspective:900px;cursor:pointer;position:relative}
   .flip-inner{position:relative;width:100%;height:100%;transition:transform .65s cubic-bezier(.3,1.3,.5,1);transform-style:preserve-3d}
   .flip-card.flipped .flip-inner{transform:rotateY(180deg)}
   .face{position:absolute;inset:0;border-radius:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;display:flex;flex-direction:column;align-items:center;padding:14px 12px}
@@ -272,6 +272,12 @@
   .art-rank{position:absolute;top:8px;left:8px;font-size:11px;font-weight:900;color:#fde68a;background:#000000a6;border:1.5px solid #f59e0b88;padding:3px 8px;border-radius:6px;z-index:3}
   .art-new{position:absolute;top:8px;left:8px;font-size:10px;font-weight:900;letter-spacing:1px;color:#fff;background:#ef4444;padding:4px 9px;border-radius:6px;z-index:3;box-shadow:0 2px 8px #0009}
   .pull-chance-flag{position:absolute;left:50%;bottom:78px;transform:translateX(-50%);background:linear-gradient(180deg,#fde68a,#d97706);color:#451a03;font-weight:900;font-size:13px;letter-spacing:.4px;padding:5px 12px;border-radius:999px;box-shadow:0 4px 14px #000a;z-index:6;pointer-events:none;white-space:nowrap}
+  .new-above-label,.odds-above-label{position:absolute;left:50%;transform:translateX(-50%);font-weight:900;letter-spacing:1px;white-space:nowrap;color:var(--rc);text-shadow:0 2px 6px #000,0 0 12px #000;opacity:0;transition:opacity .3s;z-index:8;pointer-events:none}
+  .new-above-label{top:-54px;font-size:15px}
+  .odds-above-label{top:-30px;font-size:14px}
+  .flip-card.flipped .new-above-label,.flip-card.flipped .odds-above-label{opacity:1}
+  #mythicPopupCard{position:relative}
+  #mythicPopupCard .odds-above-label{opacity:1}
   .art-foot{background:transparent;padding:12px 14px 14px}
   .art-subrow{display:flex;align-items:flex-end;gap:8px;margin-top:2px}
   .art-card .art-media{flex:none;aspect-ratio:10/9}
@@ -2359,10 +2365,9 @@ function nextMythicPopup(){
   if(!item){ popupBusy=false; pop.classList.remove("show"); return; }
   popupBusy=true;
   const card=item.card;
-  $("mythicPopupCard").innerHTML='<div class="art-card mini-card r-'+card.rarity+variantClass(item.variant)+'" style="--rc:'+card.color+'">'+
+  $("mythicPopupCard").innerHTML=(card.rank>=4?'<span class="odds-above-label" style="--rc:'+card.color+'">'+cardOddsText(card)+'</span>':"")+'<div class="art-card mini-card r-'+card.rarity+variantClass(item.variant)+'" style="--rc:'+card.color+'">'+
     artMediaHTML(card,"",item.variant)+
-    artFootHTML(card,{yt:false,rate:true,variant:item.variant})+
-    (card.rank>=4?'<div class="pull-chance-flag">'+cardOddsText(card)+'</div>':"")+'</div>';
+    artFootHTML(card,{yt:false,rate:true,variant:item.variant})+'</div>';
   pop.classList.add("show");
   setTimeout(()=>{ pop.classList.remove("show"); },1150);
   setTimeout(nextMythicPopup,1380);
@@ -2423,22 +2428,16 @@ function showReveal(pulls, mode){
       '<div class="flip-inner">'+
         '<div class="face face-back">'+cardBackHTML()+'</div>'+
         '<div class="face face-front" style="--rc:'+card.color+'">'+
-          artMediaHTML(card, p.isNew?'<span class="art-new">NEW!</span>':"", p.variant)+
+          artMediaHTML(card, "", p.variant)+
           artFootHTML(card,{rate:true, variant:p.variant})+
         '</div>'+
-      '</div>';
+      '</div>'+
+      (p.isNew?'<span class="new-above-label">NEW!</span>':"")+
+      (card.rank>=4?'<span class="odds-above-label">'+cardOddsText(card)+'</span>':"");
     el.addEventListener("click",(e)=>{
       if(e.target.closest("a")) return;
       if(!el.classList.contains("flipped")){
         el.classList.add("flipped"); revealedCount++; confettiBurst(el, card);
-        /* high-rarity pulls show their individual odds on the card */
-        if(card.rank>=4){
-          const front=el.querySelector(".face-front");
-          if(front && !front.querySelector(".pull-chance-flag")){
-            const flag=document.createElement("div"); flag.className="pull-chance-flag"; flag.textContent=cardOddsText(card);
-            front.appendChild(flag);
-          }
-        }
         playSound(card.rank>=6 ? "secret" : card.rank>=5 ? "mythical" : card.rank>=4 ? "legendary" : "flip");
         if(el.classList.contains("spotlit")) clearSpotlight(el);
         if(currentRevealMode==="multi" && (card.rank>=5||card.rarity==="Special")) queueMythicPopup(card, p.variant||null);
