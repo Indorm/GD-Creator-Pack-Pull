@@ -195,8 +195,8 @@
   .card-back-hat svg{width:100%;height:auto;display:block}
   .card-back-sub{font-size:10px;font-weight:800;letter-spacing:4px;color:#94a3b8;text-align:center;margin-top:3px}
   .detail-face-back .card-back-smiley{width:172px}
-  .face-front{transform:rotateY(180deg);border:4.5px solid var(--rc,#94a3b8);background:#04060b;box-shadow:0 0 22px var(--rc,#0000);padding:0}
-  .face-front .art-media{flex:1;aspect-ratio:auto;width:100%}
+  .face-front{transform:rotateY(180deg);border:7px solid var(--rc,#94a3b8);background:#101010;box-shadow:0 0 22px var(--rc,#0000);padding:0}
+  .face-front .art-media{flex:1;aspect-ratio:auto;width:auto;margin:12px 12px 0}
   .face-front .art-foot{flex:none}
   .new-flag{position:absolute;top:10px;right:-30px;background:#ef4444;color:#fff;font-size:10px;font-weight:900;letter-spacing:1px;padding:3px 34px;transform:rotate(38deg);z-index:3;box-shadow:0 2px 6px #0008}
   .card-rarity{align-self:flex-start;font-size:10.5px;font-weight:900;letter-spacing:1.2px;padding:4px 10px;border-radius:999px;background:var(--rc);color:#0b1226;text-transform:uppercase}
@@ -212,15 +212,15 @@
   .yt-btn:hover{filter:brightness(1.15)}
   .r-Legendary{--rc:var(--legendary)} .r-Mythical{--rc:var(--mythical)} .r-Apex{--rc:var(--apex)} .r-Secret{--rc:#fde047} .r-Exotic{--rc:#ec4899} .r-Special{--rc:#e2e8f0}
   /* Special: monochrome outline; hidden rarity (no home/leaderboard chip, no filter) */
-  .r-Special.art-card{border:4px solid transparent;background:linear-gradient(#0b0f18,#0b0f18) padding-box,linear-gradient(150deg,#ffffff 0%,#94a3b8 38%,#f8fafc 52%,#334155 78%,#000000 100%) border-box}
-  .r-Special .face-front,.r-Special.detail-face{border:4.5px solid transparent;background:linear-gradient(#04060b,#04060b) padding-box,linear-gradient(150deg,#ffffff 0%,#94a3b8 38%,#f8fafc 52%,#334155 78%,#000000 100%) border-box}
+  .r-Special.art-card{border:7px solid transparent;background:linear-gradient(#101010,#101010) padding-box,linear-gradient(150deg,#ffffff 0%,#94a3b8 38%,#f8fafc 52%,#334155 78%,#000000 100%) border-box}
+  .r-Special .face-front,.r-Special.detail-face{border:7px solid transparent;background:linear-gradient(#101010,#101010) padding-box,linear-gradient(150deg,#ffffff 0%,#94a3b8 38%,#f8fafc 52%,#334155 78%,#000000 100%) border-box}
   .r-Special .art-pill{border-color:#e2e8f0;background:linear-gradient(90deg,#f8fafc,#cbd5e1 40%,#64748b 75%,#0f172a);-webkit-background-clip:text;background-clip:text;color:transparent}
   .r-Special .art-pts .pts{background:linear-gradient(90deg,#f8fafc,#94a3b8 55%,#e2e8f0);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .r-Exotic .face-front{animation:holo 1s linear infinite;border-width:5.5px}
+  .r-Exotic .face-front{animation:holo 1s linear infinite;border-width:8px}
   /* Exotic: rainbow outline + rainbow rarity/points text */
   .rainbow-text{background:linear-gradient(90deg,#ef4444,#f97316,#facc15,#22c55e,#38bdf8,#a855f7);-webkit-background-clip:text;background-clip:text;color:transparent !important}
-  .r-Exotic.art-card{border:4px solid transparent;background:linear-gradient(#0b0f18,#0b0f18) padding-box,conic-gradient(from 210deg,#ef4444,#f97316,#facc15,#22c55e,#38bdf8,#a855f7,#ef4444) border-box}
-  .r-Exotic .face-front,.r-Exotic.detail-face{border:4.5px solid transparent;background:linear-gradient(#04060b,#04060b) padding-box,conic-gradient(from 210deg,#ef4444,#f97316,#facc15,#22c55e,#38bdf8,#a855f7,#ef4444) border-box}
+  .r-Exotic.art-card{border:7px solid transparent;background:linear-gradient(#101010,#101010) padding-box,conic-gradient(from 210deg,#ef4444,#f97316,#facc15,#22c55e,#38bdf8,#a855f7,#ef4444) border-box}
+  .r-Exotic .face-front,.r-Exotic.detail-face{border:7px solid transparent;background:linear-gradient(#101010,#101010) padding-box,conic-gradient(from 210deg,#ef4444,#f97316,#facc15,#22c55e,#38bdf8,#a855f7,#ef4444) border-box}
   .r-Exotic .art-pill{border-color:#f9a8d4;background:linear-gradient(90deg,#ef4444,#f97316,#facc15,#22c55e,#38bdf8,#a855f7);-webkit-background-clip:text;background-clip:text;color:transparent}
   .r-Exotic .art-pts .pts{background:linear-gradient(90deg,#ef4444,#f97316,#facc15,#22c55e,#38bdf8,#a855f7);-webkit-background-clip:text;background-clip:text;color:transparent}
   /* Spotlight reveal (single packs, Mythical+) + multi-pack popups */
@@ -241,7 +241,7 @@
   @keyframes secretGlow{0%,100%{box-shadow:0 0 14px #fde04766}50%{box-shadow:0 0 28px #fde047bb}}
   .r-Secret.art-card,.r-Secret .face-front,.r-Secret.detail-face{animation:secretGlow 2.2s ease-in-out infinite}
   .r-Mythical .face-front{animation:holo 2.4s linear infinite}
-  .r-Apex .face-front{animation:holo 1.4s linear infinite;border-width:5.5px}
+  .r-Apex .face-front{animation:holo 1.4s linear infinite;border-width:8px}
   @keyframes holo{0%{filter:hue-rotate(0deg) brightness(1.1)}50%{filter:hue-rotate(40deg) brightness(1.3)}100%{filter:hue-rotate(0deg) brightness(1.1)}}
   .confetti-bit{position:fixed;width:9px;height:13px;z-index:999;pointer-events:none;border-radius:2px}
   /* ---------- TOP 10 ---------- */
@@ -264,18 +264,19 @@
   .cp-val{font-size:26px;font-weight:900;line-height:1.1}
   .cp-lab{font-size:12.5px;color:var(--muted);font-weight:700;margin-top:4px}
   /* ---- Full-bleed artwork card (collection / top10 / pack pulls) ---- */
-  .art-card{position:relative;border:4px solid var(--rc,#334155);border-radius:13px;overflow:hidden;background:#0b0f18;display:flex;flex-direction:column;box-shadow:0 8px 22px #000a}
-  .art-media{position:relative;width:100%;aspect-ratio:1/1.22;overflow:hidden;background:linear-gradient(150deg,#1c2947,#0b1226);flex:none}
-  .art-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .art-card{position:relative;border:7px solid var(--rc,#334155);border-radius:16px;overflow:hidden;background:#101010;display:flex;flex-direction:column;box-shadow:0 8px 22px #000a}
+  .art-media{position:relative;margin:12px 12px 0;border:2px solid var(--rc);border-radius:8px;aspect-ratio:16/11;overflow:hidden;background:linear-gradient(150deg,#1c2947,#0b1226);flex:none}
+  .art-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 32%;display:block}
   .art-initials{position:absolute;inset:0;display:grid;place-items:center;font-size:58px;font-weight:900;color:#ffffffd9;text-shadow:0 3px 8px #000a}
-  .art-pill{position:absolute;top:8px;left:8px;font-size:9px;font-weight:900;letter-spacing:1.4px;padding:3px 8px;border-radius:6px;background:#0000008c;border:1.5px solid var(--rc);color:var(--rc);text-transform:uppercase;z-index:3;backdrop-filter:blur(3px)}
-  .art-rank{position:absolute;top:8px;right:8px;font-size:11px;font-weight:900;color:#fde68a;background:#000000a6;border:1.5px solid #f59e0b88;padding:3px 8px;border-radius:6px;z-index:3}
-  .art-new{position:absolute;top:8px;right:8px;font-size:10px;font-weight:900;letter-spacing:1px;color:#fff;background:#ef4444;padding:4px 9px;border-radius:6px;z-index:3;box-shadow:0 2px 8px #0009}
+  .art-pill{position:absolute;top:8px;right:8px;font-size:10px;font-weight:900;letter-spacing:1px;padding:5px 10px;border-radius:7px;background:var(--rc);color:#111827;text-transform:uppercase;z-index:3}
+  .art-rank{position:absolute;top:8px;left:8px;font-size:11px;font-weight:900;color:#fde68a;background:#000000a6;border:1.5px solid #f59e0b88;padding:3px 8px;border-radius:6px;z-index:3}
+  .art-new{position:absolute;top:8px;left:8px;font-size:10px;font-weight:900;letter-spacing:1px;color:#fff;background:#ef4444;padding:4px 9px;border-radius:6px;z-index:3;box-shadow:0 2px 8px #0009}
   .pull-chance-flag{position:absolute;left:50%;bottom:78px;transform:translateX(-50%);background:linear-gradient(180deg,#fde68a,#d97706);color:#451a03;font-weight:900;font-size:13px;letter-spacing:.4px;padding:5px 12px;border-radius:999px;box-shadow:0 4px 14px #000a;z-index:6;pointer-events:none;white-space:nowrap}
-  .art-foot{background:#04060b;padding:9px 11px 10px;display:flex;align-items:flex-end;gap:8px;border-top:1px solid #ffffff14}
-  .art-foot .art-name{font-size:13.5px;font-weight:900;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px}
+  .art-foot{background:transparent;padding:12px 14px 14px}
+  .art-subrow{display:flex;align-items:flex-end;gap:8px;margin-top:2px}
+  .art-foot .art-name{font-size:17px;font-weight:900;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;text-transform:uppercase}
   .copy-badge{display:inline-block;background:#f59e0b;color:#1c1206;font-size:10px;font-weight:900;border-radius:6px;padding:2px 7px;margin-left:7px;vertical-align:2px;box-shadow:0 1px 4px #0008}
-  .art-handle{display:inline-block;font-size:10.5px;color:#8492ad;text-decoration:none;font-weight:700;margin-top:2px}
+  .art-handle{display:inline-block;font-size:11.5px;color:#9aa3b5;text-decoration:none;font-weight:700;margin-top:3px}
   .art-handle:hover{color:#5eead4}
   .art-note{display:block;font-size:9.5px;color:#fcd34d;font-weight:700;margin-top:1px}
   .art-pts{margin-left:auto;text-align:right;flex:none}
@@ -324,8 +325,8 @@
   .detail-scene{width:min(227px,82vw);height:330px;perspective:1200px;cursor:grab;touch-action:none}
   .detail-scene:active{cursor:grabbing}
   .detail-card3d{position:relative;width:100%;height:100%;transform-style:preserve-3d}
-  .detail-face{position:absolute;inset:0;border-radius:14px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:4.5px solid var(--rc);background:#04060b;display:flex;flex-direction:column;box-shadow:0 20px 44px #000c}
-  .detail-face .art-media{flex:1;aspect-ratio:auto;width:100%}
+  .detail-face{position:absolute;inset:0;border-radius:16px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:7px solid var(--rc);background:#101010;display:flex;flex-direction:column;box-shadow:0 20px 44px #000c}
+  .detail-face .art-media{flex:1;aspect-ratio:auto;width:auto;margin:12px 12px 0}
   .detail-face-back{transform:rotateY(180deg)}
   .detail-back-inner{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:repeating-linear-gradient(45deg,#16235a 0 14px,#101a44 14px 28px);height:100%}
   .detail-back-inner .q{font-size:74px;font-weight:900;color:#fde68a;text-shadow:0 4px 0 #0007}
@@ -401,9 +402,9 @@
   .coll-card.selectable:hover{transform:translateY(-4px)}
   .coll-card.selected{outline:3px solid #fbbf24;outline-offset:3px;box-shadow:0 0 20px #f59e0b99}
   .coll-card.dimmed{opacity:.42;filter:saturate(.5)}
-  .coll-card .sel-ring{position:absolute;top:8px;right:8px;width:27px;height:27px;border-radius:50%;border:2px solid #fbbf24;color:#fbbf24;display:grid;place-items:center;font-weight:900;font-size:14px;background:#000000a6;z-index:4}
+  .coll-card .sel-ring{position:absolute;top:8px;left:8px;width:27px;height:27px;border-radius:50%;border:2px solid #fbbf24;color:#fbbf24;display:grid;place-items:center;font-weight:900;font-size:14px;background:#000000a6;z-index:4}
   .coll-card.selected .sel-ring{background:#f59e0b;color:#1c1206}
-  .coll-card .art-tag{position:absolute;top:8px;right:8px;font-size:8.5px;font-weight:900;letter-spacing:.8px;color:#cbd5e1;background:#000000a6;border:1px solid #ffffff33;padding:4px 7px;border-radius:6px;z-index:4}
+  .coll-card .art-tag{position:absolute;top:8px;left:8px;font-size:8.5px;font-weight:900;letter-spacing:.8px;color:#cbd5e1;background:#000000a6;border:1px solid #ffffff33;padding:4px 7px;border-radius:6px;z-index:4}
   /* collection as a full page (under the top nav) */
   .overlay.page-mode{position:static;display:block;background:transparent;padding:0;overflow:visible}
   .overlay .modal.page-mode{max-width:1220px;margin:0 auto;background:transparent;border:none;border-radius:0;padding:30px 18px 70px}
@@ -1520,6 +1521,8 @@
 /* Paste your Discord Application CLIENT ID here (discord.com/developers -> your app -> OAuth2 -> Client ID).
    Leave empty to use the built-in setup guide + local invite tracking. */
 const DISCORD_CLIENT_ID = "1579479276078497886";
+/* TEMPORARY: login gate disabled so the new card look can be previewed. Set to false to re-enable required Discord login. */
+const TEMP_DISABLE_LOGIN_GATE = true;
 /* Game version — bump this AND version.txt on every deploy so open games notice the update,
    show the top banner, refresh, and update automatically. */
 const GAME_VERSION = "1.24.0";
@@ -2024,17 +2027,16 @@ function artMediaHTML(card, extraBadge="", variant=null){
 }
 function artFootHTML(card, opts={}){
   const yt = (opts.yt===false || !card.yt) ? "" :
-    '<a class="art-handle" href="'+esc(card.yt)+'" target="_blank" rel="noopener" title="Open '+esc(card.name)+' on YouTube">▶ @'+esc(handleFor(card.name, card.rarity))+'</a>';
+    '<a class="art-handle" href="'+esc(card.yt)+'" target="_blank" rel="noopener" title="Open '+esc(card.name)+' on YouTube">@'+esc(handleFor(card.name, card.rarity))+'</a>';
   const copies = opts.copiesText ? '<span class="art-handle" style="cursor:default">'+esc(opts.copiesText)+'</span>' : "";
   const note = card.note ? '<span class="art-note">'+esc(card.note)+'</span>' : "";
   const vBoost = opts.variant ? '<span class="rate" style="color:'+(EFFECTS[opts.variant]?EFFECTS[opts.variant].color||"#fbbf24":"#fbbf24")+'">'+esc(opts.variant)+' +'+EFFECTS[opts.variant].boost+'%</span>' : "";
   const rate = opts.rate ? '<span class="rate">'+fmtRate(card)+'</span>' : "";
   const copyBadge = opts.copies>1 ? '<span class="copy-badge">×'+opts.copies+'</span>' : "";
   const ptsShown = (opts.ptsOverride!=null) ? opts.ptsOverride : effectivePts(card, opts.variant||null);
-  return '<div class="art-foot"><div style="min-width:0">'+
+  return '<div class="art-foot">'+
     '<div class="art-name" title="'+esc(card.name)+'">'+esc(card.name)+copyBadge+'</div>'+
-    '<div>'+yt+copies+'</div>'+note+
-    '</div><div class="art-pts"><span class="pts">'+ptsShown+' pts</span>'+vBoost+rate+'</div></div>';
+    '<div class="art-subrow"><div style="min-width:0">'+yt+copies+note+'</div><div class="art-pts"><span class="pts">'+ptsShown+' pts</span>'+vBoost+rate+'</div></div></div>';
 }
 function rarityPill(card){
   const light = ["Mythical","Apex"].includes(card.rarity);
@@ -3333,7 +3335,7 @@ function playerResultButtonsHTML(list){
 }
 function updateDiscordGate(){
   const ov=$("discordGateOverlay"); if(!ov) return;
-  const loggedIn=!!(state.discord && state.discord.id);
+  const loggedIn=TEMP_DISABLE_LOGIN_GATE || !!(state.discord && state.discord.id);
   const logo=$("discordGateLogo"); if(logo && !logo.src) logo.src=packSmileySrc();
   ov.classList.toggle("open", !loggedIn);
   document.body.classList.toggle("login-gated", !loggedIn);
