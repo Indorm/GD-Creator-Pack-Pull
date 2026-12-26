@@ -163,9 +163,9 @@
   .pack-overlay .flip-card{flex:0 0 auto}
   .pack-overlay .flip-card:first-child{margin-left:auto}
   .pack-overlay .flip-card:last-child{margin-right:auto}
-  .pack-overlay .reveal-row.grid6{display:grid;grid-template-columns:repeat(6,196px);gap:16px;justify-content:center;overflow:visible;padding:24px 8px 18px}
+  .pack-overlay .reveal-row.grid6{display:grid;grid-template-columns:repeat(6,180px);gap:16px;justify-content:center;overflow:visible;padding:24px 8px 18px}
   .pack-overlay .reveal-row.grid6 .flip-card{margin:0}
-  @media(max-width:760px){.pack-overlay .reveal-row.grid6{grid-template-columns:repeat(6,170px)}}
+  @media(max-width:760px){.pack-overlay .reveal-row.grid6{grid-template-columns:repeat(6,156px)}}
   .pack-overlay-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
   /* pack popup: the actual pack pops up to tear open (stacked behind for multi-open) */
   .pack-pop-overlay{position:fixed;inset:0;z-index:48;display:none;align-items:center;justify-content:center;overflow-y:auto;background:radial-gradient(ellipse at 50% 42%,rgba(4,6,12,.62) 0%,rgba(4,6,12,.90) 78%);padding:26px 12px}
@@ -181,8 +181,8 @@
   .pack-pop-overlay.show .pack-pop-stack{animation:packpopin .45s cubic-bezier(.3,1.4,.5,1)}
   .pack-pop-cancel{margin-top:14px;background:none;border:none;color:#8492ad;font-weight:800;cursor:pointer;font-size:14px;padding:6px 14px}
   .pack-pop-cancel:hover{color:#e2e8f0}
-  @media(max-width:760px){.pack-overlay .flip-card{width:170px;height:274px}}
-  .flip-card{width:196px;height:316px;perspective:900px;cursor:pointer}
+  @media(max-width:760px){.pack-overlay .flip-card{width:156px;height:252px}}
+  .flip-card{width:180px;height:291px;perspective:900px;cursor:pointer}
   .flip-inner{position:relative;width:100%;height:100%;transition:transform .65s cubic-bezier(.3,1.3,.5,1);transform-style:preserve-3d}
   .flip-card.flipped .flip-inner{transform:rotateY(180deg)}
   .face{position:absolute;inset:0;border-radius:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;display:flex;flex-direction:column;align-items:center;padding:14px 12px}
@@ -195,9 +195,9 @@
   .card-back-hat svg{width:100%;height:auto;display:block}
   .card-back-sub{font-size:10px;font-weight:800;letter-spacing:4px;color:#94a3b8;text-align:center;margin-top:3px}
   .detail-face-back .card-back-smiley{width:172px}
-  .face-front{transform:rotateY(180deg);border:7px solid var(--rc,#94a3b8);background:#101010;box-shadow:0 0 22px var(--rc,#0000);padding:0}
-  .face-front .art-media{flex:1;aspect-ratio:auto;width:auto;margin:12px 12px 0}
-  .face-front .art-foot{flex:none}
+  .face-front{transform:rotateY(180deg);border:7px solid var(--rc,#94a3b8);background:#101010;box-shadow:0 0 22px var(--rc,#0000);padding:0;align-items:stretch}
+  .face-front .art-media{flex:none;aspect-ratio:10/9;width:auto;margin:12px 12px 0}
+  .face-front .art-foot{flex:1;display:flex;flex-direction:column;justify-content:flex-end}
   .new-flag{position:absolute;top:10px;right:-30px;background:#ef4444;color:#fff;font-size:10px;font-weight:900;letter-spacing:1px;padding:3px 34px;transform:rotate(38deg);z-index:3;box-shadow:0 2px 6px #0008}
   .card-rarity{align-self:flex-start;font-size:10.5px;font-weight:900;letter-spacing:1.2px;padding:4px 10px;border-radius:999px;background:var(--rc);color:#0b1226;text-transform:uppercase}
   .card-rarity.light{color:#fff}
@@ -236,7 +236,7 @@
   #spotVeil.show{opacity:1}
   #mythicPopup{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:rgba(2,4,10,.55);pointer-events:none;opacity:0;transition:opacity .25s}
   #mythicPopup.show{opacity:1}
-  #mythicPopup .popup-card{width:227px;animation:popupIn .38s cubic-bezier(.2,1.4,.4,1)}
+  #mythicPopup .popup-card{width:209px;animation:popupIn .38s cubic-bezier(.2,1.4,.4,1)}
   @keyframes popupIn{from{transform:scale(.6) translateY(34px);opacity:0}to{transform:scale(1) translateY(0);opacity:1}}
   @keyframes secretGlow{0%,100%{box-shadow:0 0 14px #fde04766}50%{box-shadow:0 0 28px #fde047bb}}
   .r-Secret.art-card,.r-Secret .face-front,.r-Secret.detail-face{animation:secretGlow 2.2s ease-in-out infinite}
