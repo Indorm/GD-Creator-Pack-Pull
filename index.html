@@ -186,7 +186,7 @@
   .pack-pop-cancel{margin-top:14px;background:none;border:none;color:#8492ad;font-weight:800;cursor:pointer;font-size:14px;padding:6px 14px}
   .pack-pop-cancel:hover{color:#e2e8f0}
   @media(max-width:760px){.pack-overlay .flip-card{width:156px;height:252px}}
-  .flip-card{width:180px;height:291px;perspective:900px;cursor:pointer;position:relative}
+  .flip-card{width:180px;height:291px;perspective:900px;cursor:pointer;position:relative;margin-bottom:26px}
   .flip-inner{position:relative;width:100%;height:100%;transition:transform .65s cubic-bezier(.3,1.3,.5,1);transform-style:preserve-3d}
   .flip-card.flipped .flip-inner{transform:rotateY(180deg)}
   .face{position:absolute;inset:0;border-radius:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;display:flex;flex-direction:column;align-items:center;padding:14px 12px}
@@ -214,7 +214,7 @@
   .card-rate{font-size:11px;color:var(--muted);margin-top:5px}
   .yt-btn{margin-top:auto;display:inline-flex;gap:6px;align-items:center;background:#dc2626;color:#fff;text-decoration:none;font-weight:900;font-size:12.5px;padding:8px 14px;border-radius:10px;box-shadow:0 3px 0 #7f1d1d}
   .yt-btn:hover{filter:brightness(1.15)}
-  .r-Legendary{--rc:var(--legendary)} .r-Mythical{--rc:var(--mythical)} .r-Apex{--rc:var(--apex)} .r-Secret{--rc:#fde047} .r-Exotic{--rc:#ec4899} .r-Special{--rc:#e2e8f0}
+  .r-Legendary{--rc:var(--legendary)} .r-Mythical{--rc:var(--mythical)} .r-Apex{--rc:var(--apex)} .r-Secret{--rc:#fde047} .r-Exotic{--rc:#ec4899} .r-Special{--rc:#e2e8f0} .r-Common{--rc:var(--common)} .r-Uncommon{--rc:var(--uncommon)} .r-Rare{--rc:var(--rare)}
   /* Special: monochrome outline; hidden rarity (no home/leaderboard chip, no filter) */
   .r-Special.art-card{border:7px solid transparent;background:linear-gradient(#101010,#101010) padding-box,linear-gradient(150deg,#ffffff 0%,#94a3b8 38%,#f8fafc 52%,#334155 78%,#000000 100%) border-box}
   .r-Special .face-front,.r-Special.detail-face{border:7px solid transparent;background:linear-gradient(#101010,#101010) padding-box,linear-gradient(150deg,#ffffff 0%,#94a3b8 38%,#f8fafc 52%,#334155 78%,#000000 100%) border-box}
@@ -291,10 +291,11 @@
   .art-rank{position:absolute;top:8px;left:8px;font-size:11px;font-weight:900;color:#fde68a;background:#000000a6;border:1.5px solid #f59e0b88;padding:3px 8px;border-radius:6px;z-index:3}
   .art-new{position:absolute;top:8px;left:8px;font-size:10px;font-weight:900;letter-spacing:1px;color:#fff;background:#ef4444;padding:4px 9px;border-radius:6px;z-index:3;box-shadow:0 2px 8px #0009}
   .pull-chance-flag{position:absolute;left:50%;bottom:78px;transform:translateX(-50%);background:linear-gradient(180deg,#fde68a,#d97706);color:#451a03;font-weight:900;font-size:13px;letter-spacing:.4px;padding:5px 12px;border-radius:999px;box-shadow:0 4px 14px #000a;z-index:6;pointer-events:none;white-space:nowrap}
-  .new-above-label,.odds-above-label{position:absolute;left:50%;transform:translateX(-50%);font-weight:900;letter-spacing:1px;white-space:nowrap;color:var(--rc);text-shadow:0 2px 6px #000,0 0 12px #000;opacity:0;transition:opacity .3s;z-index:8;pointer-events:none}
+  .new-above-label,.new-below-label,.odds-above-label{position:absolute;left:50%;transform:translateX(-50%);font-weight:900;letter-spacing:1px;white-space:nowrap;color:var(--rc);text-shadow:0 2px 6px #000,0 0 12px #000;opacity:0;transition:opacity .3s;z-index:8;pointer-events:none}
   .new-above-label{top:-54px;font-size:15px}
+  .new-below-label{top:calc(100% + 6px);font-size:15px}
   .odds-above-label{top:-30px;font-size:14px}
-  .flip-card.flipped .new-above-label,.flip-card.flipped .odds-above-label{opacity:1}
+  .flip-card.flipped .new-above-label,.flip-card.flipped .new-below-label,.flip-card.flipped .odds-above-label{opacity:1}
   #mythicPopupCard{position:relative}
   #mythicPopupCard .odds-above-label{opacity:1}
   .art-foot{background:transparent;padding:12px 14px 14px}
@@ -2305,6 +2306,7 @@ function tearOpenPack(openAll, packElOverride){
     if(consumed===0){ tearInProgress=false; return; }
     state.packsOpened+=consumed; revealedCount=0;
     const seen=new Set(state.collection.map(c=>c.cardId));
+    const seenHolo=new Set(state.collection.filter(c=>c.variant==="Holo").map(c=>c.cardId));
     const pulls=[];
     let packHadMythic=false;
     const manualSingle = !openAll && consumed===1;
@@ -2317,7 +2319,10 @@ function tearOpenPack(openAll, packElOverride){
       if(def.rank>=5){ packHadMythic=true; state.pityPacks=0; state.pityBonus=0; }
       else if(state.pityPacks>=7){ state.pityBonus=Math.min(30,(state.pityBonus||0)+1); }
       const isNew=!seen.has(def.id); seen.add(def.id);
-      pulls.push({def, isNew, uid:uid(), variant:rollVariant(openAll)});
+      const variant=rollVariant(openAll);
+      const isNewHolo=variant==="Holo" && !seenHolo.has(def.id);
+      if(variant==="Holo") seenHolo.add(def.id);
+      pulls.push({def, isNew, isNewHolo, uid:uid(), variant});
     }
     if(packHadMythic){ state.pityPacks=0; state.pityBonus=0; }
     else state.pityPacks=(state.pityPacks||0)+consumed;
@@ -2484,7 +2489,7 @@ function showReveal(pulls, mode){
           artFootHTML(card,{rate:true, variant:p.variant})+
         '</div>'+
       '</div>'+
-      (p.isNew?'<span class="new-above-label">NEW!</span>':"")+
+      ((p.isNew||p.isNewHolo)?'<span class="new-below-label">'+(p.isNew?"New":"New holo")+'</span>':"")+
       (card.rank>=4?'<span class="odds-above-label">'+cardOddsText(card)+'</span>':"");
     el.addEventListener("click",(e)=>{
       if(e.target.closest("a")) return;
