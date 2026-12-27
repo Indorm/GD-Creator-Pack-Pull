@@ -1376,7 +1376,7 @@
             <li><b>Glungus Deck (∞):</b> every pull is a <b>Glungus</b> — 0⚔ / 1♥, costs 0⚡, rips for 1⚡. Rare roll: <b>1 in 50</b> Glungus pulls is <b>V1</b> (Special rarity — “When did he get here?”) who rips for <b>3⚡</b>. Scoobert also chooses each turn between his own deck and the Glungus Deck.</li>
             <li><b>Funtime Doggie:</b> costs 2⚡. When played, he fills <b>two empty lanes</b> as two separate 1⚔ / 1♥ copies — but if only one lane is free, he becomes a single 1♥ / 2⚔ copy instead.</li>
             <li>Two cards in each deck have a bonus effect — tap the symbol on any card in-game to see it:
-              <b>Splash</b> (also hits adjacent enemies), <b>Wide Attack</b> (front + both diagonals, max 1 damage), <b>Flying</b> (damage goes straight to the scale), <b>Follower</b> (slides in empty spots adjacent to an attacking card), <b>Spike</b> is its own Rare card (one guaranteed in each deck's pile; can't attack, bounces adjacent damage back at the attacker, can't sit next to another Spike).</li>
+              <b>Charge</b> (instead of attacking, steals the front enemy’s damage and health, leaving it at 1♥), <b>Wide Attack</b> (front + both diagonals, max 1 damage), <b>Flying</b> (damage goes straight to health), <b>Follower</b> (slides in empty spots adjacent to an attacking card), <b>Spike</b> is its own Rare card (one guaranteed in each deck's pile; can't attack, bounces adjacent damage back at the attacker, can't sit next to another Spike).</li>
           </ul>
           <h3>After the Duel</h3>
           <p>When a round ends, use the buttons under the board: <b>play Scoobert again</b> instantly, or <b>request a rematch</b> from a real opponent — they accept after a short wait and you run it back. Player search only finds people who have logged into Pack Pull with Discord; Scoobert is the only AI.</p>
@@ -4340,9 +4340,9 @@ const DUEL_TIERS = {
 const DUEL_RARITY_CAPS = {Mythical:1, Legendary:2, Rare:3, Uncommon:3, Common:3};
 const DUEL_DECK_SIZE = 12;
 const DUEL_EFFECTS = {
-  splash:   {name:"Splash", desc:"Also damages the enemy cards beside its target.", icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="2.6" fill="currentColor" stroke="none"/></svg>'},
+  charge:   {name:"Charge", desc:"Charges the enemy in front instead of attacking: steals its damage and health, leaving it at 1♥.", icon:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 L4 14 h6 l-1 8 9-12 h-6 Z"/></svg>'},
   wide:     {name:"Wide Attack", desc:"Hits the card in front and both diagonals (damage capped at 1).", icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V10M3 12l2-3 2 3M12 20V4M9.5 8L12 4l2.5 4M19 20V10M17 12l2-3 2 3"/></svg>'},
-  flying:   {name:"Flying", desc:"Flies over the front card — its damage goes straight to the scale.", icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3c-5.5.5-10.5 3.5-13 8-1.2 2.2-1.7 4.3-2 6 .6.1 1.9 0 3.5-.7C8 14 5.5 12.5 3 12.5c2.5 2.2 5.5 3.2 8.5 3C16 15 20 9.5 21 3Z"/></svg>'},
+  flying:   {name:"Flying", desc:"Flies over the front card — its damage goes straight to the opponent's health.", icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3c-5.5.5-10.5 3.5-13 8-1.2 2.2-1.7 4.3-2 6 .6.1 1.9 0 3.5-.7C8 14 5.5 12.5 3 12.5c2.5 2.2 5.5 3.2 8.5 3C16 15 20 9.5 21 3Z"/></svg>'},
   follower: {name:"Follower", desc:"Slides in empty spots adjacent to an attacking card.", icon:'<svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="12" cy="16.5" rx="5.2" ry="4.2"/><circle cx="5.2" cy="11" r="2"/><circle cx="9" cy="7.8" r="2.1"/><circle cx="15" cy="7.8" r="2.1"/><circle cx="18.8" cy="11" r="2"/></svg>'},
   spike:    {name:"Spike", desc:"Cannot attack naturally. Damage from adjacent enemies is reflected back at them. Can't sit next to another Spike.", icon:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 L22 20 H2 Z"/></svg>'}
 };
@@ -4456,7 +4456,7 @@ function makeDuelCard(def){
 function assignDuelEffects(deck){
   const idx=duelShuffle(deck.map((_,i)=>i)).slice(0,Math.min(2,deck.length));
   idx.forEach(i=>{
-    const pool=["splash","wide","flying","follower"];
+    const pool=["charge","wide","flying","follower"];
     deck[i].effect=pool[Math.floor(Math.random()*pool.length)];
   });
 }
@@ -4610,9 +4610,9 @@ function duelDescribeCard(c){
   else if(c.cardId==="funtime-doggie") what="Costs 2⚡. Fills two empty lanes as two 1⚔/1♥ copies — or one 2⚔ copy if only one lane is free.";
   else if(c.cardId==="glungus-v1") what="Does 0 damage. Rips for 3⚡ energy.";
   else if(c.cardId==="glungus") what="Does 0 damage. Rips for 1⚡ energy.";
-  else if(c.effect==="splash") what="Does "+c.dmg+" damage to the card in front, plus "+c.dmg+" damage to adjacent enemy cards.";
+  else if(c.effect==="charge") what="Charges the card in front instead of attacking: steals its damage and health, leaving it at 1♥.";
   else if(c.effect==="wide") what="Hits the card in front and both diagonals for 1 damage each.";
-  else if(c.effect==="flying") what="Flies over the front card — does "+c.dmg+" damage straight to the scale.";
+  else if(c.effect==="flying") what="Flies over the front card — does "+c.dmg+" damage straight to health.";
   else if(c.effect==="follower") what="Does "+c.dmg+" damage to the card in front. Slides in empty spots adjacent to an attacking card.";
   else what="Does "+c.dmg+" damage to the card adjacent to it.";
   return c.name+" — "+what;
@@ -4910,24 +4910,29 @@ async function duelAttackPhase(attKey){
     if(atk.board[i]!==c || duel.over) continue;
     if(c.effect==="spike") continue;
     if(c.cardId==="glungus"||c.cardId==="glungus-v1") continue; /* Glungus deals no damage and does not attack (no lunge animation) */
-    if(c.effect==="splash"||c.effect==="wide") duelLungeNeighbors(attKey,i);
+    if(c.effect==="wide") duelLungeNeighbors(attKey,i);
     await duelLunge(attKey,i,false);
     if(atk.board[i]!==c || duel.over) continue;
     duel._hitTargets=[];
     const pending=[];
     if(c.effect==="flying"){
       pending.push({slot:i, amt:c.dmg});
-      duelLog(c.name+" flies over and puts "+c.dmg+" on the scale!");
+      duelLog(c.name+" flies over and deals "+c.dmg+" damage to health!");
     } else if(c.effect==="wide"){
       const hit=Math.min(c.dmg,1);
       for(const j of [i-1,i,i+1]){ if(j<0||j>3) continue; if(def.board[j]) duelDamageCard(defKey,j,hit,c,attKey,false); else pending.push({slot:j, amt:hit}); }
       duelLog(c.name+" attacks wide for "+hit+"!");
     } else {
-      if(def.board[i]) duelDamageCard(defKey,i,c.dmg,c,attKey,false);
-      else { if(c.dmg>0) pending.push({slot:i, amt:c.dmg}); duelLog(c.name+" hits the empty lane — "+c.dmg+" on the scale!"); }
-      if(c.effect==="splash"){
-        for(const j of [i-1,i+1]){ if(j>=0&&j<4&&def.board[j]) duelDamageCard(defKey,j,c.dmg,c,attKey,false); }
+      if(c.effect==="charge" && def.board[i]){
+        /* Charge steals instead of attacking: take the front card's damage and health, leaving it at 1♥ with 0⚔. */
+        const target=def.board[i];
+        const stolenDmg=target.dmg, stolenHp=target.hp, stolenMax=target.maxHp;
+        c.dmg=stolenDmg; c.hp=stolenHp; c.maxHp=stolenMax;
+        target.dmg=0; target.hp=1;
+        duelLog(c.name+" charges and steals "+target.name+"'s "+stolenDmg+"⚔ and "+stolenHp+"♥ — "+target.name+" is left at 1♥!");
       }
+      else if(def.board[i]) duelDamageCard(defKey,i,c.dmg,c,attKey,false);
+      else { if(c.dmg>0) pending.push({slot:i, amt:c.dmg}); duelLog(c.name+" hits the empty lane — "+c.dmg+" damage to health!"); }
     }
     renderDuel();
     const hitList=[...new Map((duel._hitTargets||[]).map(h=>[h.side+":"+h.slot,h])).values()];
