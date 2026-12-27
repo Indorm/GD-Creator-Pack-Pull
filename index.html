@@ -636,7 +636,7 @@
   #duelOppHealthBar{background:linear-gradient(90deg,#b91c1c,#450a0a)}
   #duelPlayerHealthBar{background:linear-gradient(90deg,#b91c1c,#450a0a)}
   .dh-with-amount{position:relative}
-  .dh-amount{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:11px;text-shadow:0 1px 3px #000;pointer-events:none;font-variant-numeric:tabular-nums}
+  .dh-amount{position:absolute;left:100%;top:50%;transform:translate(calc(-100% - 6px),-50%);color:#fff;font-weight:900;font-size:11px;text-shadow:0 1px 3px #000;pointer-events:none;font-variant-numeric:tabular-nums;white-space:nowrap}
   .dh-mid{text-align:center;font-size:9px;font-weight:900;letter-spacing:2px;color:#8492ad;margin-bottom:12px}
   .duel-health-bar-row{display:flex;align-items:center;gap:10px;margin:8px 2px}
   .duel-health-bar-row span{font-weight:900;font-size:12px;max-width:38%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -4674,7 +4674,8 @@ function renderDuel(){
   $("duelBotHand").innerHTML=duel.bot.hand.map(()=>'<span class="duel-back"><img src="'+packSmileySrc()+'" alt=""></span>').join("");
   { const oh=Math.max(0,duel.bot.health??DUEL_MAX_HEALTH), ph=Math.max(0,duel.player.health??DUEL_MAX_HEALTH);
     const ohEl=$("duelOppHealth"), phEl=$("duelPlayerHealth"), obEl=$("duelOppHealthBar"), pbEl=$("duelPlayerHealthBar");
-    if(ohEl) ohEl.textContent=oh; if(phEl) phEl.textContent=ph;
+    if(ohEl) ohEl.textContent=oh;
+    if(phEl){ phEl.textContent=ph; phEl.style.left=Math.max(6,ph/DUEL_MAX_HEALTH*100)+"%"; }
     if(obEl) obEl.style.width=(oh/DUEL_MAX_HEALTH*100)+"%";
     if(pbEl) pbEl.style.width=(ph/DUEL_MAX_HEALTH*100)+"%";
     const onEl=$("duelOppHealthName"); if(onEl) onEl.textContent=duel.oppName;
