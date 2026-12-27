@@ -168,6 +168,9 @@
   .pack-overlay .flip-card:first-child{margin-left:auto}
   .pack-overlay .flip-card:last-child{margin-right:auto}
   .pack-overlay .reveal-row.grid6{display:grid;grid-template-columns:repeat(6,180px);gap:16px;justify-content:center;overflow:visible;padding:24px 8px 18px}
+  .pack-overlay:has(.reveal-row.multi-pop){align-items:flex-start}
+  .pack-overlay .reveal-row.multi-pop{flex-direction:column;flex-wrap:nowrap;align-items:center;overflow:visible;padding:24px 8px 18px}
+  .reveal-row.multi-pop .flip-card{animation:popupIn .38s cubic-bezier(.2,1.4,.4,1) both}
   .pack-overlay .reveal-row.grid6 .flip-card{margin:0}
   @media(max-width:760px){.pack-overlay .reveal-row.grid6{grid-template-columns:repeat(6,156px)}}
   .pack-overlay-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
@@ -2470,7 +2473,9 @@ function showReveal(pulls, mode){
   const bestPull=bestEntry?bestEntry.def:null;
   /* "Best pull" is only revealed once EVERY card has flipped */
   const showBestPull=()=>{ $("packOverlaySub").innerHTML=bestPull?('Best pull: <b style="color:'+bestPull.color+'">'+esc(bestPull.rarity.toUpperCase())+'</b> #'+(CARDS.findIndex(c=>c.id===bestPull.id)+1)+' '+esc(bestPull.name)+' · ✓ All '+pulls.length+' cards are saved to your collection.'):""; };
-  pulls.forEach((p)=>{
+  /* Multi-pack: display rarest at the top, least rare at the bottom. */
+  const displayPulls=(currentRevealMode==="multi") ? [...pulls].sort((a,b)=> (effectivePts(b.def,b.variant||null)-effectivePts(a.def,a.variant||null)) || (b.def.rank-a.def.rank) || a.def.name.localeCompare(b.def.name)) : pulls;
+  displayPulls.forEach((p)=>{
     const card=p.def;
     const el=document.createElement("div");
     el.className="flip-card r-"+card.rarity+variantClass(p.variant);
@@ -2530,19 +2535,20 @@ function showReveal(pulls, mode){
     row.appendChild(el);
   });
   row.classList.add("show");
-  row.classList.toggle("grid6", pulls.length>3);
+  row.classList.toggle("grid6", pulls.length>3 && currentRevealMode!=="multi");
+  row.classList.toggle("multi-pop", currentRevealMode==="multi");
   $("packOverlay").classList.add("show");
   const newCount=pulls.filter(p=>p.isNew).length;
   $("packOverlaySub").innerHTML="";
   $("packOverlaySub2").textContent=newCount>0 ? (newCount+" new card"+(newCount!==1?"s":"")+" this time!") : "No new cards this time, only duplicates.";
   $("afterOpen").style.display="none";
-  /* Cards flip themselves, one after another */
+  /* Cards flip themselves: single/multi staggered one-by-one, multi-pack all pop up together. */
   const els=[...row.querySelectorAll(".flip-card")];
   const stagger = els.length<=3 ? 700 : 260;
   let lastFlipAt=0, spotCursor=0;
   els.forEach((c,i)=>{
-    const pull=pulls[i];
-    let delay=650+i*stagger;
+    const pull=displayPulls[i];
+    let delay=(currentRevealMode==="multi") ? 650 : 650+i*stagger;
     if(currentRevealMode==="single" && pull && ["Legendary","Mythical","Apex","Secret","Exotic"].includes(pull.def.rarity)){
       delay=Math.max(delay,spotCursor); /* serialize spotlights so they never overlap */
       setTimeout(()=>{ if(!c.classList.contains("flipped")) spotlightCard(c, pull.def); }, delay);
@@ -2552,7 +2558,7 @@ function showReveal(pulls, mode){
     lastFlipAt=Math.max(lastFlipAt,delay);
     setTimeout(()=>{ if(!c.classList.contains("flipped")) c.click(); }, delay);
   });
-  setTimeout(()=>{ $("afterOpen").style.display="block"; $("openAnotherBtn").style.display=totalPacks()>0?"":"none"; $("openAnotherCount").textContent=totalPacks(); renderTop10(); renderRecentPulls(); renderPullHistory(); }, lastFlipAt+250);
+  setTimeout(()=>{ $("afterOpen").style.display="block"; $("openAnotherBtn").style.display=totalPacks()>0?"":"none"; $("openAnotherCount").textContent=totalPacks(); renderTop10(); renderRecentPulls(); renderPullHistory(); }, lastFlipAt+(currentRevealMode==="multi"?950:250));
   renderHUD();
 }
 function resetPackUI(){
@@ -2565,7 +2571,7 @@ function resetPackUI(){
   badgeToastQueue.length=0; questToastQueue.length=0;
   $("mythicPopup").classList.remove("show");
   $("tearHint").style.display="";
-  $("revealRow").classList.remove("show","grid6"); $("revealRow").innerHTML="";
+  $("revealRow").classList.remove("show","grid6","multi-pop"); $("revealRow").innerHTML="";
   $("packOverlay").classList.remove("show");
   $("packPopOverlay").classList.remove("show");
   $("afterOpen").style.display="none"; $("packMsg").textContent="";
