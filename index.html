@@ -755,7 +755,7 @@
 <header class="topbar">
   <div class="logo"><img class="logo-smiley" id="logoSmiley" alt=""><div>PACK PULL<small>GD CREATORS</small></div></div>
   <button class="nav-pill active" id="navHome">⌂ Home</button>
-  <button class="nav-pill btn-collection" id="openCollectionBtn">Collection <span class="badge-count" id="collBadge">0</span></button>
+  <button class="nav-pill btn-collection" id="openCollectionBtn">Collection</button>
   <button class="nav-pill" id="navTrading" title="Open your collection to sell Legendary+ cards">⇄ Trading</button>
   <button class="nav-pill" id="navLeaderboard" title="Jump to your 10 rarest cards">♛ Leaderboard</button>
   <button class="nav-pill" id="navQuests">📜 Quests <span class="badge-count" id="questBadge">0/5</span></button>
@@ -969,8 +969,6 @@
       <span class="extra-lab">Effects:</span>
       <label class="fcheck"><input type="checkbox" class="cf-effect" value="Holo"> <span style="color:#22d3ee">Holo</span> <span class="fcount" id="holoCount">0</span></label>
       <label class="fcheck"><input type="checkbox" class="cf-effect" value="Jolly"> <span style="color:#f87171">Jolly</span> <span class="fcount" id="jollyCount">0</span></label>
-      <label class="fcheck"><input type="checkbox" class="cf-effect" value="Xmas"> <span style="color:#4ade80">Xmas</span> <span class="fcount" id="xmasCount">0</span></label>
-      <label class="fcheck"><input type="checkbox" class="cf-effect" value="Xmas Spirit"> <span style="color:#ef4444">Xmas Spirit</span> <span class="fcount" id="spiritCount">0</span></label>
       <span style="flex:1"></span>
       <input class="search-box" id="collSearch" type="search" placeholder="🔎 Search your cards…">
     </div>
@@ -1007,7 +1005,7 @@
     <div class="lb-wrap">
       <span class="lb-pill">♛ LEADERBOARD</span>
       <div class="lb-title">Points ranking</div>
-      <p class="lb-sub">Every card you own adds its points, duplicates included. Special effect pulls — Holo, Jolly, Xmas and Xmas Spirit — boost a card's points even higher.</p>
+      <p class="lb-sub">Every card you own adds its points, duplicates included. Special effect pulls — Holo and Jolly — boost a card's points even higher.</p>
 
       <div class="lb-stats">
         <div class="lb-stat primary">
@@ -1043,7 +1041,7 @@
         <div class="lb-row head"><span style="width:28px">#</span><span>PLAYER</span><span class="lb-pts" style="font-size:10px;letter-spacing:2.2px;color:#8492ad">POINTS</span></div>
         <div id="lbRows"></div>
       </div>
-      <div class="small" style="margin-top:12px">Special effect pulls (<b style="color:#67e8f9">Holo</b>, <b style="color:#fca5a5">Jolly</b>, <b style="color:#86efac">Xmas</b>, <b style="color:#f87171">Xmas Spirit</b>) add a bonus to that card's points on this ranking.</div>
+      <div class="small" style="margin-top:12px">Special effect pulls (<b style="color:#67e8f9">Holo</b>, <b style="color:#fca5a5">Jolly</b>) add a bonus to that card's points on this ranking.</div>
     </div>
   </div>
 </div>
@@ -1128,7 +1126,7 @@
               <select class="trade-filter-ctl" id="giveVariant">
                 <option value="All">All variants</option>
                 <option value="Normal">Normal only</option>
-                <option>Holo</option><option>Jolly</option><option>Xmas</option><option>Xmas Spirit</option>
+                <option>Holo</option><option>Jolly</option>
               </select>
             </div>
             <div class="trade-checks">
@@ -1155,7 +1153,7 @@
               <select class="trade-filter-ctl" id="getVariant">
                 <option value="All">All variants</option>
                 <option value="Normal">Normal only</option>
-                <option>Holo</option><option>Jolly</option><option>Xmas</option><option>Xmas Spirit</option>
+                <option>Holo</option><option>Jolly</option>
               </select>
             </div>
             <div class="trade-checks">
@@ -1902,12 +1900,10 @@ function cardOddsText(card){
 const EFFECTS = {
   "Holo":        {chance:2.5, boost:200, mult:3.0,  color:"#22d3ee"},
   "Jolly":       {chance:4,   boost:75,  mult:1.75, color:"#f87171"},
-  "Xmas":        {chance:3.5, boost:125, mult:2.25, color:"#4ade80"},
-  "Xmas Spirit": {chance:1.3, boost:275, mult:3.75, color:"#f87171"}
 };
 function rollVariant(openAll){
   const adj=k=>Math.max(0, EFFECTS[k].chance-(openAll?1:0));
-  const order=[["Xmas Spirit",adj("Xmas Spirit")],["Holo",adj("Holo")],["Xmas",adj("Xmas")],["Jolly",adj("Jolly")]];
+  const order=[["Holo",adj("Holo")],["Jolly",adj("Jolly")]];
   let r=Math.random()*100;
   for(const [k,ch] of order){ if(r<ch) return k; r-=ch; }
   return null;
@@ -1939,6 +1935,7 @@ function loadState(){
           const c=CARD_BY_ID[inst.cardId];
           inst.variant=(c && c.rank>=5) ? "Holo" : null;
         }
+        if(inst.variant==="Xmas"||inst.variant==="Xmas Spirit") inst.variant=null;
       });
       return st;
     } }
@@ -2069,6 +2066,13 @@ function artMediaHTML(card, extraBadge="", variant=null){
     '<circle cx="63" cy="17" r="3" fill="#e2e8f0" opacity="0.8"/>'+
     '<rect x="8" y="44" width="68" height="13" rx="6.5" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>'+
     '<rect x="14" y="52" width="56" height="3" rx="1.5" fill="#e2e8f0" opacity="0.9"/>'+
+    '<rect x="8" y="55" width="68" height="2.5" rx="1.25" fill="#fbbf24"/>'+
+    '<ellipse cx="20" cy="38" rx="6" ry="3" fill="#15803d" transform="rotate(-25 20 38)"/>'+
+    '<ellipse cx="27" cy="41" rx="6" ry="3" fill="#16a34a" transform="rotate(20 27 41)"/>'+
+    '<circle cx="23" cy="36" r="2.2" fill="#dc2626"/><circle cx="29" cy="39" r="1.8" fill="#dc2626"/>'+
+    '<circle cx="34" cy="20" r="1.6" fill="#ffffffcc"/><circle cx="45" cy="13" r="1.3" fill="#ffffffb3"/><circle cx="27" cy="29" r="1.2" fill="#ffffffb3"/>'+
+    '<path d="M20 44 C28 30 38 16 52 10" stroke="#ffffff40" stroke-width="3" fill="none"/>'+
+    '<circle cx="66" cy="28" r="3.4" fill="#fbbf24"/><circle cx="66" cy="28" r="1.4" fill="#92400e"/>'+
     '</svg></span>' : "";
   return '<div class="art-media'+(extraBadge?" has-badge":"")+'">'+
     '<div class="art-initials" style="background:linear-gradient(150deg,'+card.color+'66,#0b1226)">'+esc(card.initials)+'</div>'+
@@ -2177,7 +2181,6 @@ function renderHUD(){
   tickRestockQuiet();
   $("packCount").textContent = totalPacks();
   $("bonusCount").textContent = state.bonusPacks;
-  $("collBadge").textContent = state.collection.length;
   $("packText").textContent = state.packs;
   $("bonusLine").textContent = state.bonusPacks>0 ? ("+"+state.bonusPacks+" bonus pack"+(state.bonusPacks!==1?"s":"")) : "";
   // restock text updated by timer loop too
@@ -2857,8 +2860,8 @@ function openCardChances(){
     +'<div style="font-weight:900;font-size:13px;letter-spacing:1.5px;color:#8b98b5;margin:14px 2px 8px">Extra:</div>'
     +["Secret","Special"].map(rowFor).join("")
     +'<div style="font-weight:900;font-size:13px;letter-spacing:1.5px;color:#8b98b5;margin:14px 2px 8px">Effects:</div>'
-    +["Jolly","Xmas","Holo","Xmas Spirit"].map(effectRowFor).join("")
-    +'<div class="small" style="margin-top:2px;line-height:1.6">Rolled per card, on top of its rarity — any effect: <b>'+totalEffectChance+'%</b> total (Normal '+(100-totalEffectChance)+'%). With <b>Open All</b>, each effect drops by 1%: Jolly '+Math.round((EFFECTS.Jolly.chance-1)*10)/10+'% · Xmas '+Math.round((EFFECTS.Xmas.chance-1)*10)/10+'% · Holo '+Math.round((EFFECTS.Holo.chance-1)*10)/10+'% · Xmas Spirit '+Math.round((EFFECTS["Xmas Spirit"].chance-1)*10)/10+'%.</div>';
+    +["Jolly","Holo"].map(effectRowFor).join("")
+    +'<div class="small" style="margin-top:2px;line-height:1.6">Rolled per card, on top of its rarity — any effect: <b>'+totalEffectChance+'%</b> total (Normal '+(100-totalEffectChance)+'%). With <b>Open All</b>, each effect drops by 1%: Jolly '+Math.round((EFFECTS.Jolly.chance-1)*10)/10+'% · Holo '+Math.round((EFFECTS.Holo.chance-1)*10)/10+'%.</div>';
   $("chancesOverlay").classList.add("open");
 }
 $("viewChancesBtn").addEventListener("click", openCardChances);
@@ -2874,7 +2877,7 @@ function renderCollection(){
     const k=el.dataset.countFor;
     el.textContent = (k==="All") ? state.collection.length : (byRarity[k]||0);
   });
-  [["Holo","holoCount"],["Jolly","jollyCount"],["Xmas","xmasCount"],["Xmas Spirit","spiritCount"]].forEach(([v,id])=>{ const el=$(id); if(el) el.textContent=state.collection.filter(i=>i.variant===v).length; });
+  [["Holo","holoCount"],["Jolly","jollyCount"]].forEach(([v,id])=>{ const el=$(id); if(el) el.textContent=state.collection.filter(i=>i.variant===v).length; });
   // filter + sort: rarest first, newest first
   let items = rarestInstances().filter(inst=>{
     const card=CARD_BY_ID[inst.cardId]; if(!card) return false;
@@ -3047,7 +3050,7 @@ function renderDetail(cardId, variantHint){
   const mine=state.collection.filter(c=>c.cardId===card.id);
   const n=mine.length;
   const myScore=mine.reduce((s,c)=>s+effectivePts(card,c.variant||null),0);
-  const cnt={Normal:0,Holo:0,Jolly:0,Xmas:0,"Xmas Spirit":0};
+  const cnt={Normal:0,Holo:0,Jolly:0};
   mine.forEach(c=>{ const k=c.variant||"Normal"; cnt[k]=(cnt[k]||0)+1; });
   const countParts=Object.keys(cnt).filter(k=>cnt[k]>0).map(k=>k+" ×"+cnt[k]).join(" · ");
   const rate=pullRate(card);
@@ -3189,7 +3192,6 @@ const QUEST_DEFS=[
   {id:"lucky",    name:"Lucky Duck",      icon:"🦆", desc:"Pull 5 Mythical cards or rarer this week.", target:5},
   {id:"packs",    name:"Pack Scavenger",  icon:"🎁", desc:"Open 100 packs this week.", target:100},
   {id:"friends",  name:"Friends :D",      icon:"👥", desc:"Have 3 friends join through your invite link.", target:3},
-  {id:"spirit",   name:"Christmas Spirit",icon:"🎄", desc:"Pull 5 cards with the Xmas Spirit effect this week.", target:5},
   {id:"jolly",    name:"Feeling Jolly",   icon:"🎅", desc:"Pull 50 Jolly cards this week.", target:50},
   {id:"daily",    name:"Daily Visitor",   icon:"📅", desc:"Log on and open a pack 5 days in a row.", target:5},
   {id:"collector",name:"Card Collector",  icon:"🃏", desc:"Collect 350 cards this week.", target:350},
@@ -3480,6 +3482,7 @@ async function initBackendSave(){
           merged.collection=(merged.collection||[])
             .filter(inst=>CARD_BY_ID[inst.cardId])
             .map(inst=>({...inst, variant:(inst.variant===undefined ? ((CARD_BY_ID[inst.cardId] && CARD_BY_ID[inst.cardId].rank>=5) ? "Holo" : null) : inst.variant)}));
+          merged.collection.forEach(inst=>{ if(inst.variant==="Xmas"||inst.variant==="Xmas Spirit") inst.variant=null; });
           state=merged;
           save();
         }
@@ -3861,7 +3864,7 @@ function seededRng(str){
 }
 function rollVariantSeeded(rng){
   let r=rng()*100;
-  for(const k of ["Xmas Spirit","Holo","Xmas","Jolly"]){ const ch=EFFECTS[k].chance; if(r<ch) return k; r-=ch; }
+  for(const k of ["Holo","Jolly"]){ const ch=EFFECTS[k].chance; if(r<ch) return k; r-=ch; }
   return null;
 }
 function generateTraderDeck(name){
