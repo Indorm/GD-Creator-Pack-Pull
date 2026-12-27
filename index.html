@@ -1605,14 +1605,14 @@ function backendBase(){ return ((window.PACKPULL_BACKEND_URL||BACKEND_DEFAULT_BA
 
 /* ================= DATA ================= */
 const RARITY_INFO = {
-  Common:    {rank:1, chance:62.0439,color:"#94a3b8", pts:10},
+  Common:    {rank:1, chance:64.9501215,color:"#94a3b8", pts:10},
   Uncommon:  {rank:2, chance:25,  color:"#22c55e", pts:20},
-  Rare:      {rank:3, chance:8.33,color:"#3b82f6", pts:35},
-  Legendary: {rank:4, chance:2,   color:"#f59e0b", pts:50},
-  Mythical:  {rank:5, chance:0.3333, color:"#c026d3", pts:100},
-  Apex:      {rank:6, chance:0.2738,color:"#ef4444", pts:200},
+  Rare:      {rank:3, chance:6.6666667,color:"#3b82f6", pts:35},
+  Legendary: {rank:4, chance:1.1111111,   color:"#f59e0b", pts:50},
+  Mythical:  {rank:5, chance:0.1333333, color:"#c026d3", pts:100},
+  Apex:      {rank:6, chance:0.1254341,color:"#ef4444", pts:200},
   Secret:    {rank:7, chance:0.67,color:"#fde047", pts:150},
-  Exotic:    {rank:8, chance:0.0190476,color:"#ec4899", pts:500},
+  Exotic:    {rank:8, chance:0.0133333,color:"#ec4899", pts:500},
   Special:   {rank:9, chance:1.33,color:"#e2e8f0", pts:75}
 };
 const POOLS = {
@@ -1873,13 +1873,13 @@ Object.keys(POOLS).forEach(rarity=>{
       yt: ytUrlFor(name, rarity),
       initials: initialsFor(name),
       note: (name==="Indorm" && rarity==="Secret") ? "Profile pic: Pandemonium (Roblox Pressure)"
-          : (name==="Michigun") ? "Apex tier — 1 in 2150 pull rate" : ""
+          : (name==="Michigun") ? "Apex tier — 1 in 4250 pull rate" : ""
     });
   });
 });
 const CARD_BY_ID = {}; CARDS.forEach(c=>CARD_BY_ID[c.id]=c);
 /* Apex cards have individual odds (percent per card); Apex chance total is their sum */
-const APEX_CARD_CHANCE = {"Fnm04":100/1000, "CuLuC":100/1650, "Michigun":100/2150, "Para":100/1500};
+const APEX_CARD_CHANCE = {"Fnm04":100/2500, "Para":100/3000, "CuLuC":100/3500, "Michigun":100/4250};
 function pullRate(card){
   if(card.rarity==="Apex" && APEX_CARD_CHANCE[card.name]!=null) return APEX_CARD_CHANCE[card.name];
   return (card.chance/card.poolSize);
@@ -1973,12 +1973,13 @@ function consumePack(){
 
 /* ================= PULL LOGIC ================= */
 function rollRarity(openAll, mythicBonus, luckMult){
+  const oaRemoved=openAll ? (RARITY_INFO.Legendary.chance*0.75 + RARITY_INFO.Mythical.chance) : 0;
   const entries=Object.keys(RARITY_INFO).map(name=>{
     let ch=RARITY_INFO[name].chance;
-    if(openAll){ /* opening every pack at once uses its own internal weighting */
-      if(name==="Legendary") ch=Math.max(0,ch-1.5);
-      else if(name==="Mythical") ch=Math.max(0,ch-0.5);
-      else if(name==="Common") ch+=2;
+    if(openAll){ /* opening every pack at once uses its own internal weighting: Legendary -75%, Mythical -> 0, removed weight to Common */
+      if(name==="Legendary") ch*=0.25;
+      else if(name==="Mythical") ch=0;
+      else if(name==="Common") ch+=oaRemoved;
     }
     if(mythicBonus){ /* pity: dry packs boost Mythical at Common's expense */
       if(name==="Mythical") ch+=mythicBonus;
@@ -2004,7 +2005,7 @@ function pullOne(openAll, mythicBonus, luckMult){
   const rarity = rollRarity(openAll, mythicBonus||0, luckMult||1);
   const pool = CARDS.filter(c=>c.rarity===rarity);
   if(rarity==="Apex" && pool.length){
-    /* weighted pick: Fnm04 1/1000, CuLuC 1/1650, Michigun 1/2150 */
+    /* weighted pick: Fnm04 1/2500, Para 1/3000, CuLuC 1/3500, Michigun 1/4250 */
     let tot=0; pool.forEach(c=>{ tot+=APEX_CARD_CHANCE[c.name]||0; });
     if(tot>0){
       let r=Math.random()*tot;
@@ -2839,8 +2840,8 @@ $("collSearch").addEventListener("input", e=>{ collSearch=e.target.value.trim().
 function openCardChances(){
   const rowFor=r=>{
     const info=RARITY_INFO[r];
-    /* Apex is shown at its natural 1 in 1000 here, even though its cards have individual odds */
-    const dispChance=r==="Apex"?0.1:info.chance;
+    /* Apex tier chance is the sum of its cards' individual odds (1/2500 + 1/3000 + 1/3500 + 1/4250). */
+    const dispChance=r==="Apex"?Object.values(APEX_CARD_CHANCE).reduce((s,v)=>s+v,0):info.chance;
     const oneIn=100/dispChance;
     const oneInTxt="1 in "+(oneIn>=100?Math.round(oneIn).toLocaleString():Math.round(oneIn*10)/10);
     const pctTxt=(Math.round(dispChance*100)/100)+"%";
