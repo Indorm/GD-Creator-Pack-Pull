@@ -290,6 +290,8 @@
   .cards-search{flex:1;min-width:220px;background:#05070c;border:1.5px solid #263048;border-radius:10px;color:#fff;padding:11px 14px;font-weight:700;font-size:14px}
   .cards-search:focus{outline:none;border-color:#38bdf8}
   .cards-rarity-chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .cards-extra-btn{background:#16213a;border:1.5px solid #263048;color:#e2e8f0;border-radius:999px;padding:8px 14px;font-weight:900;cursor:pointer;font-family:inherit;font-size:12.5px;white-space:nowrap}
+  .cards-extra-btn.active{background:#ffffff12;border-color:#38bdf8;color:#fff}
   .cards-rar-chip{display:inline-flex;gap:6px;align-items:center;background:none;border:none;color:#9aa3b5;font-weight:800;font-size:12.5px;cursor:pointer;padding:5px 7px;border-radius:8px;font-family:inherit}
   .cards-rar-chip.active{background:#ffffff12;color:#fff}
   .cc-icon{width:14px;height:19px;border:2px solid var(--rc);border-radius:3px;position:relative;background:#0b1226;flex:none}
@@ -1043,6 +1045,7 @@
       <div class="cards-controls">
         <input class="cards-search" id="cardsSearchInput" type="text" placeholder="Search name or rank" autocomplete="off" maxlength="40">
         <div class="cards-rarity-chips" id="cardsRarityChips"></div>
+        <button type="button" class="cards-extra-btn" id="cardsExtraBtn">Extra</button>
         <select class="cards-select" id="cardsOwnedFilter">
           <option value="all">All cards</option>
           <option value="owned">Owned only</option>
@@ -1050,7 +1053,7 @@
         </select>
       </div>
       <div class="cards-count-row">
-        <span id="cardsCount">171 cards</span>
+        <span id="cardsCount">159 cards</span>
         <select class="cards-select" id="cardsSort">
           <option value="rank-desc">Rank (highest first)</option>
           <option value="rank-asc">Rank (lowest first)</option>
@@ -1065,7 +1068,7 @@
         <button class="cards-page-btn" id="cardsPagePrev" type="button" title="Previous page">‹</button>
         <span>Page</span>
         <input id="cardsPageInput" type="text" inputmode="numeric" value="1" aria-label="Page number">
-        <span id="cardsPageTotal">/ 18</span>
+        <span id="cardsPageTotal">/ 16</span>
         <button class="cards-page-btn" id="cardsPageNext" type="button" title="Next page">›</button>
         <button class="cards-page-btn" id="cardsPageLast" type="button" title="Last page">»</button>
       </div>
@@ -1654,7 +1657,7 @@ const DISCORD_CLIENT_ID = "1579479276078497886";
 const TEMP_DISABLE_LOGIN_GATE = true;
 /* Game version — bump this AND version.txt on every deploy so open games notice the update,
    show the top banner, refresh, and update automatically. */
-const GAME_VERSION = "1.31.0";
+const GAME_VERSION = "1.32.0";
 let updateCheckStarted=false, updateReloading=false;
 async function checkForGameUpdate(){
   if(updateReloading) return null;
@@ -2830,6 +2833,8 @@ function setSellMode(on, silent){
 let cardsPage=1;
 const CARDS_PAGE_SIZE=10;
 let cardsRaritySet=new Set();
+let cardsExtraMode=false;
+const isExtraRarity=r=>r==="Secret"||r==="Special";
 function cardsSortedFiltered(){
   const q=(($("cardsSearchInput")||{}).value||"").trim().toLowerCase();
   const ownedMode=($("cardsOwnedFilter")||{}).value||"all";
@@ -2839,6 +2844,7 @@ function cardsSortedFiltered(){
   const defaultOrder=all.slice().sort((a,b)=>(b.card.pts-a.card.pts)||(pullRate(a.card)-pullRate(b.card))||(a.idx-b.idx));
   const rankPos=new Map(defaultOrder.map((x,i)=>[x.card.id,i+1]));
   let list=all.filter(({card,idx})=>{
+    if(cardsExtraMode ? !isExtraRarity(card.rarity) : isExtraRarity(card.rarity)) return false;
     if(cardsRaritySet.size && !cardsRaritySet.has(card.rarity)) return false;
     const owned=counts[card.id]||0;
     if(ownedMode==="owned" && !owned) return false;
@@ -2862,7 +2868,7 @@ function cardsSortedFiltered(){
 }
 function renderCardsRarityChips(){
   const wrap=$("cardsRarityChips"); if(!wrap) return;
-  const order=["Common","Uncommon","Rare","Legendary","Mythical","Apex","Secret","Exotic","Special"];
+  const order=cardsExtraMode?["Secret","Special"]:["Common","Uncommon","Rare","Legendary","Mythical","Apex","Exotic"];
   wrap.innerHTML=order.map(r=>'<button type="button" class="cards-rar-chip'+(cardsRaritySet.has(r)?" active":"")+'" data-rarity="'+r+'" style="--rc:'+RARITY_INFO[r].color+'"><span class="cc-icon"></span><span style="color:'+RARITY_INFO[r].color+'">'+r+'</span></button>').join("");
   wrap.querySelectorAll("[data-rarity]").forEach(btn=>btn.addEventListener("click",()=>{
     const r=btn.dataset.rarity;
@@ -2903,8 +2909,24 @@ function renderCardsPage(){
     openCardDetail(btn.dataset.viewCard,"cards",copies.length?bestVariantOf(copies):null);
   }));
 }
+function updateCardsExtraBtn(){
+  const b=$("cardsExtraBtn"); if(!b) return;
+  b.classList.toggle("active", cardsExtraMode);
+  b.textContent = cardsExtraMode ? "← All cards" : "Extra";
+}
+function setCardsExtraMode(on){
+  cardsExtraMode=!!on;
+  cardsRaritySet.clear();
+  cardsPage=1;
+  updateCardsExtraBtn();
+  renderCardsRarityChips();
+  renderCardsPage();
+}
 function openCards(){
   cardsPage=1;
+  cardsExtraMode=false;
+  cardsRaritySet.clear();
+  updateCardsExtraBtn();
   $("collectionOverlay").classList.remove("open","page-mode");
   $("collModal").classList.remove("page-mode");
   $("leaderboardOverlay").classList.remove("open","page-mode");
@@ -2927,6 +2949,7 @@ function openCards(){
   renderCardsPage();
 }
 $("navCards").addEventListener("click", openCards);
+$("cardsExtraBtn").addEventListener("click", ()=>setCardsExtraMode(!cardsExtraMode));
 $("closeCardsBtn").addEventListener("click", closeCollection);
 $("cardsSearchInput").addEventListener("input", ()=>{ cardsPage=1; renderCardsPage(); });
 $("cardsOwnedFilter").addEventListener("change", ()=>{ cardsPage=1; renderCardsPage(); });
