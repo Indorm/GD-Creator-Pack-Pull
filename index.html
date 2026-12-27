@@ -171,6 +171,7 @@
   .pack-overlay .reveal-row.grid6 .flip-card{margin:0}
   @media(max-width:760px){.pack-overlay .reveal-row.grid6{grid-template-columns:repeat(6,156px)}}
   .pack-overlay-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  #afterOpen.sticky-bar{position:sticky;bottom:12px;z-index:20;background:rgba(4,6,12,.82);backdrop-filter:blur(6px);border:1.5px solid #263048;border-radius:16px;padding:12px 14px;box-shadow:0 12px 30px #000a}
   /* pack popup: the actual pack pops up to tear open (stacked behind for multi-open) */
   .pack-pop-overlay{position:fixed;inset:0;z-index:48;display:none;align-items:center;justify-content:center;overflow-y:auto;background:radial-gradient(ellipse at 50% 42%,rgba(4,6,12,.62) 0%,rgba(4,6,12,.90) 78%);padding:26px 12px}
   .pack-pop-overlay.show{display:flex}
@@ -2546,6 +2547,7 @@ function showReveal(pulls, mode){
   $("packOverlaySub").innerHTML="";
   $("packOverlaySub2").textContent=newCount>0 ? (newCount+" new card"+(newCount!==1?"s":"")+" this time!") : "No new cards this time, only duplicates.";
   $("afterOpen").style.display="none";
+  $("afterOpen").classList.toggle("sticky-bar", currentRevealMode==="multi");
   /* Cards flip themselves: single/multi staggered one-by-one, multi-pack all pop up together. */
   const els=[...row.querySelectorAll(".flip-card")];
   const stagger = els.length<=3 ? 700 : 260;
