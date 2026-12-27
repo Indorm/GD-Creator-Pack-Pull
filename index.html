@@ -1657,7 +1657,7 @@ const DISCORD_CLIENT_ID = "1579479276078497886";
 const TEMP_DISABLE_LOGIN_GATE = true;
 /* Game version — bump this AND version.txt on every deploy so open games notice the update,
    show the top banner, refresh, and update automatically. */
-const GAME_VERSION = "1.32.0";
+const GAME_VERSION = "1.33.0";
 let updateCheckStarted=false, updateReloading=false;
 async function checkForGameUpdate(){
   if(updateReloading) return null;
@@ -1932,7 +1932,7 @@ function avatarUrlFor(name, rarity){
 }
 const ytUrlFor = (name, rarity) => {
   if(name==="Vortrox" && rarity==="Special") return "https://www.youtube.com/@VortroxTwo";
-  if(name==="Hybrid") return "";
+  if(name==="Hybrid" || name==="Indorm") return ""; /* no YouTube channel */
   if(NO_CHANNEL[name]) return "https://www.youtube.com/results?search_query=" + encodeURIComponent(name + " Geometry Dash");
   return "https://www.youtube.com/@" + handleFor(name, rarity);
 }
