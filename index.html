@@ -2840,8 +2840,8 @@ $("collSearch").addEventListener("input", e=>{ collSearch=e.target.value.trim().
 function openCardChances(){
   const rowFor=r=>{
     const info=RARITY_INFO[r];
-    /* Apex tier chance is the sum of its cards' individual odds (1/2500 + 1/3000 + 1/3500 + 1/4250). */
-    const dispChance=r==="Apex"?Object.values(APEX_CARD_CHANCE).reduce((s,v)=>s+v,0):info.chance;
+    /* Apex is displayed at its natural 1 in 2500 here, even though its cards have individual odds. */
+    const dispChance=r==="Apex"?100/2500:info.chance;
     const oneIn=100/dispChance;
     const oneInTxt="1 in "+(oneIn>=100?Math.round(oneIn).toLocaleString():Math.round(oneIn*10)/10);
     const pctTxt=(Math.round(dispChance*100)/100)+"%";
