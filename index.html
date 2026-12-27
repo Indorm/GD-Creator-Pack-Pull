@@ -1654,7 +1654,7 @@ const DISCORD_CLIENT_ID = "1579479276078497886";
 const TEMP_DISABLE_LOGIN_GATE = true;
 /* Game version — bump this AND version.txt on every deploy so open games notice the update,
    show the top banner, refresh, and update automatically. */
-const GAME_VERSION = "1.26.0";
+const GAME_VERSION = "1.27.0";
 let updateCheckStarted=false, updateReloading=false;
 async function checkForGameUpdate(){
   if(updateReloading) return null;
@@ -2165,14 +2165,13 @@ function artFootHTML(card, opts={}){
   const yt = (opts.yt===false || !card.yt) ? "" :
     '<a class="art-handle" href="'+esc(card.yt)+'" target="_blank" rel="noopener" title="Open '+esc(card.name)+' on YouTube">@'+esc(handleFor(card.name, card.rarity))+'</a>';
   const copies = opts.copiesText ? '<span class="art-handle" style="cursor:default">'+esc(opts.copiesText)+'</span>' : "";
-  const note = card.note ? '<span class="art-note">'+esc(card.note)+'</span>' : "";
   const vBoost = opts.variant ? '<span class="rate" style="color:'+(EFFECTS[opts.variant]?EFFECTS[opts.variant].color||"#fbbf24":"#fbbf24")+'">'+esc(opts.variant)+' +'+EFFECTS[opts.variant].boost+'%</span>' : "";
   const rate = opts.rate ? '<span class="rate">'+fmtRate(card)+'</span>' : "";
   const copyBadge = opts.copies>1 ? '<span class="copy-badge">×'+opts.copies+'</span>' : "";
   const ptsShown = (opts.ptsOverride!=null) ? opts.ptsOverride : effectivePts(card, opts.variant||null);
   return '<div class="art-foot">'+
     '<div class="art-name" title="'+esc(card.name)+'">'+esc(card.name)+copyBadge+'</div>'+
-    '<div class="art-subrow"><div style="min-width:0">'+yt+copies+note+'</div><div class="art-pts"><span class="pts">'+ptsShown+' pts</span>'+vBoost+rate+'</div></div></div>';
+    '<div class="art-subrow"><div style="min-width:0">'+yt+copies+'</div><div class="art-pts"><span class="pts">'+ptsShown+' pts</span>'+vBoost+rate+'</div></div></div>';
 }
 function rarityPill(card){
   const light = ["Mythical","Apex"].includes(card.rarity);
