@@ -1654,7 +1654,7 @@ const DISCORD_CLIENT_ID = "1579479276078497886";
 const TEMP_DISABLE_LOGIN_GATE = true;
 /* Game version — bump this AND version.txt on every deploy so open games notice the update,
    show the top banner, refresh, and update automatically. */
-const GAME_VERSION = "1.28.0";
+const GAME_VERSION = "1.29.0";
 let updateCheckStarted=false, updateReloading=false;
 async function checkForGameUpdate(){
   if(updateReloading) return null;
@@ -3869,7 +3869,7 @@ function badgeIconSVG(id){
     shhhhh:{s:"oct",g:SLATE,gl:"chat",label:"150"},
     apex:{s:"shield",g:ORANGE,gl:"crown",label:"200"},
     exotic:{s:"hex",g:RAINBOW,gl:"orb",label:"250"},
-    unlucky:{s:"coin",g:GOLD,gl:"duck",label:"5"},
+    unlucky:{s:"coin",g:GOLD,gl:"duck",label:"7"},
     badluck:{s:"hex",g:RAINBOW,gl:"cloud",label:"20"},
     business:{s:"rrect",g:ORANGE,gl:"arrows",label:"1"},
     mythtrade:{s:"diamond",g:PURPLE,gl:"arrows",label:"100"},
@@ -3914,7 +3914,7 @@ const BADGE_DEFS=[
     {name:"More Shiny",target:5,icon:"moreshiny",desc:"Pull 5 Holo cards."},
     {name:"Holo Elite",target:50,icon:"holoelite",desc:"Pull 50 Holo cards."},
     {name:"Holographic",target:100,icon:"holographic",desc:"Pull 100 Holo cards."}]},
-  {id:"unlucky", name:"Unlucky Duck",icon:"🦆", desc:"Open 5 packs in a row without getting a Rare.", progress:()=>Math.min(state.badgeStats.dryRarePacks,5), target:5, stages:[{name:"Unlucky Duck",target:5,icon:"unlucky",desc:"Open 5 packs in a row without getting a Rare."}]},
+  {id:"unlucky", name:"Unlucky Duck",icon:"🦆", desc:"Open 7 packs in a row without getting a Rare.", progress:()=>Math.min(state.badgeStats.dryRarePacks,7), target:7, stages:[{name:"Unlucky Duck",target:7,icon:"unlucky",desc:"Open 7 packs in a row without getting a Rare."}]},
   {id:"badluck", name:"Bad Luck",    icon:"🌧️", desc:"Open 20 packs in a row without getting a Legendary.", progress:()=>Math.min(state.badgeStats.dryLegendaryPacks,20), target:20, stages:[{name:"Bad Luck",target:20,icon:"badluck",desc:"Open 20 packs in a row without getting a Legendary."}]},
   {id:"business", name:"Business at Work!", icon:"💼", desc:"Complete a trade with another player.", progress:()=>(state.badgeStats.everTrade||(state.recentTrades||[]).some(t=>t.status==="ACCEPTED"))?1:0, target:1, stages:[{name:"Business at Work!",target:1,icon:"business",desc:"Complete a trade with another player."}]},
   {id:"mythtrade",name:"Mythical Trade", icon:"💎", desc:"Get a Mythical or rarer card from a trade.", progress:()=>state.badgeStats.everMythicTrade?1:0, target:1, stages:[{name:"Mythical Trade",target:1,icon:"mythtrade",desc:"Get a Mythical or rarer card from a trade."}]},
@@ -3972,7 +3972,7 @@ function checkBadges(showToast){
   return newly;
 }
 const BADGE_FRAMES={packs:"#f59e0b",holo:"rainbow",duel:"#f59e0b",rarepull:"#3b82f6",legend:"#eab308",myth:"#a855f7",shhhhh:"#818cf8",apex:"#f97316",exotic:"rainbow",unlucky:"#facc15",badluck:"#94a3b8",business:"#22c55e",mythtrade:"#c026d3",scoobertbeat:"#38bdf8"};
-const BADGE_PILLS={packs:"500",holo:"100",duel:"15",rarepull:"35",legend:"50",myth:"100",shhhhh:"150",apex:"200",exotic:"250",unlucky:"5",badluck:"20",business:"1",mythtrade:"100",scoobertbeat:"BOT"};
+const BADGE_PILLS={packs:"500",holo:"100",duel:"15",rarepull:"35",legend:"50",myth:"100",shhhhh:"150",apex:"200",exotic:"250",unlucky:"7",badluck:"20",business:"1",mythtrade:"100",scoobertbeat:"BOT"};
 function currentStageDesc(def){
   const prog=def.progress();
   const next=def.stages.find(s=>prog<s.target);
