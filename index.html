@@ -201,7 +201,7 @@
   .card-back-sub{font-size:10px;font-weight:800;letter-spacing:4px;color:#94a3b8;text-align:center;margin-top:3px}
   .detail-face-back .card-back-smiley{width:172px}
   .face-front{transform:rotateY(180deg);border:7px solid var(--rc,#94a3b8);background:#101010;box-shadow:0 0 22px var(--rc,#0000);padding:0;align-items:stretch}
-  .face-front .art-media{flex:none;aspect-ratio:1/1;width:auto;margin:10px 10px 0}
+  .face-front .art-media{flex:none;aspect-ratio:21/20;width:auto;margin:12px 12px 0}
   .face-front .art-foot{flex:1;display:flex;flex-direction:column;justify-content:flex-end}
   .new-flag{position:absolute;top:10px;right:-30px;background:#ef4444;color:#fff;font-size:10px;font-weight:900;letter-spacing:1px;padding:3px 34px;transform:rotate(38deg);z-index:3;box-shadow:0 2px 6px #0008}
   .card-rarity{align-self:flex-start;font-size:10.5px;font-weight:900;letter-spacing:1.2px;padding:4px 10px;border-radius:999px;background:var(--rc);color:#0b1226;text-transform:uppercase}
@@ -306,7 +306,7 @@
   .cards-head{font-size:10px;letter-spacing:1.8px;color:#8492ad;font-weight:900;padding:10px 6px}
   .cards-rank{font-weight:900;color:#fff}
   .cards-cell-name{display:flex;align-items:center;gap:12px;min-width:0}
-  .cards-thumb{width:68px;height:48px;object-fit:cover;border-radius:6px;border:1.5px solid var(--rc);background:#1e293b;flex:none}
+  .cards-thumb{width:96px;height:68px;object-fit:cover;border-radius:6px;border:1.5px solid var(--rc);background:#1e293b;flex:none}
   .cards-name{font-weight:900;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .cards-ythandle{color:#c7d0e4;font-weight:700;font-size:13px;text-decoration:none}
   .cards-ythandle:hover{color:#5eead4}
@@ -336,9 +336,9 @@
   .below-holo{background:linear-gradient(90deg,#f87171,#fbbf24,#4ade80,#60a5fa,#c084fc);color:#fff;text-shadow:0 1px 3px #000a;box-shadow:0 3px 10px #000a}
   #mythicPopupCard{position:relative}
   #mythicPopupCard .odds-above-label{opacity:1}
-  .art-foot{background:transparent;padding:8px 12px 10px}
+  .art-foot{background:transparent;padding:12px 14px 14px}
   .art-subrow{display:flex;align-items:flex-end;gap:8px;margin-top:2px}
-  .art-card .art-media{flex:none;aspect-ratio:1/1;margin:10px 10px 0}
+  .art-card .art-media{flex:none;aspect-ratio:21/20}
   .art-card .art-foot{flex:1;display:flex;flex-direction:column;justify-content:flex-end}
   .art-foot .art-name{font-size:17px;font-weight:900;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;text-transform:uppercase}
   .copy-badge{display:inline-block;background:#f59e0b;color:#1c1206;font-size:10px;font-weight:900;border-radius:6px;padding:2px 7px;margin-left:7px;vertical-align:2px;box-shadow:0 1px 4px #0008}
@@ -350,7 +350,7 @@
   .art-pts .rate{display:block;font-size:9px;color:#65748f;font-weight:700;margin-top:1px}
   /* ---- pull effects: Holo / Jolly / Xmas / Xmas Spirit ---- */
   .art-variant{position:absolute;top:8px;right:8px;z-index:4;font-size:8.5px;font-weight:900;letter-spacing:.8px;padding:4px 8px;border-radius:6px;text-transform:uppercase;box-shadow:0 2px 8px #000a}
-  .art-variant-below{margin:5px 12px 0;align-self:flex-start;font-size:8.5px;font-weight:900;letter-spacing:.8px;padding:4px 8px;border-radius:6px;text-transform:uppercase;box-shadow:0 2px 8px #000a}
+  .art-variant-below{margin:8px 14px 0;align-self:flex-start;font-size:8.5px;font-weight:900;letter-spacing:.8px;padding:4px 8px;border-radius:6px;text-transform:uppercase;box-shadow:0 2px 8px #000a}
   .art-media.has-badge .art-variant{top:40px}
   .vtag-holo{background:linear-gradient(90deg,#f87171,#fbbf24,#4ade80,#60a5fa,#c084fc);color:#fff;text-shadow:0 1px 3px #000a;border:1px solid #ffffffcc}
   .vtag-jolly{background:#7f1d1de6;color:#fecaca;border:1px solid #ef4444}
@@ -1654,7 +1654,7 @@ const DISCORD_CLIENT_ID = "1579479276078497886";
 const TEMP_DISABLE_LOGIN_GATE = true;
 /* Game version — bump this AND version.txt on every deploy so open games notice the update,
    show the top banner, refresh, and update automatically. */
-const GAME_VERSION = "1.27.0";
+const GAME_VERSION = "1.28.0";
 let updateCheckStarted=false, updateReloading=false;
 async function checkForGameUpdate(){
   if(updateReloading) return null;
