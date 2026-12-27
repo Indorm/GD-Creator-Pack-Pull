@@ -168,9 +168,6 @@
   .pack-overlay .flip-card:first-child{margin-left:auto}
   .pack-overlay .flip-card:last-child{margin-right:auto}
   .pack-overlay .reveal-row.grid6{display:grid;grid-template-columns:repeat(6,180px);gap:16px;justify-content:center;overflow:visible;padding:24px 8px 18px}
-  .pack-overlay:has(.reveal-row.multi-pop){align-items:flex-start}
-  .pack-overlay .reveal-row.multi-pop{flex-direction:column;flex-wrap:nowrap;align-items:center;overflow:visible;padding:24px 8px 18px}
-  .reveal-row.multi-pop .flip-card{animation:popupIn .38s cubic-bezier(.2,1.4,.4,1) both}
   .pack-overlay .reveal-row.grid6 .flip-card{margin:0}
   @media(max-width:760px){.pack-overlay .reveal-row.grid6{grid-template-columns:repeat(6,156px)}}
   .pack-overlay-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
@@ -2535,8 +2532,7 @@ function showReveal(pulls, mode){
     row.appendChild(el);
   });
   row.classList.add("show");
-  row.classList.toggle("grid6", pulls.length>3 && currentRevealMode!=="multi");
-  row.classList.toggle("multi-pop", currentRevealMode==="multi");
+  row.classList.toggle("grid6", pulls.length>3);
   $("packOverlay").classList.add("show");
   const newCount=pulls.filter(p=>p.isNew).length;
   $("packOverlaySub").innerHTML="";
