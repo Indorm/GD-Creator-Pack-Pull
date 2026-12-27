@@ -751,7 +751,6 @@
       <div class="pack-left-lab">PACKS AVAILABLE</div>
       <div class="big-num"><span class="num" id="packText">5</span><span class="of">/ 5</span><span class="small" id="bonusLine" style="margin-left:auto;font-weight:900;color:#5eead4"></span></div>
       <div class="pack-blurb">One pack restocks every 8 minutes, up to 5. Bonus packs from selling stack past the limit.</div>
-      <div class="pack-left-stats small" id="statsBox"></div>
       <div id="oddsList" style="display:none"></div>
       <span id="bonusCount" style="display:none">0</span>
     </div>
@@ -2138,10 +2137,8 @@ function renderHUD(){
   // sell progress (collection page — per-rarity pack payouts, see SELL_PACKS)
   $("sellPips").innerHTML = "";
   $("sellText").textContent = "Legendary 2 · Mythical 3 · Secret 4 · Apex 6 · Exotic 15 packs each • "+state.totalSold+" sold total • "+state.bonusEarned+" bonus packs earned";
-  // stats
+  // stats (collection progress bar only; the old text stats block was removed from the pack area)
   const counts=ownedCounts(), uniq=Object.keys(counts).length;
-  $("statsBox").innerHTML =
-    "Packs opened: <b>"+state.packsOpened+"</b><br>Cards owned: <b>"+state.collection.length+"</b><br>Unique cards: <b>"+uniq+" / "+CARDS.length+"</b><br>Bonus packs held: <b>"+state.bonusPacks+"</b>";
   renderCollectionProgress(uniq);
   updateOpenAllBtn();
 }
