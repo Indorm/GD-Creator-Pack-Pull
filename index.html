@@ -604,8 +604,10 @@
   .dh-head b{font-variant-numeric:tabular-nums}
   .dh-bar{height:12px;border-radius:99px;background:#1e293b;overflow:hidden;margin:6px 0 12px;border:1px solid #ffffff22}
   .dh-bar i{display:block;height:100%;border-radius:99px;transition:width .5s ease}
-  #duelOppHealthBar{background:linear-gradient(90deg,#ef4444,#b91c1c)}
-  #duelPlayerHealthBar{background:linear-gradient(90deg,#ef4444,#b91c1c)}
+  #duelOppHealthBar{background:linear-gradient(90deg,#b91c1c,#450a0a)}
+  #duelPlayerHealthBar{background:linear-gradient(90deg,#b91c1c,#450a0a)}
+  .dh-with-amount{position:relative}
+  .dh-amount{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:11px;text-shadow:0 1px 3px #000;pointer-events:none;font-variant-numeric:tabular-nums}
   .dh-mid{text-align:center;font-size:9px;font-weight:900;letter-spacing:2px;color:#8492ad;margin-bottom:12px}
   .duel-health-bar-row{display:flex;align-items:center;gap:10px;margin:8px 2px}
   .duel-health-bar-row span{font-weight:900;font-size:12px;max-width:38%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -1274,7 +1276,7 @@
           <span style="flex:1"></span>
           <span class="small" id="duelPlayerInfo"></span>
         </div>
-        <div class="duel-health-bar-row you"><span id="duelPlayerHealthName" style="color:#67e8f9">YOU</span><div class="dh-bar duel-health-track"><i id="duelPlayerHealthBar"></i></div><b id="duelPlayerHealth">25</b></div>
+        <div class="duel-health-bar-row you"><div class="dh-bar duel-health-track dh-with-amount"><i id="duelPlayerHealthBar"></i><span id="duelPlayerHealth" class="dh-amount">25</span></div></div>
         <div class="duel-hand" id="duelHand"></div>
 
         <div class="duel-actions">
