@@ -304,7 +304,7 @@
   .cards-page-btn:disabled{opacity:.4;cursor:default}
   #cardsPageInput{width:52px;text-align:center;background:#05070c;border:1.5px solid #263048;border-radius:8px;color:#fff;padding:7px 4px;font-weight:900}
   .cards-table{border-top:1.5px solid #1c2436;margin-top:8px}
-  .cards-row{display:grid;grid-template-columns:52px minmax(180px,1.6fr) minmax(130px,1fr) 165px 70px 100px 74px 76px;gap:12px;align-items:center;padding:12px 6px;border-bottom:1px solid #151b29}
+  .cards-row{display:grid;grid-template-columns:52px minmax(180px,1.6fr) minmax(130px,1fr) 110px 70px 100px 74px 76px;gap:12px;align-items:center;padding:12px 6px;border-bottom:1px solid #151b29}
   .cards-head{font-size:10px;letter-spacing:1.8px;color:#8492ad;font-weight:900;padding:10px 6px}
   .cards-rank{font-weight:900;color:#fff}
   .cards-cell-name{display:flex;align-items:center;gap:12px;min-width:0}
@@ -312,7 +312,7 @@
   .cards-name{font-weight:900;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .cards-ythandle{color:#c7d0e4;font-weight:700;font-size:13px;text-decoration:none}
   .cards-ythandle:hover{color:#5eead4}
-  .cards-chance{color:#c7d0e4;font-weight:700;font-size:13px;line-height:1.35}
+  .cards-chance{color:#c7d0e4;font-weight:700;font-size:13px;white-space:nowrap}
   .cards-points{font-weight:800;color:#c7d0e4}
   .cards-rarity-text{font-weight:900;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--rc);white-space:nowrap}
   .cards-owned{font-weight:800;color:#c7d0e4;white-space:nowrap}
@@ -1657,7 +1657,7 @@ const DISCORD_CLIENT_ID = "1579479276078497886";
 const TEMP_DISABLE_LOGIN_GATE = true;
 /* Game version — bump this AND version.txt on every deploy so open games notice the update,
    show the top banner, refresh, and update automatically. */
-const GAME_VERSION = "1.35.0";
+const GAME_VERSION = "1.36.0";
 let updateCheckStarted=false, updateReloading=false;
 async function checkForGameUpdate(){
   if(updateReloading) return null;
@@ -1990,11 +1990,12 @@ function oneInTextFromPct(pct){
   const rounded=oneIn>=100 ? Math.round(oneIn) : Math.round(oneIn*10)/10;
   return "1 in "+rounded.toLocaleString();
 }
+/* Lists show only the natural (tier) chance; viewing a card shows its per-card chance. */
+function naturalOddsText(card){
+  return oneInTextFromPct(tierChancePct(card));
+}
 function cardOddsText(card){
-  const perCard=oneInTextFromPct(pullRate(card));
-  if(!perCard) return "";
-  const natural=oneInTextFromPct(tierChancePct(card));
-  return natural===perCard ? perCard : natural+" natural · "+perCard+" per card";
+  return oneInTextFromPct(pullRate(card));
 }
 
 /* ================= PULL EFFECTS (rolled per card) ================= */
@@ -2915,7 +2916,7 @@ function renderCardsPage(){
       '<span class="cards-rank">#'+rankPos.get(card.id)+'</span>'+
       '<span class="cards-cell-name"><img class="cards-thumb" src="'+esc(card.avatar)+'" alt="'+esc(card.name)+' profile picture" loading="lazy"><span class="cards-name">'+esc(card.name)+'</span></span>'+
       '<span class="hide-sm">'+(card.yt?'<a class="cards-ythandle" href="'+esc(card.yt)+'" target="_blank" rel="noopener">@'+esc(handleFor(card.name,card.rarity))+'</a>':"—")+'</span>'+
-      '<span class="hide-sm cards-chance">'+cardOddsText(card)+'</span>'+
+      '<span class="hide-sm cards-chance">'+naturalOddsText(card)+'</span>'+
       '<span class="cards-points">'+card.pts.toLocaleString()+'</span>'+
       '<span class="cards-rarity-text'+(card.rarity==="Exotic"?" rainbow-text":"")+'">'+esc(card.rarity)+'</span>'+
       '<span class="cards-owned">'+(owned?'<span style="color:#86efac">✓</span> '+owned:"—")+'</span>'+
@@ -3313,8 +3314,7 @@ function renderDetail(cardId, variantHint){
   rarEl.style.color = card.rarity==="Exotic" ? "" : card.color;
   const firstPulled = n>0 ? new Date(Math.min(...mine.map(c=>c.pulledAt))).toLocaleDateString() : "—";
   const ownText = n>0 ? countParts : "None yet";
-  const tierPct=tierChancePct(card);
-  const dropText='<span class="muted">Natural:</span> '+fmtPct(tierPct)+' (1 in '+Math.max(1,Math.round(100/tierPct)).toLocaleString()+') · <span class="muted">Per card:</span> '+chanceTextFromPct(rate)+(variantOf?'<br><span class="muted">With '+esc(variantOf)+':</span> '+chanceTextFromPct(rate*EFFECTS[variantOf].chance/100):"");
+  const dropText=(variantOf?'<span class="muted">Natural:</span> ':"")+chanceTextFromPct(rate)+(variantOf?'<br><span class="muted">With '+esc(variantOf)+':</span> '+chanceTextFromPct(rate*EFFECTS[variantOf].chance/100):"");
   const rows=[
     ["Creator", esc(card.name)],
     ["YouTube", card.yt ? '<a class="art-handle" style="font-size:13px;margin:0" href="'+esc(card.yt)+'" target="_blank" rel="noopener">▶ @'+esc(handleFor(card.name, card.rarity))+'</a>' : '<span class="muted">No YouTube profile</span>'],
