@@ -782,7 +782,7 @@
   .duel-how-card{background:#0d1430;border:2px solid var(--line);border-radius:16px;max-width:640px;width:100%;max-height:84vh;overflow-y:auto;padding:24px 26px;text-align:left;box-shadow:0 24px 60px #000c}
   .duel-how-card h3{margin:18px 0 6px;font-size:15px;letter-spacing:.4px;color:#7dd3fc}
   .duel-how-card h3:first-child{margin-top:0}
-  .duel-how-card p,.duel-how-card li{font-size:13.5px;line-height:1.55;color:#c7d0e4}
+  .duel-how-card p,.duel-how-card li{font-size:14.5px;line-height:1.6;color:#c7d0e4}
   .duel-how-card ul{margin:4px 0 4px 18px;padding:0}
   .duel-how-card b{color:#fff}
   .duel-how-card .how-close{text-align:center;margin-top:18px}
@@ -1434,38 +1434,48 @@
       <div class="duel-fx-pop" id="duelHowPop">
         <div class="duel-how-card">
           <div style="text-align:center;font-weight:900;font-size:22px">Duel — How to Play</div>
-          <h3>Goal</h3>
-          <p><b>Reduce your opponent from 25 health to zero to win.</b> Both players start with 25 health. Damage is only taken when a card attacks an <b>empty lane</b> (or flies over / hits empty lanes with a Wide Attack) — that damage is subtracted from the defender’s health at the end of the attacking turn. The health bars show each side’s remaining health.</p>
-          <h3>Setup</h3>
+          <h3>The goal</h3>
+          <p><b>Knock your opponent's health from 25 down to 0.</b> You only hurt their health when your card attacks an <b>empty lane</b>. If an enemy card is in the way, your card fights that instead.</p>
+          <h3>Before the duel: your deck</h3>
           <ul>
-            <li>Build a <b>12-card Duel Deck</b> with the <b>Duel Deck</b> button in the lobby — your picks appear in the 12 slots at the top of that tab. Any Common–Mythical card can be picked, even ones you haven't pulled. The deck makeup is <b>1 Mythical · 2 Legendary · 3 Rare · 3 Uncommon · 3 Common</b>. Don't want to choose? Tap <b>🎲 Random Deck</b> inside the tab to generate a full legal deck. Scoobert's deck has the same makeup.</li>
-            <li>Click the <b>duel pack</b> to tear it open: you draw <b>4 cards</b>, the other 8 wait in your pile. Your opening hand always contains at least <b>1 Common</b>.</li>
-            <li><b>Funtime Doggie</b> and <b>Spike</b> are added to your pile — they can never be in your opening hand, and they don't replace any card you picked.</li>
-            <li>Each side has <b>4 lanes</b>. Vs <b>Scoobert</b> you always attack first; in <b>online</b> duels, who goes first is random.</li>
+            <li>Pick 12 cards with the <b>Duel Deck</b> button. You can pick <b>any</b> Common–Mythical card, even ones you haven't pulled yet. Don't want to choose? Tap <b>🎲 Random Deck</b> to make one for you.</li>
+            <li>Your deck must be: <b>1 Mythical · 2 Legendary · 3 Rare · 3 Uncommon · 3 Common</b>.</li>
+            <li>To start, click the <b>duel pack</b> to tear it open. You draw 4 cards and can hold max 6. <b>Spike</b> and <b>Funtime Doggie</b> are added to your pile too.</li>
+            <li>Each side has <b>4 lanes</b>. Against <b>Scoobert</b> you always go first. Online, it's random.</li>
           </ul>
-          <h3>Energy</h3>
-          <p>You start with <b>1⚡ energy</b> and gain <b>+1⚡ at the start of each of your turns</b> (your opponent gains energy the same way — but their total is hidden from you). Playing cards costs energy: <b>Common 1⚡ · Uncommon 2⚡ · Rare 3⚡ · Legendary 3⚡ · Mythical 4⚡</b>. Click a hand card, then a glowing lane to play it.</p>
-          <p><b>Ripping:</b> double-tap a card you've played, or drag across it, to cut it in half and gain energy equal to its tier (the copy is destroyed for this duel only — your real collection is untouched).</p>
-          <h3>Your Turn</h3>
+          <h3>Energy ⚡</h3>
+          <p>You start with <b>1⚡</b> and get <b>+1⚡ every turn</b>. Playing a card costs energy:</p>
           <ul>
-            <li><b>Pull 1 card</b> (optional, once per turn): click your upright deck to draw, or the <b>Glungus Deck</b> for a Glungus. Your hand holds max <b>6</b> cards.</li>
-            <li>Play cards for energy, rip played cards for more energy.</li>
-            <li>Press <b>End Turn</b> — your cards lunge and attack in order, then the opponent takes their turn.</li>
+            <li>Common <b>1⚡</b> · Uncommon <b>2⚡</b> · Rare <b>3⚡</b> · Legendary <b>3⚡</b> · Mythical <b>4⚡</b></li>
+            <li><b>Ripping</b> gives energy back: double-tap a card you've played (or drag across it) to destroy it and gain energy — stronger cards give more. Ripping only affects this duel, not your real collection.</li>
           </ul>
-          <h3>Card Stats</h3>
+          <h3>Your turn</h3>
           <ul>
-            <li><b>Common:</b> 1⚔ / 1♥ &nbsp;·&nbsp; <b>Uncommon:</b> 2⚔ / 1–2♥ &nbsp;·&nbsp; <b>Rare:</b> 2–3⚔ / 2–3♥ &nbsp;·&nbsp; <b>Legendary:</b> 3–4⚔ / 2–3♥ &nbsp;·&nbsp; <b>Mythical:</b> 3–5⚔ / 2–4♥</li>
-            <li>On attack, a card lunges into the enemy card in front and damages it. Damaged cards shake and flash; a card at 0♥ is destroyed.</li>
+            <li><b>Pull (optional, once):</b> click your deck to draw a card, or the <b>Glungus Deck</b> for a Glungus (see below).</li>
+            <li><b>Play cards:</b> click a card in your hand, then click a glowing lane.</li>
+            <li><b>Rip</b> played cards if you need more energy.</li>
+            <li>Press <b>End Turn</b>. Your cards attack one by one, then your opponent goes.</li>
           </ul>
-          <h3>Special Cards &amp; Effects</h3>
+          <h3>Attacking</h3>
           <ul>
-            <li><b>Glungus Deck (∞):</b> every pull is a <b>Glungus</b> — 0⚔ / 1♥, costs 0⚡, rips for 1⚡. Rare roll: <b>1 in 50</b> Glungus pulls is <b>V1</b> (Special rarity — “When did he get here?”) who rips for <b>3⚡</b>. Scoobert also chooses each turn between his own deck and the Glungus Deck.</li>
-            <li><b>Funtime Doggie:</b> costs 2⚡. When played, he fills <b>two empty lanes</b> as two separate 1⚔ / 1♥ copies — but if only one lane is free, he becomes a single 1♥ / 2⚔ copy instead.</li>
-            <li>Two cards in each deck have a bonus effect — tap the symbol on any card in-game to see it:
-              <b>Charge</b> (instead of attacking, steals the front enemy’s damage and health, leaving it at 1♥), <b>Wide Attack</b> (front + both diagonals, max 1 damage), <b>Flying</b> (damage goes straight to health), <b>Follower</b> (slides in empty spots adjacent to an attacking card), <b>Spike</b> is its own Rare card (one guaranteed in each deck's pile; can't attack, bounces adjacent damage back at the attacker, can't sit next to another Spike).</li>
+            <li>⚔ is damage, ♥ is health. A card at <b>0♥</b> is destroyed.</li>
+            <li>Stats by rarity — <b>Common:</b> 1⚔/1♥ · <b>Uncommon:</b> 2⚔/1–2♥ · <b>Rare:</b> 2–3⚔/2–3♥ · <b>Legendary:</b> 3–4⚔/2–3♥ · <b>Mythical:</b> 3–5⚔/2–4♥</li>
+            <li>If the lane in front is empty, that damage goes straight to your opponent's health.</li>
           </ul>
-          <h3>After the Duel</h3>
-          <p>When a round ends, use the buttons under the board: <b>play Scoobert again</b> instantly, or <b>request a rematch</b> from a real opponent — they accept after a short wait and you run it back. Player search only finds people who have logged into Pack Pull with Discord; Scoobert is the only AI.</p>
+          <h3>Special cards</h3>
+          <ul>
+            <li><b>Glungus Deck:</b> instead of a normal card you pull a <b>Glungus</b> — 0⚔/1♥, free to play, rips for 1⚡. Handy when you have no energy. Rarely (1 in 50) it's <b>V1</b> instead, who rips for 3⚡.</li>
+            <li><b>Funtime Doggie:</b> fills two empty lanes with two 1⚔/1♥ copies — or one 2⚔/1♥ copy if only one lane is free.</li>
+            <li><b>Spike:</b> can't attack. Damage from a card next to it bounces back at that card. There's only one per deck.</li>
+            <li><b>Card effects:</b> some cards have a symbol on them — tap it to see what it does. <b>Charge</b> steals the front enemy's damage and health instead of attacking (leaving it at 1♥) · <b>Wide Attack</b> hits the front card and both diagonals (max 1 damage) · <b>Flying</b> skips the front card and hits health directly · <b>Follower</b> slides into empty spots next to an attacking card.</li>
+          </ul>
+          <h3>Tips</h3>
+          <ul>
+            <li>Not enough energy? Pull a Glungus, play it free, then rip it next turn for energy.</li>
+            <li>An empty lane is a door to your health — fill your lanes so enemy damage hits your cards, not you.</li>
+          </ul>
+          <h3>After the duel</h3>
+          <p>Use the buttons under the board to play Scoobert again or ask for a rematch. Online opponents are real players who logged in with Discord.</p>
           <div class="how-close"><button class="packs-open-btn" id="duelHowClose">Close</button></div>
         </div>
       </div>
@@ -1676,7 +1686,7 @@ const DISCORD_CLIENT_ID = "1579479276078497886";
 const TEMP_DISABLE_LOGIN_GATE = true;
 /* Game version — bump this AND version.txt on every deploy so open games notice the update,
    show the top banner, refresh, and update automatically. */
-const GAME_VERSION = "1.41.0";
+const GAME_VERSION = "1.42.0";
 let updateCheckStarted=false, updateReloading=false;
 async function checkForGameUpdate(){
   if(updateReloading) return null;
