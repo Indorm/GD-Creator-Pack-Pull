@@ -363,6 +363,10 @@
   .profile-banner-pick{border:2px solid #263048;border-radius:9px;overflow:hidden;cursor:pointer;background:#1e293b;padding:0}
   .profile-banner-pick img{width:100%;height:56px;object-fit:cover;display:block}
   .profile-banner-pick.sel{border-color:#38bdf8;box-shadow:0 0 0 2px #38bdf866}
+  .profile-color-picks{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px;align-items:center}
+  .profile-color-pick{width:44px;height:44px;border-radius:10px;border:2px solid #263048;cursor:pointer;padding:0}
+  .profile-color-pick.sel{border-color:#38bdf8;box-shadow:0 0 0 2px #38bdf866}
+  .profile-color-input{width:44px;height:44px;border:2px dashed #475569;border-radius:10px;background:none;padding:2px;cursor:pointer}
   .profile-field-lab{font-weight:900;font-size:13px;color:#c7d0e4;margin:16px 0 7px;letter-spacing:.4px}
   .profile-input,.profile-textarea,.profile-select{width:100%;background:#05070c;border:1.5px solid #263048;border-radius:10px;color:#fff;padding:11px 13px;font-weight:700;font-size:14px;font-family:inherit}
   .profile-textarea{min-height:84px;resize:vertical}
@@ -1635,8 +1639,8 @@
       <div style="flex:1"></div>
       <button class="nav-pill" id="pfCloseBtn">✕ Close</button>
     </div>
-    <div class="profile-field-lab">Banner — pick one of your cards</div>
-    <div class="profile-banner-picks" id="pfBannerPicks"></div>
+    <div class="profile-field-lab">Banner — pick a color</div>
+    <div class="profile-color-picks" id="pfColorPicks"></div>
     <div class="profile-field-lab">Bio</div>
     <textarea class="profile-textarea" id="pfBioInput" maxlength="140" placeholder="Tell other players about yourself…"></textarea>
     <div class="small" style="text-align:right;margin-top:4px"><span id="pfBioCount">0</span>/140</div>
@@ -1836,7 +1840,7 @@ const DISCORD_CLIENT_ID = "1579479276078497886";
 const TEMP_DISABLE_LOGIN_GATE = true;
 /* Game version — bump this AND version.txt on every deploy so open games notice the update,
    show the top banner, refresh, and update automatically. */
-const GAME_VERSION = "1.50.0";
+const GAME_VERSION = "1.51.0";
 let updateCheckStarted=false, updateReloading=false;
 async function checkForGameUpdate(){
   if(updateReloading) return null;
@@ -2229,7 +2233,7 @@ function defaultState(){
     dailyLogin:{streak:0,lastDay:""}, pityPacks:0, pityBonus:0, indivChain:0, badges:{earned:{}},
     badgeStats:{holoUniqueIds:[],dryRarePacks:0,dryLegendaryPacks:0,everLegendary:false,everMythical:false,everSecret:false,everApex:false,everHolo:false,everTrade:false,everMythicTrade:false,everBeatScoobert:false,everDuelWin:false},
     pullHistory:[], soundOn:true, duelDeckIds:null,
-    profile:{bannerCardId:null, bio:"", displayName:"", tradeRequestsFrom:"everyone", joinedAt:0}};
+    profile:{bannerCardId:null, bannerColor:"", bio:"", displayName:"", tradeRequestsFrom:"everyone", joinedAt:0}};
 }
 function save(){ try{ localStorage.setItem(SAVE_KEY, JSON.stringify(state)); }catch(e){} scheduleBackendSave(); }
 function tickRestock(){
@@ -3235,11 +3239,10 @@ function profileMiniCardHTML(card, variant, copies, total){
 function renderProfile(){
   const p=ensureProfile();
   const u=state.discord;
-  const banner=profileBannerCard();
-  const bImg=$("profileBannerImg");
-  if(banner){ bImg.src=banner.avatar; bImg.alt=banner.name+" banner artwork"; bImg.style.display=""; }
-  else bImg.style.display="none";
-  $("profileBannerLabel").textContent=banner?("#"+(CARDS.findIndex(c=>c.id===banner.id)+1)+" "+banner.name):"";
+  const bannerEl=document.querySelector(".profile-banner");
+  if(bannerEl) bannerEl.style.background=p.bannerColor||"";
+  $("profileBannerImg").style.display="none";
+  $("profileBannerLabel").style.display="none";
   const joined=p.joinedAt?new Date(p.joinedAt):null;
   $("profileJoined").textContent=joined?("Joined "+joined.toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"})):"";
   $("profileAvatar").src=u?discordAvatarUrl(u):packSmileySrc();
@@ -3294,20 +3297,24 @@ $("pfStatCardsOwned").addEventListener("click", openCollection);
 $("pfStatHolo").addEventListener("click", openCollection);
 $("profileRecentAll").addEventListener("click", openCollection);
 /* ---- Customize (banner + bio) ---- */
-let pfBannerPickId=null;
+let pfColorPick="";
+const PROFILE_BANNER_COLORS=["#38bdf8","#a855f7","#ef4444","#f59e0b","#22c55e","#ec4899","#f97316","#14b8a6","#6366f1","#eab308","#ffffff","#111827"];
 function updateBioCount(){ $("pfBioCount").textContent=($("pfBioInput").value||"").length; }
-function renderBannerPicks(){
-  const ownedIds=new Set(state.collection.map(i=>i.cardId));
-  const owned=CARDS.filter(c=>ownedIds.has(c.id));
-  $("pfBannerPicks").innerHTML=owned.length?owned.map(c=>'<button type="button" class="profile-banner-pick'+(pfBannerPickId===c.id?" sel":"")+'" data-banner-pick="'+esc(c.id)+'" title="'+esc(c.name)+'"><img src="'+esc(c.avatar)+'" alt="'+esc(c.name)+'" loading="lazy"></button>').join(""):'<div class="small">You do not own any cards yet — open some packs first!</div>';
-  $("pfBannerPicks").querySelectorAll("[data-banner-pick]").forEach(btn=>btn.addEventListener("click",()=>{ pfBannerPickId=btn.dataset.bannerPick; renderBannerPicks(); }));
+function renderColorPicks(){
+  const customVal=(pfColorPick&&pfColorPick.charAt(0)==="#")?pfColorPick:"#38bdf8";
+  $("pfColorPicks").innerHTML=PROFILE_BANNER_COLORS.map(c=>'<button type="button" class="profile-color-pick'+(pfColorPick===c?" sel":"")+'" data-banner-color="'+c+'" title="'+c+'" style="background:'+c+'"></button>').join("")
+    +'<input type="color" id="pfColorInput" class="profile-color-input" value="'+customVal+'" title="Custom color">'
+    +'<button type="button" class="profile-color-pick'+(!pfColorPick?" sel":"")+'" data-banner-color="" title="Default gradient" style="background:linear-gradient(135deg,#1e293b,#0b1226)"></button>';
+  $("pfColorPicks").querySelectorAll("[data-banner-color]").forEach(btn=>btn.addEventListener("click",()=>{ pfColorPick=btn.dataset.bannerColor; renderColorPicks(); }));
+  const ci=$("pfColorInput");
+  if(ci) ci.addEventListener("input",()=>{ pfColorPick=ci.value; document.querySelectorAll("#pfColorPicks .profile-color-pick").forEach(b=>b.classList.remove("sel")); ci.style.borderColor="#38bdf8"; ci.style.boxShadow="0 0 0 2px #38bdf866"; });
 }
 function openProfileCustomize(){
   const p=ensureProfile();
-  pfBannerPickId=p.bannerCardId;
+  pfColorPick=p.bannerColor||"";
   $("pfBioInput").value=p.bio||"";
   updateBioCount();
-  renderBannerPicks();
+  renderColorPicks();
   $("profileCustomizeOverlay").classList.add("open");
 }
 $("profileCustomizeBtn").addEventListener("click", openProfileCustomize);
@@ -3317,7 +3324,7 @@ $("pfCancelBtn").addEventListener("click", ()=>$("profileCustomizeOverlay").clas
 $("profileCustomizeOverlay").addEventListener("click", e=>{ if(e.target===$("profileCustomizeOverlay")) $("profileCustomizeOverlay").classList.remove("open"); });
 $("pfBannerSave").addEventListener("click", ()=>{
   const p=ensureProfile();
-  p.bannerCardId=pfBannerPickId||null;
+  p.bannerColor=pfColorPick||"";
   p.bio=$("pfBioInput").value.trim().slice(0,140);
   save();
   $("profileCustomizeOverlay").classList.remove("open");
@@ -4006,9 +4013,10 @@ function loadKnownPlayers(){
   try{ const p=JSON.parse(localStorage.getItem(KNOWN_PLAYERS_KEY)||"[]"); return Array.isArray(p)?p:[]; }catch(e){ return []; }
 }
 function ensureProfile(){
-  if(!state.profile || typeof state.profile!=="object") state.profile={bannerCardId:null,bio:"",displayName:"",tradeRequestsFrom:"everyone",joinedAt:0};
+  if(!state.profile || typeof state.profile!=="object") state.profile={bannerCardId:null,bannerColor:"",bio:"",displayName:"",tradeRequestsFrom:"everyone",joinedAt:0};
   const p=state.profile;
   if(p.bannerCardId===undefined) p.bannerCardId=null;
+  if(p.bannerColor===undefined) p.bannerColor="";
   if(p.bio===undefined) p.bio="";
   if(p.displayName===undefined) p.displayName="";
   if(["everyone","friends","none"].indexOf(p.tradeRequestsFrom)<0) p.tradeRequestsFrom="everyone";
