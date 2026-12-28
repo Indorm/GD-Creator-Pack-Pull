@@ -1657,7 +1657,7 @@ const DISCORD_CLIENT_ID = "1579479276078497886";
 const TEMP_DISABLE_LOGIN_GATE = true;
 /* Game version — bump this AND version.txt on every deploy so open games notice the update,
    show the top banner, refresh, and update automatically. */
-const GAME_VERSION = "1.33.0";
+const GAME_VERSION = "1.34.0";
 let updateCheckStarted=false, updateReloading=false;
 async function checkForGameUpdate(){
   if(updateReloading) return null;
@@ -1692,7 +1692,7 @@ const RARITY_INFO = {
   Common:    {rank:1, chance:64.9501215,color:"#94a3b8", pts:10},
   Uncommon:  {rank:2, chance:25,  color:"#22c55e", pts:20},
   Rare:      {rank:3, chance:6.6666667,color:"#3b82f6", pts:35},
-  Legendary: {rank:4, chance:1.1111111,   color:"#f59e0b", pts:50},
+  Legendary: {rank:4, chance:1.1111111,   color:"#f59e0b", pts:100},
   Mythical:  {rank:5, chance:0.1333333, color:"#c026d3", pts:100},
   Apex:      {rank:6, chance:0.1254341,color:"#ef4444", pts:200},
   Secret:    {rank:7, chance:0.67,color:"#fde047", pts:150},
@@ -1943,6 +1943,14 @@ function initialsFor(name){
   if(words.length>1) return (words[0][0]+words[1][0]).toUpperCase();
   return clean.slice(0,2).toUpperCase();
 }
+/* Per-card points overrides (cards not listed use their rarity's points) */
+const CARD_PTS_OVERRIDES = {
+  "The purgatori":1100,
+  "Michigun":950, "CuLuC":800, "Para":650, "Fnm04":500,
+  "Amplitron":450, "SyQual":425, "GDnacho":380, "NineDice":365, "insxne97":350,
+  "CairoX":335, "Robtop":320, "TheRealSailent":310, "CDmusic":300, "SrGuillester":285,
+  "Votchi":270, "KingSammelot":255, "Wpopoff":245, "Xander":230
+};
 const CARDS = [];
 Object.keys(POOLS).forEach(rarity=>{
   POOLS[rarity].forEach(name=>{
@@ -1950,7 +1958,7 @@ Object.keys(POOLS).forEach(rarity=>{
       id: slug(name)+"-"+slug(rarity), name, rarity,
       rank: RARITY_INFO[rarity].rank,
       chance: RARITY_INFO[rarity].chance,
-      pts: RARITY_INFO[rarity].pts,
+      pts: CARD_PTS_OVERRIDES[name]!=null ? CARD_PTS_OVERRIDES[name] : RARITY_INFO[rarity].pts,
       color: RARITY_INFO[rarity].color,
       poolSize: POOLS[rarity].length,
       avatar: avatarUrlFor(name, rarity),
