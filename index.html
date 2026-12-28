@@ -219,14 +219,14 @@
   /* Special: monochrome outline; hidden rarity (no home/leaderboard chip, no filter) */
   .r-Special.art-card{border:7px solid transparent;background:linear-gradient(#101010,#101010) padding-box,linear-gradient(150deg,#ffffff 0%,#94a3b8 38%,#f8fafc 52%,#334155 78%,#000000 100%) border-box}
   .r-Special .face-front,.r-Special.detail-face{border:7px solid transparent;background:linear-gradient(#101010,#101010) padding-box,linear-gradient(150deg,#ffffff 0%,#94a3b8 38%,#f8fafc 52%,#334155 78%,#000000 100%) border-box}
-  .r-Special .art-pill{border-color:#e2e8f0;background:linear-gradient(90deg,#f8fafc,#cbd5e1 40%,#64748b 75%,#0f172a);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .r-Special .art-pill{background:linear-gradient(150deg,#ffffff,#e2e8f0 45%,#94a3b8);color:#111827}
   .r-Special .art-pts .pts{background:linear-gradient(90deg,#f8fafc,#94a3b8 55%,#e2e8f0);-webkit-background-clip:text;background-clip:text;color:transparent}
   .r-Exotic .face-front{animation:holo 1s linear infinite;border-width:8px}
   /* Exotic: rainbow outline + rainbow rarity/points text */
   .rainbow-text{background:linear-gradient(90deg,#ef4444,#f97316,#facc15,#22c55e,#38bdf8,#a855f7);-webkit-background-clip:text;background-clip:text;color:transparent !important}
   .r-Exotic.art-card{border:7px solid transparent;background:linear-gradient(#101010,#101010) padding-box,conic-gradient(from 210deg,#ef4444,#f97316,#facc15,#22c55e,#38bdf8,#a855f7,#ef4444) border-box}
   .r-Exotic .face-front,.r-Exotic.detail-face{border:7px solid transparent;background:linear-gradient(#101010,#101010) padding-box,conic-gradient(from 210deg,#ef4444,#f97316,#facc15,#22c55e,#38bdf8,#a855f7,#ef4444) border-box}
-  .r-Exotic .art-pill{border-color:#f9a8d4;background:linear-gradient(90deg,#ef4444,#f97316,#facc15,#22c55e,#38bdf8,#a855f7);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .r-Exotic .art-pill{background:linear-gradient(90deg,#ef4444,#f97316,#facc15,#22c55e,#38bdf8,#a855f7);color:#111827}
   .r-Exotic .art-pts .pts{background:linear-gradient(90deg,#ef4444,#f97316,#facc15,#22c55e,#38bdf8,#a855f7);-webkit-background-clip:text;background-clip:text;color:transparent}
   /* Spotlight reveal (single packs, Mythical+) + multi-pack popups */
   .flip-card{transition:transform .3s}
@@ -1657,7 +1657,7 @@ const DISCORD_CLIENT_ID = "1579479276078497886";
 const TEMP_DISABLE_LOGIN_GATE = true;
 /* Game version — bump this AND version.txt on every deploy so open games notice the update,
    show the top banner, refresh, and update automatically. */
-const GAME_VERSION = "1.37.0";
+const GAME_VERSION = "1.38.0";
 let updateCheckStarted=false, updateReloading=false;
 async function checkForGameUpdate(){
   if(updateReloading) return null;
@@ -3132,6 +3132,8 @@ function renderCollection(){
   });
   /* duplicates are shown as ONE grouped card (×N badge), whatever effects their copies have */
   const groups=groupInstances(items);
+  /* FULL PRIORITY: Exotic cards always come first in the Collection tab */
+  groups.sort((a,b)=>((b.card.rarity==="Exotic")-(a.card.rarity==="Exotic")));
   const totalCopiesShown=groups.reduce((s,g)=>s+g.allCopies.length,0);
   const flabels=[]; if(collRaritySet.size) flabels.push([...collRaritySet].join(", ")); if(collEffectSet.size) flabels.push([...collEffectSet].join(", "));
   $("collCount").textContent = groups.length+" card"+(groups.length!==1?"s":"")+" shown ("+totalCopiesShown+" copies)"+(flabels.length?" • "+flabels.join(" + "):"")+(sellMode ? " · Sell mode ON — click a sellable card to select all its copies." : " · Tip: the ▶ @handle on a card opens that creator on YouTube.");
