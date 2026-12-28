@@ -364,29 +364,16 @@
   .vtag-jolly{background:#7f1d1de6;color:#fecaca;border:1px solid #ef4444}
   .vtag-xmas{background:#052e16e6;color:#86efac;border:1px solid #22c55e}
   .vtag-xmas-spirit{background:linear-gradient(90deg,#166534,#991b1b);color:#fff;border:1px solid #fbbf24}
-  .v-holo{box-shadow:0 0 18px #e0f2fe66}
+  .v-holo{box-shadow:0 0 18px #22d3ee66}
   .v-jolly{box-shadow:0 0 16px #ef444455}
   .v-xmas{box-shadow:0 0 16px #22c55e55}
   .v-xmas-spirit{box-shadow:0 0 22px #ef444466,0 0 34px #22c55e44}
   .v-holo .art-media::after,.v-xmas-spirit .art-media::after{content:"";position:absolute;inset:-45%;pointer-events:none;z-index:2}
-  /* Holo (Extreme Demon Gacha style): rainbow diagonal bands fill the whole card, pearl iridescent
-     border, soft flare + sparkles over the artwork. No thin white sheen line. */
-  .art-card.v-holo,.flip-card.v-holo .face-front,.detail-face.v-holo{
-    border:7px solid transparent;
-    background:
-      repeating-linear-gradient(115deg,#dc2626 0 30px,#ea580c 30px 60px,#f59e0b 60px 90px,#16a34a 90px 120px,#0284c7 120px 150px,#9333ea 150px 180px) padding-box,
-      linear-gradient(135deg,#ffffff,#a5f3fc 25%,#f9a8d4 50%,#fde68a 70%,#86efac 85%,#93c5fd) border-box;
-    animation:holoSlide 7s linear infinite;
-  }
-  @keyframes holoSlide{0%{background-position:0 0,0 0}100%{background-position:163px 76px,0 0}}
-  .v-holo .art-name{text-shadow:0 1px 3px #000c,0 0 6px #0008}
-  .v-holo .art-foot{background:linear-gradient(180deg,transparent,#00000052)}
-  .v-holo .art-handle{color:#fff;text-shadow:0 1px 2px #000c}
-  .v-holo .art-pts .pts,.v-holo .art-pts .rate{text-shadow:0 1px 2px #000d}
-  .v-holo .art-media::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:linear-gradient(120deg,#ef44445e,#f973165e,#facc155e,#22c55e5e,#38bdf85e,#a855f75e);mix-blend-mode:screen;animation:holoHue 7s linear infinite}
-  .v-holo .art-media::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:radial-gradient(circle at 18% 22%,#ffffff59 0 2px,transparent 3.2px),radial-gradient(circle at 72% 36%,#ffffff4d 0 1.6px,transparent 2.8px),radial-gradient(circle at 44% 66%,#ffffff40 0 1.8px,transparent 3px),radial-gradient(circle at 84% 80%,#ffffff3d 0 1.4px,transparent 2.6px),radial-gradient(ellipse 75% 48% at 28% 12%,#ffffff38,transparent 70%);animation:holoGlow 4.5s ease-in-out infinite alternate}
+  /* Holo: the original subtle rainbow wash (hue-cycling), plus a soft shine that follows
+     your cursor over the card and moves with the card as you spin it in detail view. */
+  .v-holo .art-media::before,.art-card.v-holo::before,.flip-card.v-holo .face-front::before,.detail-face.v-holo::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:linear-gradient(115deg,#ef444452,#f9731652,#facc1552,#22c55e52,#3b82f652,#a855f752);mix-blend-mode:screen;animation:holoHue 4s linear infinite}
+  .art-card.v-holo::after,.flip-card.v-holo .face-front::after,.detail-face.v-holo::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),#ffffff42,transparent 46%)}
   @keyframes holoHue{0%{filter:hue-rotate(0deg)}100%{filter:hue-rotate(360deg)}}
-  @keyframes holoGlow{from{opacity:.55}to{opacity:1}}
   .v-xmas-spirit .art-media::after{background:linear-gradient(115deg,transparent 30%,#22c55e73 42%,#ef444473 52%,#fbbf2459 60%,#22c55e66 68%,transparent 78%);animation:spiritSweep 2.8s linear infinite}
   /* Xmas Spirit: sweeps fully across the card, then loops with no pause */
   @keyframes spiritSweep{0%{transform:translateX(-60%)}100%{transform:translateX(60%)}}
@@ -1701,7 +1688,7 @@ const DISCORD_CLIENT_ID = "1579479276078497886";
 const TEMP_DISABLE_LOGIN_GATE = true;
 /* Game version — bump this AND version.txt on every deploy so open games notice the update,
    show the top banner, refresh, and update automatically. */
-const GAME_VERSION = "1.47.0";
+const GAME_VERSION = "1.48.0";
 let updateCheckStarted=false, updateReloading=false;
 async function checkForGameUpdate(){
   if(updateReloading) return null;
@@ -3369,7 +3356,21 @@ function applyDetailTransform(instant){
   el.style.transition = instant ? "none" : "transform .55s cubic-bezier(.3,1.2,.4,1)";
   const flipY=detailFlipped?180:0;
   el.style.transform="rotateX("+detailTilt.x+"deg) rotateY("+(flipY+detailTilt.y)+"deg)";
+  /* holo shine sweeps across the card as it spins */
+  const front=$("detailFront");
+  if(front){
+    front.style.setProperty("--mx", (50+42*Math.sin(detailTilt.y*Math.PI/180))+"%");
+    front.style.setProperty("--my", Math.max(10,Math.min(90,50-detailTilt.x*0.5))+"%");
+  }
 }
+/* holo shine follows the cursor over any holo card */
+document.addEventListener("pointermove", e=>{
+  const el=(e.target && e.target.closest) ? e.target.closest(".v-holo") : null;
+  if(!el) return;
+  const r=el.getBoundingClientRect(); if(!r.width||!r.height) return;
+  el.style.setProperty("--mx", Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100))+"%");
+  el.style.setProperty("--my", Math.max(0,Math.min(100,(e.clientY-r.top)/r.height*100))+"%");
+});
 function renderDetail(cardId, variantHint){
   const card=CARD_BY_ID[cardId]; if(!card) return;
   currentDetailId=cardId;
