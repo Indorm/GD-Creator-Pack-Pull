@@ -186,8 +186,8 @@
   .pack-pop-overlay.show .pack-pop-stack{animation:packpopin .45s cubic-bezier(.3,1.4,.5,1)}
   .pack-pop-cancel{margin-top:14px;background:none;border:none;color:#8492ad;font-weight:800;cursor:pointer;font-size:14px;padding:6px 14px}
   .pack-pop-cancel:hover{color:#e2e8f0}
-  @media(max-width:760px){.pack-overlay .flip-card{width:156px;height:252px}}
-  .flip-card{width:180px;height:291px;perspective:900px;cursor:pointer;position:relative;margin-bottom:40px}
+  @media(max-width:760px){.pack-overlay .flip-card{width:156px}}
+  .flip-card{width:180px;aspect-ratio:227/333;perspective:900px;cursor:pointer;position:relative;margin-bottom:40px}
   .flip-inner{position:relative;width:100%;height:100%;transition:transform .65s cubic-bezier(.3,1.3,.5,1);transform-style:preserve-3d}
   .flip-card.flipped .flip-inner{transform:rotateY(180deg)}
   .face{position:absolute;inset:0;border-radius:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;display:flex;flex-direction:column;align-items:center;padding:14px 12px}
@@ -1686,7 +1686,7 @@ const DISCORD_CLIENT_ID = "1579479276078497886";
 const TEMP_DISABLE_LOGIN_GATE = true;
 /* Game version — bump this AND version.txt on every deploy so open games notice the update,
    show the top banner, refresh, and update automatically. */
-const GAME_VERSION = "1.42.0";
+const GAME_VERSION = "1.43.0";
 let updateCheckStarted=false, updateReloading=false;
 async function checkForGameUpdate(){
   if(updateReloading) return null;
@@ -2629,7 +2629,7 @@ function showReveal(pulls, mode){
         '<div class="face face-back">'+cardBackHTML()+'</div>'+
         '<div class="face face-front" style="--rc:'+card.color+'">'+
           artMediaHTML(card, "", p.variant)+
-          artFootHTML(card,{rate:true, variant:p.variant})+
+          artFootHTML(card,{variant:p.variant})+
         '</div>'+
       '</div>'+
       ((p.isNew||p.isNewHolo)?'<span class="new-below-label '+(p.isNew?"below-new":"below-holo")+'">'+(p.isNew?"New":"New holo")+'</span>':"")+
