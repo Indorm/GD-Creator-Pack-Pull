@@ -1105,7 +1105,7 @@
         <div class="lb-stat">
           <div class="lab">EFFECT CARDS</div>
           <div class="val" id="lbHoloCount">0</div>
-          <div class="sub2">holo · jolly · xmas pulls</div>
+          <div class="sub2">holo · jolly pulls</div>
         </div>
       </div>
 
@@ -1113,11 +1113,11 @@
         <span class="rarity-chip" style="border-color:#94a3b866;color:#cbd5e1"><span class="dot" style="background:#94a3b8"></span>Common <b>10</b></span>
         <span class="rarity-chip" style="border-color:#22c55e66;color:#86efac"><span class="dot" style="background:#22c55e"></span>Uncommon <b>20</b></span>
         <span class="rarity-chip" style="border-color:#3b82f666;color:#93c5fd"><span class="dot" style="background:#3b82f6"></span>Rare <b>35</b></span>
-        <span class="rarity-chip" style="border-color:#f59e0b66;color:#fcd34d"><span class="dot" style="background:#f59e0b"></span>Legendary <b>50</b></span>
-        <span class="rarity-chip" style="border-color:#c026d366;color:#f0abfc"><span class="dot" style="background:#c026d3"></span>Mythical <b>100</b></span>
-        <span class="rarity-chip" style="border-color:#ef444466;color:#fca5a5"><span class="dot" style="background:#ef4444"></span>Apex <b>200</b></span>
+        <span class="rarity-chip" style="border-color:#f59e0b66;color:#fcd34d"><span class="dot" style="background:#f59e0b"></span>Legendary <b>100</b></span>
+        <span class="rarity-chip" style="border-color:#c026d366;color:#f0abfc"><span class="dot" style="background:#c026d3"></span>Mythical <b>230-450</b></span>
+        <span class="rarity-chip" style="border-color:#ef444466;color:#fca5a5"><span class="dot" style="background:#ef4444"></span>Apex <b>500-950</b></span>
         <span class="rarity-chip" id="lbSecretChip" style="border-color:#fde04788;color:#fde047"><span class="dot" style="background:#fde047"></span>Secret <b>150</b></span>
-        <span class="rarity-chip" id="lbExoticChip" style="border-color:#ec489988;color:#f9a8d4"><span class="dot" style="background:#ec4899"></span>Exotic <b>500</b></span>
+        <span class="rarity-chip" id="lbExoticChip" style="border-color:#ec489988;color:#f9a8d4"><span class="dot" style="background:#ec4899"></span>Exotic <b>1,100</b></span>
         <span class="rarity-chip" id="lbSpecialChip" style="border-color:#e2e8f088;color:#e2e8f0"><span class="dot" style="background:#e2e8f0"></span>Special <b>75</b></span>
       </div>
 
@@ -1657,7 +1657,7 @@ const DISCORD_CLIENT_ID = "1579479276078497886";
 const TEMP_DISABLE_LOGIN_GATE = true;
 /* Game version — bump this AND version.txt on every deploy so open games notice the update,
    show the top banner, refresh, and update automatically. */
-const GAME_VERSION = "1.36.0";
+const GAME_VERSION = "1.37.0";
 let updateCheckStarted=false, updateReloading=false;
 async function checkForGameUpdate(){
   if(updateReloading) return null;
