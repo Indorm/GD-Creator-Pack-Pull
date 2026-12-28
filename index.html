@@ -324,6 +324,50 @@
   .cards-trade-btn:disabled{opacity:.45;cursor:default}
   .cards-view-btn{background:#2a3348;border:1.5px solid #3b4a68;color:#fff;border-radius:9px;padding:7px 13px;font-weight:900;cursor:pointer;font-family:inherit}
   .cards-view-btn:hover{border-color:#38bdf8}
+  /* ---- Profile page ---- */
+  .profile-wrap{max-width:1120px;margin:0 auto}
+  .profile-card{background:#0d1526;border:1.5px solid #1e3a5f;border-radius:14px;overflow:hidden}
+  .profile-banner{position:relative;height:190px;background:linear-gradient(135deg,#1e293b,#0b1226)}
+  .profile-banner img{width:100%;height:100%;object-fit:cover;object-position:center 35%;display:block}
+  .profile-joined{position:absolute;top:10px;left:10px;background:#000000b3;color:#e2e8f0;font-size:11px;font-weight:800;padding:4px 9px;border-radius:7px}
+  .profile-banner-label{position:absolute;right:10px;bottom:10px;background:#000000b3;color:#e2e8f0;font-size:11px;font-weight:800;padding:4px 9px;border-radius:7px}
+  .profile-head{display:flex;gap:16px;align-items:flex-start;padding:0 18px 16px;flex-wrap:wrap}
+  .profile-id{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:-44px}
+  .profile-avatar{width:88px;height:88px;border-radius:14px;border:2px solid #00000088;object-fit:cover;background:#1e293b}
+  .profile-rank{background:#0b1226;border:1.5px solid #263048;border-radius:8px;color:#fff;font-weight:900;font-size:15px;padding:5px 10px;text-align:center;line-height:1.1}
+  .profile-rank small{display:block;font-size:8px;letter-spacing:2px;color:#8492ad}
+  .profile-namecol{flex:1;min-width:200px;padding-top:14px}
+  .profile-name{font-size:27px;font-weight:900;color:#7dd3fc;line-height:1.15}
+  .profile-bio{color:#c7d0e4;font-size:14px;margin-top:5px;white-space:pre-wrap;word-break:break-word}
+  .profile-actions{display:flex;gap:9px;padding-top:16px;flex-wrap:wrap}
+  .profile-btn{background:#1c2947;border:1.5px solid #263048;color:#e2e8f0;border-radius:10px;padding:10px 16px;font-weight:900;font-size:13px;cursor:pointer;font-family:inherit}
+  .profile-btn.primary{background:linear-gradient(180deg,#bae6fd,#38bdf8);color:#082f49;border-color:#38bdf8}
+  .profile-btn:hover{filter:brightness(1.15)}
+  .profile-sec{color:#38bdf8;font-size:17px;font-weight:900;margin:26px 0 10px}
+  .profile-progress{height:8px;background:#263048;border-radius:99px;overflow:hidden}
+  .profile-progress i{display:block;height:100%;background:linear-gradient(90deg,#0284c7,#38bdf8);border-radius:99px}
+  .profile-stats{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:16px}
+  .profile-stat .v{font-size:23px;font-weight:900;color:#fff}
+  .profile-stat .l{color:#8492ad;font-size:12px;margin-top:2px}
+  .profile-stat a{color:#7dd3fc;text-decoration:underline;cursor:pointer}
+  .profile-badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+  .profile-badge{background:#0d1430;border:1.5px solid #263048;border-radius:12px;padding:10px 6px;text-align:center;cursor:pointer}
+  .profile-badge.locked{opacity:.45;filter:grayscale(1)}
+  .profile-badge .badge-icon svg{width:52px;height:52px}
+  .profile-badge .bn{font-weight:900;font-size:11.5px;color:#fff;margin-top:5px}
+  .profile-badges .stage-dots{justify-content:center;margin-top:5px}
+  .profile-cards-row{display:flex;gap:12px;overflow-x:auto;padding:6px 2px 12px}
+  .profile-cards-row .art-card{flex:0 0 172px}
+  .profile-seeall{float:right;color:#7dd3fc;font-size:12.5px;cursor:pointer;text-decoration:underline;font-weight:800}
+  .profile-banner-picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:9px;max-height:320px;overflow-y:auto;margin-top:10px}
+  .profile-banner-pick{border:2px solid #263048;border-radius:9px;overflow:hidden;cursor:pointer;background:#1e293b;padding:0}
+  .profile-banner-pick img{width:100%;height:56px;object-fit:cover;display:block}
+  .profile-banner-pick.sel{border-color:#38bdf8;box-shadow:0 0 0 2px #38bdf866}
+  .profile-field-lab{font-weight:900;font-size:13px;color:#c7d0e4;margin:16px 0 7px;letter-spacing:.4px}
+  .profile-input,.profile-textarea,.profile-select{width:100%;background:#05070c;border:1.5px solid #263048;border-radius:10px;color:#fff;padding:11px 13px;font-weight:700;font-size:14px;font-family:inherit}
+  .profile-textarea{min-height:84px;resize:vertical}
+  .profile-input:focus,.profile-textarea:focus,.profile-select:focus{outline:none;border-color:#38bdf8}
+  @media(max-width:820px){.profile-stats{grid-template-columns:repeat(2,1fr)}.profile-banner{height:140px}.profile-avatar{width:68px;height:68px}}
   @media(max-width:820px){.cards-row{grid-template-columns:44px minmax(110px,1fr) 64px 84px 112px 64px}.cards-row .hide-sm{display:none}}
   /* ---- Full-bleed artwork card (collection / top10 / pack pulls) ---- */
   .art-card{position:relative;border:7px solid var(--rc,#334155);border-radius:16px;overflow:hidden;background:#101010;display:flex;flex-direction:column;box-shadow:0 8px 22px #000a;aspect-ratio:227/333}
@@ -1087,6 +1131,54 @@
   </div>
 </div>
 
+<!-- ============ PROFILE PAGE ============ -->
+<div class="overlay" id="profileOverlay">
+  <div class="modal" id="profileModal">
+    <div style="display:flex;justify-content:flex-end">
+      <button class="nav-pill" id="closeProfileBtn">← Home</button>
+    </div>
+    <div class="profile-wrap">
+      <div class="profile-card">
+        <div class="profile-banner">
+          <img id="profileBannerImg" alt="Profile banner">
+          <span class="profile-joined" id="profileJoined"></span>
+          <span class="profile-banner-label" id="profileBannerLabel"></span>
+        </div>
+        <div class="profile-head">
+          <div class="profile-id">
+            <img class="profile-avatar" id="profileAvatar" alt="Your profile picture">
+            <span class="profile-rank" id="profileRank">#1<small>RANK</small></span>
+          </div>
+          <div class="profile-namecol">
+            <div class="profile-name" id="profileName"></div>
+            <div class="profile-bio" id="profileBio"></div>
+          </div>
+          <div class="profile-actions">
+            <button type="button" class="profile-btn primary" id="profileCustomizeBtn">Customize</button>
+            <button type="button" class="profile-btn" id="profileEditBtn">Edit profile</button>
+            <button type="button" class="profile-btn" id="profileCollectionBtn">View collection</button>
+          </div>
+        </div>
+      </div>
+      <h3 class="profile-sec">Collection progress</h3>
+      <div class="profile-progress"><i id="profileProgressFill"></i></div>
+      <div class="profile-stats">
+        <div class="profile-stat"><div class="v" id="pfStatPoints">0</div><div class="l">Points</div></div>
+        <div class="profile-stat"><div class="v" id="pfStatCompletion">0%</div><div class="l" id="pfStatCompletionSub">Completion</div></div>
+        <div class="profile-stat"><div class="v"><a id="pfStatCardsOwned">0</a></div><div class="l">Cards owned</div></div>
+        <div class="profile-stat"><div class="v"><a id="pfStatHolo">0%</a></div><div class="l" id="pfStatHoloSub">Holo cards</div></div>
+        <div class="profile-stat"><div class="v" id="pfStatPacks">0</div><div class="l">Packs opened</div></div>
+      </div>
+      <h3 class="profile-sec">Badges</h3>
+      <div class="profile-badges" id="profileBadges"></div>
+      <h3 class="profile-sec">Favorite cards</h3>
+      <div class="profile-cards-row" id="profileFavs"></div>
+      <h3 class="profile-sec">Recently obtained <a class="profile-seeall" id="profileRecentAll">View all →</a></h3>
+      <div class="profile-cards-row" id="profileRecent"></div>
+    </div>
+  </div>
+</div>
+
 <!-- ============ LEADERBOARD PAGE ============ -->
 <div class="overlay" id="leaderboardOverlay">
   <div class="modal" id="leaderboardModal">
@@ -1532,6 +1624,61 @@
   </div>
 </div>
 
+<!-- ============ PROFILE CUSTOMIZE ============ -->
+<div class="overlay" id="profileCustomizeOverlay">
+  <div class="modal" style="max-width:640px">
+    <div class="modal-head">
+      <div>
+        <div class="coll-eyebrow">PROFILE</div>
+        <div class="coll-title">Customize</div>
+      </div>
+      <div style="flex:1"></div>
+      <button class="nav-pill" id="pfCloseBtn">✕ Close</button>
+    </div>
+    <div class="profile-field-lab">Banner — pick one of your cards</div>
+    <div class="profile-banner-picks" id="pfBannerPicks"></div>
+    <div class="profile-field-lab">Bio</div>
+    <textarea class="profile-textarea" id="pfBioInput" maxlength="140" placeholder="Tell other players about yourself…"></textarea>
+    <div class="small" style="text-align:right;margin-top:4px"><span id="pfBioCount">0</span>/140</div>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:16px">
+      <button class="btn btn-ghost" id="pfCancelBtn">Cancel</button>
+      <button class="packs-open-btn" id="pfBannerSave">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ EDIT PROFILE ============ -->
+<div class="overlay" id="profileEditOverlay">
+  <div class="modal" style="max-width:560px">
+    <div class="modal-head">
+      <div>
+        <div class="coll-eyebrow">PROFILE</div>
+        <div class="coll-title">Edit profile</div>
+      </div>
+      <div style="flex:1"></div>
+      <button class="nav-pill" id="pfEditCloseBtn">✕ Close</button>
+    </div>
+    <div class="profile-field-lab">Displayed username</div>
+    <input class="profile-input" id="pfNameInput" type="text" maxlength="24" placeholder="Your Discord username" autocomplete="off">
+    <div class="small" style="margin-top:5px">Leave blank to use your Discord username.</div>
+    <div class="profile-field-lab">Sound</div>
+    <label style="display:flex;align-items:center;gap:10px;font-weight:800;color:#e2e8f0;cursor:pointer">
+      <input type="checkbox" id="pfSoundInput" style="width:19px;height:19px;accent-color:#38bdf8"> 🔊 Play sounds
+    </label>
+    <div class="profile-field-lab">Accept trade requests from</div>
+    <select class="profile-select" id="pfTradeSelect">
+      <option value="everyone">Everyone</option>
+      <option value="friends">Friends only</option>
+      <option value="none">No one</option>
+    </select>
+    <div class="small" style="margin-top:5px">Friends = players who've logged in here. “No one” turns off trade requests from your profile's Request trade buttons.</div>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:20px">
+      <button class="btn btn-ghost" id="pfEditCancelBtn">Cancel</button>
+      <button class="packs-open-btn" id="pfEditSave">Save</button>
+    </div>
+  </div>
+</div>
+
 <!-- ============ CARD CHANCES ============ -->
 <div class="overlay" id="chancesOverlay">
   <div class="modal" style="max-width:560px">
@@ -1689,7 +1836,7 @@ const DISCORD_CLIENT_ID = "1579479276078497886";
 const TEMP_DISABLE_LOGIN_GATE = true;
 /* Game version — bump this AND version.txt on every deploy so open games notice the update,
    show the top banner, refresh, and update automatically. */
-const GAME_VERSION = "1.49.0";
+const GAME_VERSION = "1.50.0";
 let updateCheckStarted=false, updateReloading=false;
 async function checkForGameUpdate(){
   if(updateReloading) return null;
@@ -2081,7 +2228,8 @@ function defaultState(){
     collection:[], soldProgress:0, totalSold:0, bonusEarned:0, packsOpened:0, playerName:"You", favorites:[], discord:null, discordReferrals:[],
     dailyLogin:{streak:0,lastDay:""}, pityPacks:0, pityBonus:0, indivChain:0, badges:{earned:{}},
     badgeStats:{holoUniqueIds:[],dryRarePacks:0,dryLegendaryPacks:0,everLegendary:false,everMythical:false,everSecret:false,everApex:false,everHolo:false,everTrade:false,everMythicTrade:false,everBeatScoobert:false,everDuelWin:false},
-    pullHistory:[], soundOn:true, duelDeckIds:null};
+    pullHistory:[], soundOn:true, duelDeckIds:null,
+    profile:{bannerCardId:null, bio:"", displayName:"", tradeRequestsFrom:"everyone", joinedAt:0}};
 }
 function save(){ try{ localStorage.setItem(SAVE_KEY, JSON.stringify(state)); }catch(e){} scheduleBackendSave(); }
 function tickRestock(){
@@ -2854,6 +3002,12 @@ function setNavActive(page){
     $("cardsModal").classList.toggle("page-mode", cardsOn);
     $("navCards").classList.toggle("active", cardsOn);
   }
+  if($("profileOverlay")){
+    const profileOn = page==="profile";
+    $("profileOverlay").classList.toggle("open", profileOn);
+    $("profileOverlay").classList.toggle("page-mode", profileOn);
+    $("profileModal").classList.toggle("page-mode", profileOn);
+  }
   if($("duelOverlay")){
     const on = page==="duel";
     $("duelOverlay").classList.toggle("open", on);
@@ -2864,8 +3018,8 @@ function setNavActive(page){
 }
 function showHomeView(){
   if(sellMode) setSellMode(false,true);
-  ["collectionOverlay","cardsOverlay","leaderboardOverlay","questsOverlay","badgesOverlay","tradingOverlay"].forEach(id=>$(id).classList.remove("open","page-mode"));
-  ["collModal","cardsModal","leaderboardModal","questsModal","badgesModal","tradingModal"].forEach(id=>$(id).classList.remove("page-mode"));
+  ["collectionOverlay","cardsOverlay","profileOverlay","leaderboardOverlay","questsOverlay","badgesOverlay","tradingOverlay"].forEach(id=>$(id).classList.remove("open","page-mode"));
+  ["collModal","cardsModal","profileModal","leaderboardModal","questsModal","badgesModal","tradingModal"].forEach(id=>$(id).classList.remove("page-mode"));
   $("homePage").style.display="";
   $("siteFooter").style.display="";
   document.body.style.overflow="";
@@ -2982,7 +3136,9 @@ function openTradeRequestChooser(cardId){
   const card=CARD_BY_ID[cardId]; if(!card) return;
   const owners=cardOwners(cardId).slice().sort((a,b)=>discordDisplayName(a).localeCompare(discordDisplayName(b)));
   $("trqTitle").textContent="Who owns "+card.name+"?";
-  if(owners.length){
+  if(ensureProfile().tradeRequestsFrom==="none"){
+    $("trqBody").innerHTML='<div class="empty-state">Trade requests are turned off in your profile settings.<br><span class="small">Change it in Edit profile on your profile page.</span></div>';
+  } else if(owners.length){
     $("trqBody").innerHTML='<div class="small" style="margin-bottom:10px">Players who own this card — tap one to request a trade:</div>'+owners.map(p=>{
       const copies=generateTraderDeck(p.id).filter(i=>i.cardId===cardId).length;
       return '<button type="button" class="player-result" data-player-id="'+esc(p.id)+'">'+esc(discordDisplayName(p))+' <span class="small">×'+copies+" cop"+(copies!==1?"ies":"y")+'</span></button>';
@@ -3053,6 +3209,143 @@ $("cardsPageInput").addEventListener("change", e=>{
   renderCardsPage();
 });
 $("cardsPageInput").addEventListener("keydown", e=>{ if(e.key==="Enter") e.target.blur(); });
+/* ================= PROFILE PAGE ================= */
+function profileDeckPoints(instances){
+  return (instances||[]).reduce((s,i)=>{ const c=CARD_BY_ID[i.cardId]; return s+(c?effectivePts(c,i.variant||null):0); },0);
+}
+function profileRank(){
+  const mine=computePoints().total;
+  let rank=1;
+  searchableKnownPlayers().forEach(p=>{ if(profileDeckPoints(generateTraderDeck(p.id))>mine) rank++; });
+  return rank;
+}
+function profileBannerCard(){
+  const p=ensureProfile();
+  if(p.bannerCardId){ const c=CARDS.find(x=>x.id===p.bannerCardId); if(c) return c; }
+  const owned=rarestInstances();
+  if(owned.length) return CARD_BY_ID[owned[0].cardId];
+  return CARDS.find(c=>c.rarity==="Exotic") || CARDS[0];
+}
+function profileMiniCardHTML(card, variant, copies, total){
+  return '<div class="art-card mini-card r-'+card.rarity+variantClass(variant||null)+'" data-profile-card="'+esc(card.id)+'" data-profile-variant="'+esc(variant||"")+'" title="Click to view card" style="--rc:'+card.color+'">'
+    +artMediaHTML(card,"",variant||null)
+    +artFootHTML(card,{yt:false, variant:variant||null, copies:copies||1, ptsOverride:(total!=null?total:undefined)})
+    +'</div>';
+}
+function renderProfile(){
+  const p=ensureProfile();
+  const u=state.discord;
+  const banner=profileBannerCard();
+  const bImg=$("profileBannerImg");
+  if(banner){ bImg.src=banner.avatar; bImg.alt=banner.name+" banner artwork"; bImg.style.display=""; }
+  else bImg.style.display="none";
+  $("profileBannerLabel").textContent=banner?("#"+(CARDS.findIndex(c=>c.id===banner.id)+1)+" "+banner.name):"";
+  const joined=p.joinedAt?new Date(p.joinedAt):null;
+  $("profileJoined").textContent=joined?("Joined "+joined.toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"})):"";
+  $("profileAvatar").src=u?discordAvatarUrl(u):packSmileySrc();
+  $("profileAvatar").alt=u?(discordDisplayName(u)+" profile picture"):"Your profile picture";
+  $("profileRank").innerHTML="#"+profileRank()+"<small>RANK</small>";
+  $("profileName").textContent=u?discordDisplayName(u):"Player";
+  $("profileBio").textContent=p.bio||"";
+  const pts=computePoints();
+  const counts=ownedCounts(); const uniq=Object.keys(counts).length;
+  const pct=CARDS.length?(uniq/CARDS.length*100):0;
+  $("profileProgressFill").style.width=pct+"%";
+  $("pfStatPoints").textContent=pts.total.toLocaleString();
+  $("pfStatCompletion").textContent=pct.toFixed(2)+"%";
+  $("pfStatCompletionSub").textContent="Completion ("+uniq+" / "+CARDS.length+")";
+  $("pfStatCardsOwned").textContent=state.collection.length.toLocaleString();
+  const holoCopies=state.collection.filter(i=>i.variant==="Holo").length;
+  const holoPct=state.collection.length?(holoCopies/state.collection.length*100):0;
+  $("pfStatHolo").textContent=holoPct.toFixed(2)+"%";
+  $("pfStatHoloSub").textContent="Holo cards ("+holoCopies+" copies)";
+  $("pfStatPacks").textContent=state.packsOpened.toLocaleString();
+  ensureBadgeData();
+  $("profileBadges").innerHTML=BADGE_DEFS.map(def=>{
+    const prog=def.progress();
+    const done=def.stages.filter(s=>prog>=s.target).length;
+    const iconId=def.stages[Math.max(0,done-1)].icon||def.id;
+    const dots='<div class="stage-dots">'+def.stages.map((s,i)=>'<span class="'+(i<done?"on":"")+'"></span>').join("")+'</div>';
+    return '<div class="profile-badge'+(done?"":" locked")+'" data-profile-badge="'+def.id+'" title="'+esc(currentStageDesc(def))+'"><span class="badge-icon">'+(done?badgeIconSVG(iconId):lockBadgeSVG())+'</span><div class="bn">'+esc(def.name)+'</div>'+dots+'</div>';
+  }).join("");
+  $("profileBadges").querySelectorAll("[data-profile-badge]").forEach(el=>el.addEventListener("click",()=>openBadgeDetail(el.dataset.profileBadge)));
+  const allGroups=groupInstances(state.collection);
+  const groupById=new Map(allGroups.map(g=>[g.card.id,g]));
+  const favGroups=(state.favorites||[]).map(id=>groupById.get(id)||(CARD_BY_ID[id]?{card:CARD_BY_ID[id],variant:null,total:effectivePts(CARD_BY_ID[id],null),allCopies:[],instances:[]}:null)).filter(Boolean);
+  $("profileFavs").innerHTML=favGroups.length?favGroups.map(g=>profileMiniCardHTML(g.card,g.variant,g.allCopies&&g.allCopies.length?g.allCopies.length:1,g.total)).join(""):'<div class="empty-state" style="flex:1">No favorite cards yet — tap ★ on a card to favorite it.</div>';
+  const recentGroups=groupInstances(state.collection.slice().sort((a,b)=>(b.pulledAt||0)-(a.pulledAt||0))).slice(0,7);
+  $("profileRecent").innerHTML=recentGroups.length?recentGroups.map(g=>profileMiniCardHTML(g.card,g.variant,g.allCopies.length,g.total)).join(""):'<div class="empty-state" style="flex:1">No cards yet — open a pack!</div>';
+  document.querySelectorAll("[data-profile-card]").forEach(el=>el.addEventListener("click",()=>openCardDetail(el.dataset.profileCard,"profile",el.dataset.profileVariant||null)));
+}
+function openProfile(){
+  ensureProfile();
+  ["collectionOverlay","cardsOverlay","leaderboardOverlay","questsOverlay","badgesOverlay","tradingOverlay"].forEach(id=>$(id).classList.remove("open","page-mode"));
+  ["collModal","cardsModal","leaderboardModal","questsModal","badgesModal","tradingModal"].forEach(id=>$(id).classList.remove("page-mode"));
+  $("homePage").style.display="none";
+  $("siteFooter").style.display="none";
+  document.body.style.overflow="";
+  setNavActive("profile");
+  window.scrollTo(0,0);
+  renderProfile();
+}
+$("closeProfileBtn").addEventListener("click", closeCollection);
+$("profileCollectionBtn").addEventListener("click", openCollection);
+$("pfStatCardsOwned").addEventListener("click", openCollection);
+$("pfStatHolo").addEventListener("click", openCollection);
+$("profileRecentAll").addEventListener("click", openCollection);
+/* ---- Customize (banner + bio) ---- */
+let pfBannerPickId=null;
+function updateBioCount(){ $("pfBioCount").textContent=($("pfBioInput").value||"").length; }
+function renderBannerPicks(){
+  const ownedIds=new Set(state.collection.map(i=>i.cardId));
+  const owned=CARDS.filter(c=>ownedIds.has(c.id));
+  $("pfBannerPicks").innerHTML=owned.length?owned.map(c=>'<button type="button" class="profile-banner-pick'+(pfBannerPickId===c.id?" sel":"")+'" data-banner-pick="'+esc(c.id)+'" title="'+esc(c.name)+'"><img src="'+esc(c.avatar)+'" alt="'+esc(c.name)+'" loading="lazy"></button>').join(""):'<div class="small">You do not own any cards yet — open some packs first!</div>';
+  $("pfBannerPicks").querySelectorAll("[data-banner-pick]").forEach(btn=>btn.addEventListener("click",()=>{ pfBannerPickId=btn.dataset.bannerPick; renderBannerPicks(); }));
+}
+function openProfileCustomize(){
+  const p=ensureProfile();
+  pfBannerPickId=p.bannerCardId;
+  $("pfBioInput").value=p.bio||"";
+  updateBioCount();
+  renderBannerPicks();
+  $("profileCustomizeOverlay").classList.add("open");
+}
+$("profileCustomizeBtn").addEventListener("click", openProfileCustomize);
+$("pfBioInput").addEventListener("input", updateBioCount);
+$("pfCloseBtn").addEventListener("click", ()=>$("profileCustomizeOverlay").classList.remove("open"));
+$("pfCancelBtn").addEventListener("click", ()=>$("profileCustomizeOverlay").classList.remove("open"));
+$("profileCustomizeOverlay").addEventListener("click", e=>{ if(e.target===$("profileCustomizeOverlay")) $("profileCustomizeOverlay").classList.remove("open"); });
+$("pfBannerSave").addEventListener("click", ()=>{
+  const p=ensureProfile();
+  p.bannerCardId=pfBannerPickId||null;
+  p.bio=$("pfBioInput").value.trim().slice(0,140);
+  save();
+  $("profileCustomizeOverlay").classList.remove("open");
+  renderProfile();
+  toast("Profile saved! 🎨");
+});
+/* ---- Edit profile (display name, sound, trade requests) ---- */
+function openProfileEdit(){
+  const p=ensureProfile();
+  $("pfNameInput").value=p.displayName||"";
+  $("pfSoundInput").checked=state.soundOn!==false;
+  $("pfTradeSelect").value=p.tradeRequestsFrom||"everyone";
+  $("profileEditOverlay").classList.add("open");
+}
+$("profileEditBtn").addEventListener("click", openProfileEdit);
+$("pfEditCloseBtn").addEventListener("click", ()=>$("profileEditOverlay").classList.remove("open"));
+$("pfEditCancelBtn").addEventListener("click", ()=>$("profileEditOverlay").classList.remove("open"));
+$("profileEditOverlay").addEventListener("click", e=>{ if(e.target===$("profileEditOverlay")) $("profileEditOverlay").classList.remove("open"); });
+$("pfEditSave").addEventListener("click", ()=>{
+  const p=ensureProfile();
+  p.displayName=$("pfNameInput").value.trim().slice(0,24);
+  state.soundOn=$("pfSoundInput").checked;
+  p.tradeRequestsFrom=$("pfTradeSelect").value;
+  save();
+  $("profileEditOverlay").classList.remove("open");
+  renderDiscordArea(); renderLeaderboard(); renderProfile();
+  toast("Profile saved! ✏️");
+});
 function openCollection(){
   selected.clear();
   $("leaderboardOverlay").classList.remove("open","page-mode");
@@ -3431,14 +3724,14 @@ function renderDetail(cardId, variantHint){
 }
 function openCardDetail(cardId, returnTo, variantHint){
   detailReturn=returnTo||"home";
-  ["collectionOverlay","cardsOverlay","leaderboardOverlay","questsOverlay","badgesOverlay","tradingOverlay"].forEach(id=>$(id).classList.remove("open","page-mode"));
-  ["collModal","cardsModal","leaderboardModal","questsModal","badgesModal","tradingModal"].forEach(id=>$(id).classList.remove("page-mode"));
+  ["collectionOverlay","cardsOverlay","profileOverlay","leaderboardOverlay","questsOverlay","badgesOverlay","tradingOverlay"].forEach(id=>$(id).classList.remove("open","page-mode"));
+  ["collModal","cardsModal","profileModal","leaderboardModal","questsModal","badgesModal","tradingModal"].forEach(id=>$(id).classList.remove("page-mode"));
   $("cardDetailOverlay").classList.add("open","page-mode");
   $("cardDetailModal").classList.add("page-mode");
   $("homePage").style.display="none";
   $("siteFooter").style.display="none";
   document.body.style.overflow="";
-  setNavActive(detailReturn==="collection" ? "collection" : detailReturn==="cards" ? "cards" : "home");
+  setNavActive(detailReturn==="collection" ? "collection" : detailReturn==="cards" ? "cards" : detailReturn==="profile" ? "profile" : "home");
   window.scrollTo(0,0);
   renderDetail(cardId, variantHint||null);
 }
@@ -3457,6 +3750,12 @@ function closeCardDetail(){
     $("homePage").style.display="none"; $("siteFooter").style.display="none";
     setNavActive("cards");
     renderCardsPage();
+  } else if(detailReturn==="profile"){
+    $("profileOverlay").classList.add("open","page-mode");
+    $("profileModal").classList.add("page-mode");
+    $("homePage").style.display="none"; $("siteFooter").style.display="none";
+    setNavActive("profile");
+    renderProfile();
   } else {
     $("homePage").style.display=""; $("siteFooter").style.display="";
     setNavActive("home");
@@ -3706,15 +4005,30 @@ const KNOWN_PLAYERS_KEY="gd-known-players-v1";
 function loadKnownPlayers(){
   try{ const p=JSON.parse(localStorage.getItem(KNOWN_PLAYERS_KEY)||"[]"); return Array.isArray(p)?p:[]; }catch(e){ return []; }
 }
+function ensureProfile(){
+  if(!state.profile || typeof state.profile!=="object") state.profile={bannerCardId:null,bio:"",displayName:"",tradeRequestsFrom:"everyone",joinedAt:0};
+  const p=state.profile;
+  if(p.bannerCardId===undefined) p.bannerCardId=null;
+  if(p.bio===undefined) p.bio="";
+  if(p.displayName===undefined) p.displayName="";
+  if(["everyone","friends","none"].indexOf(p.tradeRequestsFrom)<0) p.tradeRequestsFrom="everyone";
+  if(!p.joinedAt && state.discord && state.discord.id){
+    const rec=loadKnownPlayers().find(x=>x.id===state.discord.id);
+    p.joinedAt=(rec && (rec.firstLogin||rec.lastLogin)) || Date.now();
+  }
+  return p;
+}
 function discordDisplayName(u){
   /* Show the player's Discord username (their handle/nickname), NOT their full global display name. */
   if(!u) return "Player";
+  try{ if(state && state.discord && u.id===state.discord.id && state.profile && String(state.profile.displayName||"").trim()) return String(state.profile.displayName).trim(); }catch(e){}
   return u.username || "Player";
 }
 function registerKnownPlayer(u){
   if(!u || !u.id) return;
+  const existing=loadKnownPlayers().find(p=>p.id===u.id);
   const list=loadKnownPlayers().filter(p=>p.id!==u.id);
-  list.push({id:u.id, username:u.username, avatar:u.avatar||null, lastLogin:Date.now()});
+  list.push({id:u.id, username:u.username, avatar:u.avatar||null, firstLogin:(existing&&existing.firstLogin)||Date.now(), lastLogin:Date.now()});
   try{ localStorage.setItem(KNOWN_PLAYERS_KEY, JSON.stringify(list)); }catch(e){}
 }
 /* Real people only: players who have actually logged into the game with Discord on this browser (local directory - no server exists yet). */
@@ -3758,9 +4072,9 @@ function renderDiscordArea(){
   const u=state.discord;
   if(u && u.id){
     registerKnownPlayer(u);
-    el.innerHTML='<span class="nav-pill" style="cursor:default" title="Logged in with Discord as '+esc(u.username||"")+'"><img src="'+discordAvatarUrl(u)+'" alt="" style="width:30px;height:30px;border-radius:50%;object-fit:cover"> '+esc(discordDisplayName(u))+'</span>';
+    el.innerHTML='<span class="nav-pill" style="cursor:pointer" title="View your profile"><img src="'+discordAvatarUrl(u)+'" alt="" style="width:30px;height:30px;border-radius:50%;object-fit:cover"> '+esc(discordDisplayName(u))+'</span>';
     const profileEl=el.firstElementChild;
-    if(profileEl) profileEl.addEventListener("click", e=>{ e.preventDefault(); e.stopPropagation(); });
+    if(profileEl) profileEl.addEventListener("click", e=>{ e.preventDefault(); e.stopPropagation(); openProfile(); });
   } else {
     el.innerHTML='<button class="nav-pill discord-login" id="discordLoginBtn">Login with Discord</button>';
     $("discordLoginBtn").addEventListener("click", discordLogin);
@@ -3878,6 +4192,7 @@ function ensureAudio(){
 document.addEventListener("pointerdown", ()=>ensureAudio(), {passive:true});
 document.addEventListener("keydown", ()=>ensureAudio());
 function playSound(kind){
+  try{ if(state && state.soundOn===false) return; }catch(e){}
   ensureAudio(); if(!audioCtx) return;
   const t=audioCtx.currentTime;
   const master=audioCtx.createGain(); master.gain.value=0.16; master.connect(audioCtx.destination);
@@ -5536,8 +5851,8 @@ function duelCancelSearch(){
   $("duelSearchingBox").style.display="none"; $("duelLobby").style.display="";
 }
 function openDuel(){
-  ["collectionOverlay","cardsOverlay","leaderboardOverlay","questsOverlay","badgesOverlay","tradingOverlay"].forEach(id=>$(id).classList.remove("open","page-mode"));
-  ["collModal","cardsModal","leaderboardModal","questsModal","badgesModal","tradingModal"].forEach(id=>$(id).classList.remove("page-mode"));
+  ["collectionOverlay","cardsOverlay","profileOverlay","leaderboardOverlay","questsOverlay","badgesOverlay","tradingOverlay"].forEach(id=>$(id).classList.remove("open","page-mode"));
+  ["collModal","cardsModal","profileModal","leaderboardModal","questsModal","badgesModal","tradingModal"].forEach(id=>$(id).classList.remove("page-mode"));
   const ov=$("duelOverlay");
   ov.classList.add("open","page-mode");
   $("duelModal").classList.add("page-mode");
