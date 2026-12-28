@@ -194,7 +194,7 @@
   .flip-card.flipped .flip-inner{transform:rotateY(180deg)}
   .face{position:absolute;inset:0;border-radius:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;display:flex;flex-direction:column;align-items:center;padding:14px 12px}
   .face-back{background:#000;border:4.5px solid #64748b;justify-content:center;gap:2px}
-  .detail-face-back{background:#000;border-color:var(--rc,#64748b);align-items:center;justify-content:center;text-align:center}
+  .detail-face-back{background:#000;border-color:#64748b;align-items:center;justify-content:center;text-align:center}
   .card-back-smiley{position:relative;width:150px;margin:0 auto;flex:none}
   .card-back-smiley img{width:100%;height:auto;display:block}
   .card-back-hat{width:92px;top:-28px}
@@ -1688,7 +1688,7 @@ const DISCORD_CLIENT_ID = "1579479276078497886";
 const TEMP_DISABLE_LOGIN_GATE = true;
 /* Game version — bump this AND version.txt on every deploy so open games notice the update,
    show the top banner, refresh, and update automatically. */
-const GAME_VERSION = "1.45.0";
+const GAME_VERSION = "1.46.0";
 let updateCheckStarted=false, updateReloading=false;
 async function checkForGameUpdate(){
   if(updateReloading) return null;
@@ -3375,8 +3375,9 @@ function renderDetail(cardId, variantHint){
   front.className="detail-face r-"+card.rarity+variantClass(variantOf);
   front.style.setProperty("--rc", card.color);
   front.innerHTML=artMediaHTML(card,"",variantOf)+artFootHTML(card,{rate:true,variant:variantOf});
-  $("detailBack").className="detail-face detail-face-back"+variantClass(variantOf);
-  $("detailBack").style.setProperty("--rc", card.color);
+  /* card back always looks the same: grey outline, no rarity color or holo effect */
+  $("detailBack").className="detail-face detail-face-back";
+  $("detailBack").style.setProperty("--rc", "#64748b");
   $("detailBack").innerHTML=cardBackHTML();
   applyDetailTransform(false);
   $("detailTitle").textContent="#"+idx+" "+card.name;
