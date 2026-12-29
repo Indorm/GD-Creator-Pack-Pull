@@ -733,7 +733,10 @@
   .duel-health-bar-row span{font-weight:900;font-size:12px;max-width:38%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .duel-health-bar-row b{font-variant-numeric:tabular-nums;color:#fff}
   .duel-health-track{flex:1;margin:0}
-  @media(max-width:820px){.duel-layout{flex-direction:column}.duel-scalecol{width:100%;position:static;order:-1}}
+  .duel-health-and-decks{display:flex;gap:18px;align-items:flex-start}
+  .duel-health-and-decks .duel-health-bar-row{flex:1;margin-top:16px}
+  .duel-player-decks{display:flex;gap:16px;align-items:flex-start;flex:none}
+  @media(max-width:820px){.duel-layout{flex-direction:column}.duel-scalecol{width:100%;position:static;order:-1}.duel-health-and-decks{flex-direction:column}.duel-health-and-decks .duel-health-bar-row{width:100%}}
   @media(max-width:760px){.bcard{width:118px;height:176px}.bcard img.bart{height:62px}.duel-empty{width:118px;height:176px}.duel-slot{min-height:184px}}
   .scale-orb-drop{animation:orbDrop .55s ease-in}
   @keyframes orbDrop{0%{transform:translateY(-56px);opacity:0}30%{opacity:1}72%{transform:translateY(2px)}100%{transform:translateY(0);opacity:1}}
@@ -1489,7 +1492,21 @@
           <span style="flex:1"></span>
           <span class="small" id="duelPlayerInfo"></span>
         </div>
-        <div class="duel-health-bar-row you"><div class="dh-bar duel-health-track dh-with-amount"><i id="duelPlayerHealthBar"></i><span id="duelPlayerHealth" class="dh-amount">25</span></div></div>
+        <div class="duel-health-and-decks">
+          <div class="duel-health-bar-row you"><div class="dh-bar duel-health-track dh-with-amount"><i id="duelPlayerHealthBar"></i><span id="duelPlayerHealth" class="dh-amount">25</span></div></div>
+          <div class="duel-player-decks">
+            <div class="duel-deck" id="duelDeckPile" role="button" tabindex="0" title="Draw a card from your deck (once per turn)">
+              <div class="duel-deck-stack"><span class="duel-deck-top"><img id="duelDeckFace" alt=""><span class="duel-deck-name">PACK PULL</span></span></div>
+              <div class="duel-deck-count" id="duelDeckCount">8</div>
+              <div class="duel-deck-label">YOUR DECK</div>
+            </div>
+            <div class="duel-deck" id="duelGlungusPile" role="button" tabindex="0" title="Pull a Glungus (once per turn): 0 damage, 1 health, costs 0 energy, rips for 1⚡ energy">
+              <div class="duel-deck-stack glungus"><span class="duel-deck-top"><img id="duelGlungusFace" alt="Glungus"></span></div>
+              <div class="duel-deck-count">∞</div>
+              <div class="duel-deck-label">GLUNGUS DECK</div>
+            </div>
+          </div>
+        </div>
         <div class="duel-hand" id="duelHand"></div>
 
         <div class="duel-actions">
@@ -1502,20 +1519,6 @@
           <div class="small" id="duelRematchNote" style="margin-top:9px"></div>
         </div>
         </div>
-        <aside class="duel-scalecol">
-          <div class="duel-decks-side">
-            <div class="duel-deck" id="duelDeckPile" role="button" tabindex="0" title="Draw a card from your deck (once per turn)">
-              <div class="duel-deck-stack"><span class="duel-deck-top"><img id="duelDeckFace" alt=""><span class="duel-deck-name">PACK PULL</span></span></div>
-              <div class="duel-deck-count" id="duelDeckCount">8</div>
-              <div class="duel-deck-label">YOUR DECK</div>
-            </div>
-            <div class="duel-deck" id="duelGlungusPile" role="button" tabindex="0" title="Pull a Glungus (once per turn): 0 damage, 1 health, costs 0 energy, rips for 1⚡ energy">
-              <div class="duel-deck-stack glungus"><span class="duel-deck-top"><img id="duelGlungusFace" alt="Glungus"></span></div>
-              <div class="duel-deck-count">∞</div>
-              <div class="duel-deck-label">GLUNGUS DECK</div>
-            </div>
-          </div>
-        </aside>
         </div>
       </div>
 
@@ -1840,7 +1843,7 @@ const DISCORD_CLIENT_ID = "1579479276078497886";
 const TEMP_DISABLE_LOGIN_GATE = true;
 /* Game version — bump this AND version.txt on every deploy so open games notice the update,
    show the top banner, refresh, and update automatically. */
-const GAME_VERSION = "1.51.0";
+const GAME_VERSION = "1.52.0";
 let updateCheckStarted=false, updateReloading=false;
 async function checkForGameUpdate(){
   if(updateReloading) return null;
