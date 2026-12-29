@@ -410,6 +410,15 @@
   .art-media.has-badge .art-variant{top:40px}
   .vtag-holo{background:linear-gradient(90deg,#f87171,#fbbf24,#4ade80,#60a5fa,#c084fc);color:#fff;text-shadow:0 1px 3px #000a;border:1px solid #ffffffcc}
   .vtag-jolly{background:#7f1d1de6;color:#fecaca;border:1px solid #ef4444}
+  .vtag-prismatic{background:linear-gradient(90deg,#ef4444,#facc15,#22c55e,#38bdf8,#a855f7);color:#fff;text-shadow:0 1px 3px #000a;border:1px solid #ffffffcc}
+  .vtag-glowy{background:#fde68a;color:#78350f;border:1px solid #f59e0b}
+  .vtag-1st-edition{background:linear-gradient(180deg,#fbbf24,#b45309);color:#fff;text-shadow:0 1px 2px #000a;border:1px solid #fde68a}
+  .v-prismatic{box-shadow:0 0 20px #f0abfc80}
+  .v-glowy{animation:glowyPulse 2.2s ease-in-out infinite}
+  @keyframes glowyPulse{0%,100%{box-shadow:0 0 14px #fde68a66}50%{box-shadow:0 0 26px #fde68ab3}}
+  .v-1st-edition{box-shadow:0 0 20px #f59e0b99}
+  .v-1st-edition .art-media{border-color:#f59e0b}
+  .art-card.v-1st-edition,.face-front.v-1st-edition,.detail-face.v-1st-edition{border-color:#f59e0b}
   .vtag-xmas{background:#052e16e6;color:#86efac;border:1px solid #22c55e}
   .vtag-xmas-spirit{background:linear-gradient(90deg,#166534,#991b1b);color:#fff;border:1px solid #fbbf24}
   .v-holo{box-shadow:0 0 18px #22d3ee66}
@@ -419,9 +428,11 @@
   .v-holo .art-media::after,.v-xmas-spirit .art-media::after{content:"";position:absolute;inset:-45%;pointer-events:none;z-index:2}
   /* Holo: the original subtle rainbow wash (hue-cycling), plus a soft shine that follows
      your cursor over the card and moves with the card as you spin it in detail view. */
-  .v-holo .art-media::before,.art-card.v-holo::before,.flip-card.v-holo .face-front::before,.detail-face.v-holo::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:linear-gradient(115deg,#ef444452,#f9731652,#facc1552,#22c55e52,#3b82f652,#a855f752);mix-blend-mode:screen;animation:holoHue 4s linear infinite}
+  .v-holo .art-media::before,.v-prismatic .art-media::before,.art-card.v-holo::before,.art-card.v-prismatic::before,.flip-card.v-holo .face-front::before,.flip-card.v-prismatic .face-front::before,.detail-face.v-holo::before,.detail-face.v-prismatic::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:linear-gradient(115deg,#ef444452,#f9731652,#facc1552,#22c55e52,#3b82f652,#a855f752);mix-blend-mode:screen;animation:holoHue 4s linear infinite}
   /* cursor shine only outside the detail page (not on .detail-face) */
-  .art-card.v-holo::after,.flip-card.v-holo .face-front::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),#ffffff42,transparent 46%)}
+  .v-glowy .art-media::before,.art-card.v-glowy::before,.flip-card.v-glowy .face-front::before,.detail-face.v-glowy::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:radial-gradient(circle at 50% 28%,#fde68a40,transparent 72%);mix-blend-mode:screen}
+  .v-1st-edition .art-media::before,.art-card.v-1st-edition::before,.flip-card.v-1st-edition .face-front::before,.detail-face.v-1st-edition::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:linear-gradient(115deg,#f59e0b26,#fde68a26,#b4530926);mix-blend-mode:screen}
+  .art-card.v-holo::after,.art-card.v-prismatic::after,.art-card.v-glowy::after,.art-card.v-1st-edition::after,.flip-card.v-holo .face-front::after,.flip-card.v-prismatic .face-front::after,.flip-card.v-glowy .face-front::after,.flip-card.v-1st-edition .face-front::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),#ffffff42,transparent 46%)}
   @keyframes holoHue{0%{filter:hue-rotate(0deg)}100%{filter:hue-rotate(360deg)}}
   .v-xmas-spirit .art-media::after{background:linear-gradient(115deg,transparent 30%,#22c55e73 42%,#ef444473 52%,#fbbf2459 60%,#22c55e66 68%,transparent 78%);animation:spiritSweep 2.8s linear infinite}
   /* Xmas Spirit: sweeps fully across the card, then loops with no pause */
@@ -1068,6 +1079,9 @@
       <span class="extra-lab">Effects:</span>
       <label class="fcheck"><input type="checkbox" class="cf-effect" value="Holo"> <span style="color:#22d3ee">Holo</span> <span class="fcount" id="holoCount">0</span></label>
       <label class="fcheck"><input type="checkbox" class="cf-effect" value="Jolly"> <span style="color:#f87171">Jolly</span> <span class="fcount" id="jollyCount">0</span></label>
+      <label class="fcheck"><input type="checkbox" class="cf-effect" value="Glowy"> <span style="color:#fbbf24">Glowy</span> <span class="fcount" id="glowyCount">0</span></label>
+      <label class="fcheck"><input type="checkbox" class="cf-effect" value="Prismatic"> <span style="color:#e879f9">Prismatic</span> <span class="fcount" id="prismaticCount">0</span></label>
+      <label class="fcheck"><input type="checkbox" class="cf-effect" value="1st Edition"> <span style="color:#f59e0b">1st Edition</span> <span class="fcount" id="firstEditionCount">0</span></label>
       <span style="flex:1"></span>
       <input class="search-box" id="collSearch" type="search" placeholder="🔎 Search your cards…">
     </div>
@@ -1199,7 +1213,7 @@
     <div class="lb-wrap">
       <span class="lb-pill">♛ LEADERBOARD</span>
       <div class="lb-title">Points ranking</div>
-      <p class="lb-sub">Every card you own adds its points, duplicates included. Special effect pulls — Holo and Jolly — boost a card's points even higher.</p>
+      <p class="lb-sub">Every card you own adds its points, duplicates included. Special effect pulls — Holo, Jolly, Glowy, Prismatic, and 1st Edition — boost a card's points even higher.</p>
 
       <div class="lb-stats">
         <div class="lb-stat primary">
@@ -1215,7 +1229,7 @@
         <div class="lb-stat">
           <div class="lab">EFFECT CARDS</div>
           <div class="val" id="lbHoloCount">0</div>
-          <div class="sub2">holo · jolly pulls</div>
+          <div class="sub2">effect pulls</div>
         </div>
       </div>
 
@@ -1235,7 +1249,7 @@
         <div class="lb-row head"><span style="width:28px">#</span><span>PLAYER</span><span class="lb-pts" style="font-size:10px;letter-spacing:2.2px;color:#8492ad">POINTS</span></div>
         <div id="lbRows"></div>
       </div>
-      <div class="small" style="margin-top:12px">Special effect pulls (<b style="color:#67e8f9">Holo</b>, <b style="color:#fca5a5">Jolly</b>) add a bonus to that card's points on this ranking.</div>
+      <div class="small" style="margin-top:12px">Special effect pulls (<b style="color:#67e8f9">Holo</b>, <b style="color:#fca5a5">Jolly</b>, <b style="color:#fbbf24">Glowy</b>, <b style="color:#e879f9">Prismatic</b>, <b style="color:#f59e0b">1st Edition</b>) add a bonus to that card's points on this ranking.</div>
     </div>
   </div>
 </div>
@@ -1320,7 +1334,7 @@
               <select class="trade-filter-ctl" id="giveVariant">
                 <option value="All">All variants</option>
                 <option value="Normal">Normal only</option>
-                <option>Holo</option><option>Jolly</option>
+                <option>Holo</option><option>Jolly</option><option>Glowy</option><option>Prismatic</option><option>1st Edition</option>
               </select>
             </div>
             <div class="trade-checks">
@@ -1347,7 +1361,7 @@
               <select class="trade-filter-ctl" id="getVariant">
                 <option value="All">All variants</option>
                 <option value="Normal">Normal only</option>
-                <option>Holo</option><option>Jolly</option>
+                <option>Holo</option><option>Jolly</option><option>Glowy</option><option>Prismatic</option><option>1st Edition</option>
               </select>
             </div>
             <div class="trade-checks">
@@ -1851,7 +1865,7 @@ const DISCORD_CLIENT_ID = "1579479276078497886";
 const TEMP_DISABLE_LOGIN_GATE = true;
 /* Game version — bump this AND version.txt on every deploy so open games notice the update,
    show the top banner, refresh, and update automatically. */
-const GAME_VERSION = "1.57.0";
+const GAME_VERSION = "1.58.0";
 let updateCheckStarted=false, updateReloading=false;
 async function checkForGameUpdate(){
   if(updateReloading) return null;
@@ -2196,12 +2210,33 @@ function cardOddsText(card){
 const EFFECTS = {
   "Holo":        {chance:2.5, boost:200, mult:3.0,  color:"#22d3ee"},
   "Jolly":       {chance:4,   boost:75,  mult:1.75, color:"#f87171"},
+  "Glowy":       {chance:1.2, boost:100, mult:2.0,  color:"#fbbf24"},
+  "Prismatic":   {chance:0.8, boost:250, mult:3.5,  color:"#e879f9"},
+  "1st Edition": {chance:0.08, boost:275, mult:3.75, color:"#f59e0b"},
 };
-function rollVariant(openAll){
+/* 1st Edition is globally unique per card: only one copy of a given card can exist in the game.
+   Trader (simulated) decks never roll it; the player's rolls claim it here, and it stays
+   claimed while a copy sits in the collection (selling/trading it away frees it again). */
+let pendingFirstEditions=new Set();
+function firstEditionClaimed(cardId){
+  if(!cardId) return true;
+  if(pendingFirstEditions.has(cardId)) return true;
+  return state.collection.some(i=>i.cardId===cardId && i.variant==="1st Edition");
+}
+function rollVariant(openAll, def){
   const adj=k=>Math.max(0, EFFECTS[k].chance-(openAll?1:0));
-  const order=[["Holo",adj("Holo")],["Jolly",adj("Jolly")]];
+  const order=[["Holo",adj("Holo")],["Jolly",adj("Jolly")],["Glowy",adj("Glowy")],["Prismatic",adj("Prismatic")],["1st Edition",adj("1st Edition")]];
   let r=Math.random()*100;
-  for(const [k,ch] of order){ if(r<ch) return k; r-=ch; }
+  for(const [k,ch] of order){
+    if(r<ch){
+      if(k==="1st Edition"){
+        if(firstEditionClaimed(def&&def.id)) return null;
+        if(def) pendingFirstEditions.add(def.id);
+      }
+      return k;
+    }
+    r-=ch;
+  }
   return null;
 }
 function effectivePts(card, variant){
@@ -2616,6 +2651,8 @@ function tearOpenPack(openAll, packElOverride){
     state.packsOpened+=consumed; revealedCount=0;
     const seen=new Set(state.collection.map(c=>c.cardId));
     const seenHolo=new Set(state.collection.filter(c=>c.variant==="Holo").map(c=>c.cardId));
+    const seenFx=new Set(state.collection.filter(c=>c.variant).map(c=>c.cardId+"|"+c.variant));
+    pendingFirstEditions=new Set();
     const pulls=[];
     let packHadMythic=false;
     const manualSingle = !openAll && consumed===1;
@@ -2628,10 +2665,13 @@ function tearOpenPack(openAll, packElOverride){
       if(def.rank>=5){ packHadMythic=true; state.pityPacks=0; state.pityBonus=0; }
       else if(state.pityPacks>=7){ state.pityBonus=Math.min(30,(state.pityBonus||0)+1); }
       const isNew=!seen.has(def.id); seen.add(def.id);
-      const variant=rollVariant(openAll);
+      const variant=rollVariant(openAll, def);
       const isNewHolo=variant==="Holo" && !seenHolo.has(def.id);
       if(variant==="Holo") seenHolo.add(def.id);
-      pulls.push({def, isNew, isNewHolo, uid:uid(), variant});
+      const fxKey=def.id+"|"+variant;
+      const isNewFx=!!variant && !seenFx.has(fxKey);
+      if(variant) seenFx.add(fxKey);
+      pulls.push({def, isNew, isNewHolo, isNewFx, uid:uid(), variant});
     }
     if(packHadMythic){ state.pityPacks=0; state.pityBonus=0; }
     else state.pityPacks=(state.pityPacks||0)+consumed;
@@ -2798,7 +2838,7 @@ function showReveal(pulls, mode){
           artFootHTML(card,{variant:p.variant})+
         '</div>'+
       '</div>'+
-      ((p.isNew||p.isNewHolo)?'<span class="new-below-label '+(p.isNew?"below-new":"below-holo")+'">'+(p.isNew?"New":"New holo")+'</span>':"")+
+      ((p.isNew||p.isNewHolo||p.isNewFx)?'<span class="new-below-label '+(p.isNew?"below-new":"below-holo")+'">'+(p.isNew?"New":p.variant==="Holo"?"New holo":esc(p.variant||""))+'</span>':"")+
       (card.rank>=4?'<span class="odds-above-label">'+cardOddsText(card)+'</span>':"");
     el.addEventListener("click",(e)=>{
       if(e.target.closest("a")) return;
@@ -3486,8 +3526,8 @@ function openCardChances(){
     +'<div style="font-weight:900;font-size:13px;letter-spacing:1.5px;color:#8b98b5;margin:14px 2px 8px">Extra:</div>'
     +["Secret","Special"].map(rowFor).join("")
     +'<div style="font-weight:900;font-size:13px;letter-spacing:1.5px;color:#8b98b5;margin:14px 2px 8px">Effects:</div>'
-    +["Jolly","Holo"].map(effectRowFor).join("")
-    +'<div class="small" style="margin-top:2px;line-height:1.6">Rolled per card, on top of its rarity — any effect: <b>'+totalEffectChance+'%</b> total (Normal '+(100-totalEffectChance)+'%). With <b>Open All</b>, each effect drops by 1%: Jolly '+Math.round((EFFECTS.Jolly.chance-1)*10)/10+'% · Holo '+Math.round((EFFECTS.Holo.chance-1)*10)/10+'%.</div>';
+    +["Jolly","Holo","Glowy","Prismatic","1st Edition"].map(effectRowFor).join("")
+    +'<div class="small" style="margin-top:2px;line-height:1.6">Rolled per card, on top of its rarity — any effect: <b>'+totalEffectChance+'%</b> total (Normal '+(100-totalEffectChance)+'%). With <b>Open All</b>, each effect drops by 1% (min 0%): '+["Jolly","Holo","Glowy","Prismatic","1st Edition"].map(n=>n+" "+(Math.round(Math.max(0,EFFECTS[n].chance-1)*10)/10)+"%").join(" · ")+'.</div>';
   $("chancesOverlay").classList.add("open");
 }
 $("viewChancesBtn").addEventListener("click", openCardChances);
@@ -3503,7 +3543,7 @@ function renderCollection(){
     const k=el.dataset.countFor;
     el.textContent = (k==="All") ? state.collection.length : (byRarity[k]||0);
   });
-  [["Holo","holoCount"],["Jolly","jollyCount"]].forEach(([v,id])=>{ const el=$(id); if(el) el.textContent=state.collection.filter(i=>i.variant===v).length; });
+  [["Holo","holoCount"],["Jolly","jollyCount"],["Glowy","glowyCount"],["Prismatic","prismaticCount"],["1st Edition","firstEditionCount"]].forEach(([v,id])=>{ const el=$(id); if(el) el.textContent=state.collection.filter(i=>i.variant===v).length; });
   // filter + sort: rarest first, newest first
   let items = rarestInstances().filter(inst=>{
     const card=CARD_BY_ID[inst.cardId]; if(!card) return false;
@@ -3671,7 +3711,7 @@ function applyDetailTransform(instant){
 }
 /* holo shine follows the cursor over holo cards viewed from the outside (not in detail view) */
 document.addEventListener("pointermove", e=>{
-  const el=(e.target && e.target.closest) ? e.target.closest(".v-holo") : null;
+  const el=(e.target && e.target.closest) ? e.target.closest(".v-holo,.v-prismatic,.v-glowy,.v-1st-edition") : null;
   if(!el || el.closest(".detail-scene")) return;
   const r=el.getBoundingClientRect(); if(!r.width||!r.height) return;
   el.style.setProperty("--mx", Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100))+"%");
@@ -3686,7 +3726,7 @@ function renderDetail(cardId, variantHint){
   const mine=state.collection.filter(c=>c.cardId===card.id);
   const n=mine.length;
   const myScore=mine.reduce((s,c)=>s+effectivePts(card,c.variant||null),0);
-  const cnt={Normal:0,Holo:0,Jolly:0};
+  const cnt={Normal:0,Holo:0,Jolly:0,Glowy:0,Prismatic:0,"1st Edition":0};
   mine.forEach(c=>{ const k=c.variant||"Normal"; cnt[k]=(cnt[k]||0)+1; });
   const countParts=Object.keys(cnt).filter(k=>cnt[k]>0).map(k=>k+" ×"+cnt[k]).join(" · ");
   const rate=pullRate(card);
@@ -4534,7 +4574,8 @@ function seededRng(str){
 }
 function rollVariantSeeded(rng){
   let r=rng()*100;
-  for(const k of ["Holo","Jolly"]){ const ch=EFFECTS[k].chance; if(r<ch) return k; r-=ch; }
+  /* trader decks never roll 1st Edition: it is globally unique to the player's own pulls */
+  for(const k of ["Holo","Jolly","Glowy","Prismatic"]){ const ch=EFFECTS[k].chance; if(r<ch) return k; r-=ch; }
   return null;
 }
 function generateTraderDeck(name){
