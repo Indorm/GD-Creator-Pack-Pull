@@ -412,7 +412,8 @@
   .vtag-jolly{background:#7f1d1de6;color:#fecaca;border:1px solid #ef4444}
   .vtag-prismatic{background:linear-gradient(90deg,#ef4444,#facc15,#22c55e,#38bdf8,#a855f7);color:#fff;text-shadow:0 1px 3px #000a;border:1px solid #ffffffcc}
   .vtag-glowy{background:#fde68a;color:#78350f;border:1px solid #f59e0b}
-  .vtag-1st-edition{background:linear-gradient(180deg,#fbbf24,#b45309);color:#fff;text-shadow:0 1px 2px #000a;border:1px solid #fde68a}
+  .vtag-1st-edition{background:linear-gradient(180deg,#fbbf24,#b45309);color:#fff;text-shadow:0 1px 2px #000a;border:1px solid #fde68a;font-family:"Palatino Linotype","Book Antiqua",Georgia,"Times New Roman",serif;font-style:italic;letter-spacing:.6px;font-size:10px}
+  .v-1st-edition .art-pts .rate{font-family:"Palatino Linotype","Book Antiqua",Georgia,"Times New Roman",serif;font-style:italic}
   .v-prismatic{box-shadow:0 0 20px #f0abfc80}
   .v-glowy{animation:glowyPulse 2.2s ease-in-out infinite}
   @keyframes glowyPulse{0%,100%{box-shadow:0 0 14px #fde68a66}50%{box-shadow:0 0 26px #fde68ab3}}
@@ -1865,7 +1866,7 @@ const DISCORD_CLIENT_ID = "1579479276078497886";
 const TEMP_DISABLE_LOGIN_GATE = true;
 /* Game version — bump this AND version.txt on every deploy so open games notice the update,
    show the top banner, refresh, and update automatically. */
-const GAME_VERSION = "1.58.0";
+const GAME_VERSION = "1.59.0";
 let updateCheckStarted=false, updateReloading=false;
 async function checkForGameUpdate(){
   if(updateReloading) return null;
