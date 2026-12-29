@@ -1495,11 +1495,6 @@
         <div class="duel-health-and-decks">
           <div class="duel-health-bar-row you"><div class="dh-bar duel-health-track dh-with-amount"><i id="duelPlayerHealthBar"></i><span id="duelPlayerHealth" class="dh-amount">25</span></div></div>
           <div class="duel-player-decks">
-            <div class="duel-deck" id="duelDeckPile" role="button" tabindex="0" title="Draw a card from your deck (once per turn)">
-              <div class="duel-deck-stack"><span class="duel-deck-top"><img id="duelDeckFace" alt=""><span class="duel-deck-name">PACK PULL</span></span></div>
-              <div class="duel-deck-count" id="duelDeckCount">8</div>
-              <div class="duel-deck-label">YOUR DECK</div>
-            </div>
             <div class="duel-deck" id="duelGlungusPile" role="button" tabindex="0" title="Pull a Glungus (once per turn): 0 damage, 1 health, costs 0 energy, rips for 1⚡ energy">
               <div class="duel-deck-stack glungus"><span class="duel-deck-top"><img id="duelGlungusFace" alt="Glungus"></span></div>
               <div class="duel-deck-count">∞</div>
@@ -1519,6 +1514,15 @@
           <div class="small" id="duelRematchNote" style="margin-top:9px"></div>
         </div>
         </div>
+        <aside class="duel-scalecol">
+          <div class="duel-decks-side">
+            <div class="duel-deck" id="duelDeckPile" role="button" tabindex="0" title="Draw a card from your deck (once per turn)">
+              <div class="duel-deck-stack"><span class="duel-deck-top"><img id="duelDeckFace" alt=""><span class="duel-deck-name">PACK PULL</span></span></div>
+              <div class="duel-deck-count" id="duelDeckCount">8</div>
+              <div class="duel-deck-label">YOUR DECK</div>
+            </div>
+          </div>
+        </aside>
         </div>
       </div>
 
@@ -1843,7 +1847,7 @@ const DISCORD_CLIENT_ID = "1579479276078497886";
 const TEMP_DISABLE_LOGIN_GATE = true;
 /* Game version — bump this AND version.txt on every deploy so open games notice the update,
    show the top banner, refresh, and update automatically. */
-const GAME_VERSION = "1.52.0";
+const GAME_VERSION = "1.53.0";
 let updateCheckStarted=false, updateReloading=false;
 async function checkForGameUpdate(){
   if(updateReloading) return null;
