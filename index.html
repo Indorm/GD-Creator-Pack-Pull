@@ -1866,7 +1866,7 @@ const DISCORD_CLIENT_ID = "1579479276078497886";
 const TEMP_DISABLE_LOGIN_GATE = true;
 /* Game version — bump this AND version.txt on every deploy so open games notice the update,
    show the top banner, refresh, and update automatically. */
-const GAME_VERSION = "1.59.0";
+const GAME_VERSION = "1.60.0";
 let updateCheckStarted=false, updateReloading=false;
 async function checkForGameUpdate(){
   if(updateReloading) return null;
@@ -2212,7 +2212,7 @@ const EFFECTS = {
   "Holo":        {chance:2.5, boost:200, mult:3.0,  color:"#22d3ee"},
   "Jolly":       {chance:4,   boost:75,  mult:1.75, color:"#f87171"},
   "Glowy":       {chance:1.2, boost:100, mult:2.0,  color:"#fbbf24"},
-  "Prismatic":   {chance:0.8, boost:250, mult:3.5,  color:"#e879f9"},
+  "Prismatic":   {chance:0.8, boost:225, mult:3.25,  color:"#e879f9"},
   "1st Edition": {chance:0.08, boost:275, mult:3.75, color:"#f59e0b"},
 };
 /* 1st Edition is globally unique per card: only one copy of a given card can exist in the game.
