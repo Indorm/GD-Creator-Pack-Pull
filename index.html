@@ -414,11 +414,12 @@
   .art-card.v-special .art-foot,.flip-card.v-special .face-front .art-foot,.detail-face.v-special .art-foot{position:absolute;left:0;right:0;bottom:0;z-index:4;background:linear-gradient(180deg,transparent,#00000059 45%,#000000d9)}
   .v-special .signature-overlay{bottom:112px}
   .v-special .art-name,.v-special .art-handle,.v-special .art-pts .pts,.v-special .art-pts .rate{text-shadow:0 1px 3px #000d,0 0 5px #000a}
-  .special-tags{position:absolute;left:14px;bottom:84px;z-index:4;display:flex;flex-direction:column;gap:4px;align-items:flex-start}
   .fcheck .fx-special{background:linear-gradient(90deg,#f8fafc,#94a3b8,#e2e8f0);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:900}
   .v-signed{box-shadow:0 0 16px #f59e0b66}
   .signature-overlay{position:absolute;right:10px;bottom:8px;width:54%;z-index:5;pointer-events:none;filter:drop-shadow(0 2px 3px #000a);transform:rotate(-6deg)}
   .signature-overlay svg{display:block;width:100%;height:auto}
+  .version-bubbles{margin-top:3px}
+  .version-bubble{display:inline-block;background:#00000080;border:1px solid #ffffff33;border-radius:999px;padding:3px 9px;font-size:10.5px;font-weight:900;letter-spacing:.3px}
   .v-prismatic{box-shadow:0 0 20px #f0abfc80}
   .v-1st-edition{box-shadow:0 0 20px #f59e0b99}
   .v-1st-edition .art-media{border-color:#f59e0b}
@@ -1872,7 +1873,7 @@ const DISCORD_CLIENT_ID = "1579479276078497886";
 const TEMP_DISABLE_LOGIN_GATE = true;
 /* Game version — bump this AND version.txt on every deploy so open games notice the update,
    show the top banner, refresh, and update automatically. */
-const GAME_VERSION = "1.67.0";
+const GAME_VERSION = "1.68.0";
 let updateCheckStarted=false, updateReloading=false;
 async function checkForGameUpdate(){
   if(updateReloading) return null;
@@ -2456,9 +2457,6 @@ function artMediaHTML(card, extraBadge="", variant=null){
   const cors = (card.avatar.indexOf("wikia")>-1 || card.avatar.indexOf("data:")===0) ? "" : ' crossorigin="anonymous"';
   const imgTag = deadAvatars.has(card.avatar) ? "" :
     '<img src="'+esc(card.avatar)+'" alt="'+esc(card.name)+' YouTube profile picture" loading="lazy" decoding="async"'+cors+' onload="avatarLoaded(this)" onerror="avatarDead(this)">';
-  const vtagList=variantList(variant);
-  const vtagHtml=vtagList.map(v=>'<span class="art-variant-below vtag-'+slug(v)+'">'+esc(v)+'</span>').join("");
-  const vtag = vtagList.includes("Special") ? '<span class="special-tags">'+vtagHtml+'</span>' : vtagHtml;
   const hat = variantList(variant).includes("Jolly") ?
     '<span class="santa-hat" aria-hidden="true"><svg viewBox="0 0 84 64" xmlns="http://www.w3.org/2000/svg">'+
     '<path d="M12 48 C16 28 24 12 38 6 C50 1 64 6 67 15 C69 22 62 25 54 24 C48 23 44 27 42 34 C48 39 56 44 64 48 Z" fill="#d92323"/>'+
@@ -2487,18 +2485,19 @@ function artMediaHTML(card, extraBadge="", variant=null){
   return '<div class="art-media'+(extraBadge?" has-badge":"")+'">'+
     '<div class="art-initials" style="background:linear-gradient(150deg,'+card.color+'66,#0b1226)">'+esc(card.initials)+'</div>'+
     imgTag+hat+sig+
-    '<span class="art-pill">'+esc(card.rarity)+'</span>'+extraBadge+'</div>'+vtag;
+    '<span class="art-pill">'+esc(card.rarity)+'</span>'+extraBadge+'</div>';
 }
 function artFootHTML(card, opts={}){
   const yt = (opts.yt===false || !card.yt) ? "" :
     '<a class="art-handle" href="'+esc(card.yt)+'" target="_blank" rel="noopener" title="Open '+esc(card.name)+' on YouTube">@'+esc(handleFor(card.name, card.rarity))+'</a>';
   const copies = opts.copiesText ? '<span class="art-handle" style="cursor:default">'+esc(opts.copiesText)+'</span>' : "";
   const vBoost = variantList(opts.variant).map(v=>'<span class="rate" style="color:'+(EFFECTS[v]?EFFECTS[v].color||"#fbbf24":"#fbbf24")+'">'+esc(v)+' +'+EFFECTS[v].boost+'%</span>').join("");
+  const vBubble = variantList(opts.variant).length ? '<div class="version-bubbles"><span class="version-bubble">'+variantList(opts.variant).map(v=>'<span style="color:'+(EFFECTS[v]?EFFECTS[v].color||"#fbbf24":"#fbbf24")+'">'+esc(v)+'</span>').join(" + ")+'</span></div>' : "";
   const rate = opts.rate ? '<span class="rate">'+fmtRate(card)+'</span>' : "";
   const copyBadge = opts.copies>1 ? '<span class="copy-badge">×'+opts.copies+'</span>' : "";
   const ptsShown = (opts.ptsOverride!=null) ? opts.ptsOverride : effectivePts(card, opts.variant||null);
   return '<div class="art-foot">'+
-    '<div class="art-name" title="'+esc(card.name)+'">'+esc(card.name)+copyBadge+'</div>'+
+    '<div class="art-name" title="'+esc(card.name)+'">'+esc(card.name)+copyBadge+'</div>'+vBubble+
     '<div class="art-subrow"><div style="min-width:0">'+yt+copies+'</div><div class="art-pts"><span class="pts">'+ptsShown+' pts</span>'+vBoost+rate+'</div></div></div>';
 }
 function rarityPill(card){
