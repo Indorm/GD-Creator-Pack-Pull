@@ -656,6 +656,32 @@
   .auction-quick-chip:hover{border-color:#38bdf8}
   .auction-bidlist-row{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #1c2436;padding:9px 2px;font-weight:700;color:#c7d0e4}
   .auction-bidlist-row.top{color:#5eead4}
+  /* Shop item page (click a shop card to open) */
+  .shop-item-top{display:grid;grid-template-columns:220px minmax(0,1fr);gap:26px;align-items:start}
+  @media(max-width:760px){.shop-item-top{grid-template-columns:1fr}.shop-item-card{width:210px;margin:0 auto}}
+  .shop-item-back{background:#111827;border:1.5px solid #263048;color:#c7d0e4;border-radius:9px;padding:8px 14px;font-weight:800;font-size:13px;cursor:pointer;font-family:inherit;margin-bottom:14px}
+  .shop-item-back:hover{border-color:#38bdf8;color:#fff}
+  .shop-item-card .coll-card{width:100%}
+  .shop-item-name{font-size:clamp(26px,3vw,34px);font-weight:900;color:#fff;line-height:1.15}
+  .shop-item-sub{font-size:14px;color:#9aa7c7;font-weight:700;margin-top:4px}
+  .shop-item-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:18px;max-width:460px}
+  .shop-item-buyrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px}
+  .shop-item-buybtn{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(180deg,#f59e0b,#ea580c);color:#231303;border:none;border-radius:12px;padding:13px 22px;font-size:16px;font-weight:900;cursor:pointer;font-family:inherit;box-shadow:0 4px 0 #7c2d12}
+  .shop-item-buybtn:hover{filter:brightness(1.12)}
+  .shop-item-buybtn[disabled]{opacity:.5;cursor:not-allowed;box-shadow:none;filter:saturate(.6)}
+  .shop-item-orderbtn{background:#1b2436;border:1.5px solid #263048;color:#fff;border-radius:10px;padding:11px 16px;font-weight:900;font-size:14px;cursor:pointer;font-family:inherit;margin-top:12px}
+  .shop-item-orderbtn:hover{border-color:#38bdf8}
+  .shop-item-fav{background:transparent;border:none;color:#9aa7c7;font-weight:800;font-size:14px;cursor:pointer;font-family:inherit;margin-left:10px}
+  .shop-item-fav.on{color:#fbbf24}
+  .shop-item-versions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .shop-version-chip{border:1.5px solid #263048;border-radius:10px;background:#111827;color:#e2e8f0;padding:10px 16px;min-width:118px;text-align:left;cursor:pointer;font-family:inherit;line-height:1.35}
+  .shop-version-chip:hover{border-color:#38bdf8}
+  .shop-version-chip.active{border-color:#e2e8f0;background:#1b2436;color:#fff}
+  .shop-version-chip b{display:block;font-size:14px}
+  .shop-version-chip .sv-sub{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:#c7d0e4;font-weight:700;margin-top:3px}
+  .shop-version-chip.none .sv-sub{color:#cbd5e1;letter-spacing:.6px;font-size:10.5px;font-weight:900;text-transform:uppercase}
+  .shop-item-recent{display:inline-block;background:#111827;border:1.5px solid #263048;border-radius:10px;padding:8px 14px;font-weight:800;font-size:13px;color:#c7d0e4;margin-top:12px}
+  .shop-item-recent b{color:#fff}
   .order-page-grid{display:grid;grid-template-columns:250px minmax(0,1fr);gap:20px;margin-top:14px;align-items:start}
   @media(max-width:760px){.order-page-grid{grid-template-columns:1fr}.order-preview-wrap{margin:0 auto}}
   .order-preview-wrap{width:250px;max-width:100%}
@@ -1648,7 +1674,7 @@
       </section>
 
       <section id="marketShopPanel">
-        <div class="exchange-layout">
+        <div class="exchange-layout" id="marketShopBrowse">
           <aside class="exchange-filters">
             <input class="search-box" id="marketShopSearch" type="search" placeholder="Search cards…" autocomplete="off">
             <div class="exchange-filter-lab">RARITY</div>
@@ -1696,6 +1722,8 @@
             </div>
           </div>
         </div>
+        <!-- Shop item page: click a card in the Shop to open this -->
+        <div id="marketShopItemView" style="display:none"></div>
       </section>
 
       <section id="marketOrdersPanel" style="display:none">
@@ -2191,7 +2219,7 @@ const DISCORD_CLIENT_ID = "1579479276078497886";
 const TEMP_DISABLE_LOGIN_GATE = true;
 /* Game version — bump this AND version.txt on every deploy so open games notice the update,
    show the top banner, refresh, and update automatically. */
-const GAME_VERSION = "1.106.0";
+const GAME_VERSION = "1.107.0";
 let updateCheckStarted=false, updateReloading=false;
 async function checkForGameUpdate(){
   if(updateReloading) return null;
@@ -2631,7 +2659,7 @@ function variantClass(variant){ return variantList(variant).map(v=>" v-"+slug(v)
 /* ================= STATE ================= */
 const PACK_ORB_COST = 350, ORB_START = 2000, ORB_PER_MS = 2200, ORB_OFFLINE_CAP_GAIN = 4000, ORB_ONLINE_CAP = 250000;
 const SAVE_KEY = "gd-creator-packs-v1";
-function freshMarket(){ return {listings:[], auctions:[], orders:[], incoming:null, consumedSimUids:[], seededSellerIds:[], lastIncomingAt:0, lastIncomingCheck:0, lastSimBidAt:0, lastShopSaleAt:0, seeded:false}; }
+function freshMarket(){ return {listings:[], auctions:[], orders:[], incoming:null, consumedSimUids:[], seededSellerIds:[], recentSales:{}, lastIncomingAt:0, lastIncomingCheck:0, lastSimBidAt:0, lastShopSaleAt:0, seeded:false}; }
 function normalizeOrbState(st){
   if(!st || typeof st!=="object") return st;
   if(typeof st.orbs!=="number" || !isFinite(st.orbs)){
@@ -2649,6 +2677,7 @@ function normalizeOrbState(st){
   ["lastIncomingAt","lastIncomingCheck","lastSimBidAt","lastShopSaleAt"].forEach(k=>{ if(typeof m[k]!=="number") m[k]=0; });
   if(m.incoming!==null && (typeof m.incoming!=="object")) m.incoming=null;
   if(typeof m.seeded!=="boolean") m.seeded=false;
+  if(!m.recentSales || typeof m.recentSales!=="object" || Array.isArray(m.recentSales)) m.recentSales={};
   return st;
 }
 function tickOrbs(offlineGainCap){
@@ -5474,6 +5503,7 @@ const MARKET_VERSIONS=["Holo","Jolly","Prismatic","Signed","Special","1st Editio
 let marketTab="shop", marketSellCardId=null, marketSellUid=null, marketSellRenderedUid=null, marketDirty=false;
 let marketOrderCardId=null, marketOrderVersion="Standard", marketOrderQty=1, marketOrderPriceEach=null, marketOrderMode="order";
 let shopRaritySet=new Set(), shopVersionFilter="Any", shopForSaleOnly=true, shopSort="most", shopView="grid";
+let shopItemCardId=null, shopItemVersion="Standard", shopItemQty=1;
 let aucRaritySet=new Set(), aucVersionFilter="Any", aucWithBids=false, aucFavOnly=false, aucSort="ending", currentAuctionId=null;
 const EXCHANGE_RARITIES=["Common","Uncommon","Rare","Legendary","Mythical","Apex","Secret","Exotic"];
 const ORB_STACK_XS='<span class="orb-cluster xs" aria-hidden="true"><span class="orb-dot"></span><span class="orb-dot"></span><span class="orb-dot"></span></span>';
@@ -5688,6 +5718,7 @@ function buyMarketListing(listingId){
   state.orbs=Math.max(0,(state.orbs||0)-l.price);
   state.collection.push({uid:uid(), cardId:l.cardId, pulledAt:Date.now(), variant:l.variant||null});
   if(l.uid && String(l.uid).indexOf("sim-")===0 && !(m.consumedSimUids||[]).includes(l.uid)) m.consumedSimUids.push(l.uid);
+  recordRecentSale(l.cardId, l.variant||null, l.price);
   m.listings.splice(ix,1);
   save(); playSound("quest");
   toast("Bought "+card.name+" for "+fmtOrbs(l.price)+" orbs from @"+l.sellerName+"!");
@@ -5749,6 +5780,7 @@ function openOrderPage(cardId, wantedRaw){
   marketOrderVersion=(!wantedRaw || wantedRaw==="Standard" || !EFFECTS[wantedRaw]) ? "Standard" : wantedRaw;
   marketOrderQty=1; marketOrderPriceEach=null; marketOrderMode="order";
   marketTab="shop";
+  shopItemCardId=null; shopItemVersion="Standard"; shopItemQty=1;
   const builder=$("marketOrderBuilder");
   if(builder) builder.style.display="";
   renderMarket();
@@ -5840,9 +5872,113 @@ function exchangeVersionMatches(variant, filter){
   if(filter==="Standard") return variantList(variant).length===0;
   return sameVariantList(variant||null, [filter]);
 }
+/* ---- Shop item page: clicking a shop card opens this before purchasing ---- */
+function shopVariantKey(variant){ const l=variantList(variant||null).slice().sort(); return l.length?l.join(","):"Standard"; }
+function shopNonMineListings(cardId, variant){
+  return ensureMarket().listings.filter(l=>!l.mine && l.cardId===cardId && sameVariantList(l.variant||null, variant||null)).sort((a,b)=>a.price-b.price);
+}
+function recordRecentSale(cardId, variant, price){
+  const m=ensureMarket();
+  if(!m.recentSales || typeof m.recentSales!=="object") m.recentSales={};
+  m.recentSales[cardId+"|"+shopVariantKey(variant)]={price:price, at:Date.now()};
+}
+function openShopItem(cardId, version){
+  if(!cardId || !CARD_BY_ID[cardId]) return;
+  shopItemCardId=cardId;
+  shopItemVersion=(!version || version==="Standard" || !EFFECTS[version]) ? "Standard" : version;
+  shopItemQty=1;
+  marketTab="shop";
+  renderMarket();
+  window.scrollTo(0,0);
+}
+function closeShopItem(){
+  shopItemCardId=null; shopItemVersion="Standard"; shopItemQty=1;
+  const browse=$("marketShopBrowse"), iv=$("marketShopItemView");
+  if(iv) iv.style.display="none";
+  if(browse) browse.style.display="";
+  renderShop();
+}
+function shopItemVariant(){ return shopItemVersion==="Standard" ? null : [shopItemVersion]; }
+function buyShopItem(){
+  const card=CARD_BY_ID[shopItemCardId]; if(!card) return;
+  const variant=shopItemVariant();
+  const available=shopNonMineListings(card.id, variant);
+  const qty=Math.max(1, Math.floor(Number(shopItemQty)||1));
+  if(!available.length){ toast("Nothing for sale in that version right now — use Buy order instead."); return; }
+  if(qty>available.length){ toast("Only "+available.length+" copy"+(available.length!==1?"ies are":" is")+" for sale in that version."); return; }
+  const picks=available.slice(0,qty);
+  const total=picks.reduce((s,l)=>s+l.price,0);
+  if((state.orbs||0)<total){ toast("You need "+fmtOrbs(total)+" orbs for that — you have "+fmtOrbs(state.orbs||0)+"."); return; }
+  const m=ensureMarket(), now=Date.now();
+  state.orbs=Math.max(0,(state.orbs||0)-total);
+  const pickIds=new Set(picks.map(l=>l.id));
+  m.listings=m.listings.filter(l=>!pickIds.has(l.id));
+  picks.forEach((l,i)=>{
+    state.collection.push({uid:uid(), cardId:card.id, pulledAt:now+i, variant:variant?[variant]:null});
+    if(l.uid && String(l.uid).indexOf("sim-")===0 && !(m.consumedSimUids||[]).includes(l.uid)) m.consumedSimUids.push(l.uid);
+  });
+  recordRecentSale(card.id, variant, picks[picks.length-1].price);
+  save(); playSound("quest");
+  toast("Bought "+qty+"× "+card.name+(variant?(" ("+shopItemVersion+")"):"")+" for "+fmtOrbs(total)+" orbs!");
+  shopItemQty=1;
+  renderMarket(); renderHUD(); renderCollection(); renderTop10(); renderRecentPulls();
+}
+function renderShopItem(){
+  const browse=$("marketShopBrowse"), iv=$("marketShopItemView");
+  const card=CARD_BY_ID[shopItemCardId];
+  if(!card){ if(iv) iv.style.display="none"; if(browse) browse.style.display=""; return; }
+  if(browse) browse.style.display="none";
+  if(!iv) return;
+  iv.style.display="";
+  const m=ensureMarket();
+  const version=shopItemVersion;
+  const variant=shopItemVariant();
+  const available=shopNonMineListings(card.id, variant);
+  const fromPrice=available.length?available[0].price:null;
+  const val=effectivePts(card, variant);
+  const idx=CARDS.findIndex(c=>c.id===card.id)+1;
+  const stock=available.length;
+  const qtyDisplay=Math.max(1, Math.min(Math.max(1, stock||1), Math.floor(Number(shopItemQty)||1)));
+  shopItemQty=qtyDisplay;
+  const total=picksTotal(fromPrice, qtyDisplay);
+  const canBuy=stock>0 && qtyDisplay<=stock && (state.orbs||0)>=total;
+  const recent=m.recentSales ? m.recentSales[card.id+"|"+shopVariantKey(variant)] : null;
+  const isFav=(state.favorites||[]).includes(card.id);
+  const buyLabel = stock===0 ? "Buy" : (qtyDisplay>stock ? ("Only "+stock+" for sale") : ("Buy "+ORB_STACK_XS+" "+fmtOrbs(total)));
+  const chips=["Standard"].concat(MARKET_VERSIONS).map(v=>{
+    const vv=v==="Standard"?null:[v];
+    const list=shopNonMineListings(card.id, vv);
+    const sub=list.length?('<span class="sv-sub">From '+ORB_STACK_XS+' '+fmtOrbs(list[0].price)+'</span>'):'<span class="sv-sub">None for sale</span>';
+    return '<button type="button" class="shop-version-chip'+(v===version?" active":"")+(list.length?"":" none")+'" data-shop-item-version="'+esc(v)+'"><b>'+esc(v)+'</b>'+sub+'</button>';
+  }).join("");
+  iv.innerHTML='<button type="button" class="shop-item-back" id="shopItemBackBtn">← Back to Shop</button>'+
+    '<div class="shop-item-top">'+
+      '<div class="shop-item-card" data-market-card="'+card.id+'" data-market-variant="'+esc(variantList(variant).join(","))+'" style="cursor:pointer" title="Click to view card">'+marketCardHTML(card,variant)+'</div>'+
+      '<div>'+
+        '<div class="shop-item-name">'+esc(card.name)+'</div>'+
+        '<div class="shop-item-sub">'+esc(version)+' · <span style="color:'+card.color+';font-weight:900">'+esc(card.rarity)+'</span> · #'+idx+'</div>'+
+        '<div class="shop-item-cols">'+
+          '<div><span class="exchange-lab">Buy now · '+stock+' for sale</span><div class="exchange-price" style="margin-top:4px;font-size:20px">'+(fromPrice!=null?(ORB_STACK_XS+' '+fmtOrbs(fromPrice)):'<span class="small">None for sale</span>')+'</div></div>'+
+          '<div><span class="exchange-lab">Sold</span><div class="exchange-price" style="margin-top:4px;font-size:20px">'+ORB_STACK_XS+' '+fmtOrbs(val)+'</div></div>'+
+        '</div>'+
+        '<div class="shop-item-recent">'+(recent?('Recent sale price: <b>'+ORB_STACK_XS+' '+fmtOrbs(recent.price)+'</b>'):'No recent sales')+'</div>'+
+        '<div class="exchange-lab" style="margin:18px 0 8px">How many</div>'+
+        '<div class="shop-item-buyrow">'+
+          '<div class="order-qty-stepper" style="width:132px;margin-top:0"><button type="button" data-shop-item-qty="-1" aria-label="One fewer"'+(stock===0?" disabled":"")+'>−</button><span class="qv">'+qtyDisplay+'</span><button type="button" data-shop-item-qty="1" aria-label="One more"'+(stock===0?" disabled":"")+'>+</button></div>'+
+          '<button type="button" class="shop-item-buybtn" id="shopItemBuyBtn"'+(canBuy?"":" disabled")+'>'+buyLabel+'</button>'+
+        '</div>'+
+        (stock>0 && (state.orbs||0)<total ? '<div class="small" style="color:#fca5a5;margin-top:8px;font-weight:800">Not enough orbs — you have '+fmtOrbs(state.orbs||0)+'.</div>' : '')+
+        '<div><button type="button" class="shop-item-orderbtn" id="shopItemOrderBtn">Buy order</button><button type="button" class="shop-item-fav'+(isFav?" on":"")+'" id="shopItemFavBtn">'+(isFav?"★ Favorite":"☆ Favorite")+'</button></div>'+
+        '<div class="shop-item-versions">'+chips+'</div>'+
+      '</div>'+
+    '</div>';
+}
+function picksTotal(priceEach, qty){ return (priceEach==null) ? 0 : priceEach*qty; }
 function renderShop(){
   const grid=$("marketShopGrid"), orderBox=$("marketShopOrderBox"), countEl=$("marketShopCount");
   if(!grid) return;
+  const browse=$("marketShopBrowse"), iv=$("marketShopItemView");
+  if(!shopItemCardId){ if(iv) iv.style.display="none"; if(browse) browse.style.display=""; }
   const m=ensureMarket();
   const rarEl=$("marketShopRarityChips"); if(rarEl) rarEl.innerHTML=exchangeRarityChipsHTML("shop-rarity", shopRaritySet);
   const verEl=$("marketShopVersionChips"); if(verEl) verEl.innerHTML=exchangeVersionChipsHTML("shop-version", shopVersionFilter);
@@ -5882,18 +6018,16 @@ function renderShop(){
   grid.classList.toggle("list", shopView==="list");
   grid.innerHTML = groupList.length ? groupList.map(g=>{
     const card=g.card, val=effectivePts(card,g.variant||null);
-    let btn="";
-    if(g.lowestNonMine) btn='<button type="button" class="packs-open-btn exchange-buybtn" data-buy-listing="'+g.lowestNonMine.id+'">Buy for '+fmtOrbs(g.lowestNonMine.price)+' orbs</button>';
-    else if(g.myListing) btn='<button type="button" class="btn-openall exchange-buybtn" data-cancel-listing="'+g.myListing.id+'">Cancel your listing</button>';
-    else btn='<button type="button" class="btn-openall exchange-buybtn" data-order-for-card="'+card.id+'" data-order-for-variant="'+esc(variantList(g.variant||null).length?variantList(g.variant||null).join(","):"Standard")+'">Order this card</button>';
     const sellerLine=g.lowestNonMine?('<div class="exchange-sub">from @'+esc(g.lowestNonMine.sellerName)+'</div>'):(g.myListing?'<div class="exchange-sub">your listing</div>':'');
-    return '<div class="exchange-item"><div data-market-card="'+card.id+'" data-market-variant="'+esc(variantList(g.variant||null).join(","))+'" style="cursor:pointer" title="Click to view card">'+marketCardHTML(card,g.variant||null)+'</div>'+
+    const verLabel=(g.variant && variantList(g.variant).length) ? variantList(g.variant)[0] : "Standard";
+    return '<div class="exchange-item" data-shop-open="'+card.id+'" data-shop-open-version="'+esc(verLabel)+'" style="cursor:pointer" title="Click to buy">'+
+      '<div>'+marketCardHTML(card,g.variant||null)+'</div>'+
       '<div class="exchange-info"><div class="exchange-title">'+esc(card.name)+'</div>'+
       '<div class="exchange-sub">'+esc(variantLabel(g.variant||null))+' · '+esc(card.rarity)+'</div>'+sellerLine+
       '<div class="exchange-fromrow">'+
         '<span class="exchange-lab">From · '+g.listings.length+' for sale</span><span class="exchange-lab right">Sold</span>'+
         '<span class="exchange-price">'+ORB_STACK_XS+' '+(g.lowest?fmtOrbs(g.lowest.price):"—")+'</span><span class="exchange-price right">'+ORB_STACK_XS+' '+fmtOrbs(val)+'</span>'+
-      '</div>'+btn+'</div></div>';
+      '</div></div></div>';
   }).join("") : '<div class="empty-state">No cards match'+(q?(' “'+esc(q)+'”'):'')+'. '+(shopForSaleOnly?'Turn off “For sale only” to browse every card and order one.':'')+'</div>';
   if(orderBox){
     if(shopForSaleOnly && q && !groupList.length){
@@ -6144,7 +6278,10 @@ function renderMarket(){
   if(sp) sp.style.display=marketTab==="shop"?"":"none";
   if(op) op.style.display=marketTab==="orders"?"":"none";
   renderMarketSell();
-  if(marketTab==="shop"){ renderShop(); if($("marketOrderBuilder") && $("marketOrderBuilder").style.display!=="none") renderOrderBuilder(); }
+  if(marketTab==="shop"){
+    if(shopItemCardId && CARD_BY_ID[shopItemCardId]){ renderShopItem(); }
+    else { renderShop(); if($("marketOrderBuilder") && $("marketOrderBuilder").style.display!=="none") renderOrderBuilder(); }
+  }
   else if(marketTab==="auctions") renderAuctions();
   else renderOrderHistory();
   const aw=$("auctionDrawerWrap"); if(aw && aw.classList.contains("show")) renderAuctionPanel();
@@ -6152,6 +6289,7 @@ function renderMarket(){
 }
 function openMarket(tab){
   if(tab) marketTab=tab;
+  shopItemCardId=null; shopItemVersion="Standard"; shopItemQty=1;
   if(typeof clearDuelTimers==="function") clearDuelTimers();
   ["collectionOverlay","cardsOverlay","profileOverlay","leaderboardOverlay","questsOverlay","badgesOverlay","tradingOverlay","duelOverlay","cardDetailOverlay"].forEach(id=>{ const el=$(id); if(el) el.classList.remove("open","page-mode"); });
   ["collModal","cardsModal","profileModal","leaderboardModal","questsModal","badgesModal","tradingModal","duelModal","cardDetailModal"].forEach(id=>{ const el=$(id); if(el) el.classList.remove("page-mode"); });
@@ -6170,7 +6308,7 @@ function openMarket(tab){
 }
 $("navMarket").addEventListener("click", ()=>openMarket());
 $("closeMarketBtn").addEventListener("click", closeCollection);
-document.querySelectorAll("[data-market-tab]").forEach(b=>b.addEventListener("click", ()=>{ marketTab=b.dataset.marketTab; renderMarket(); }));
+document.querySelectorAll("[data-market-tab]").forEach(b=>b.addEventListener("click", ()=>{ marketTab=b.dataset.marketTab; shopItemCardId=null; shopItemVersion="Standard"; shopItemQty=1; renderMarket(); }));
 $("marketShopSearch").addEventListener("input", renderShop);
 $("marketOrderSearch").addEventListener("input", renderOrders);
 $("marketAuctionSearch").addEventListener("input", renderAuctions);
@@ -6222,6 +6360,8 @@ function marketGridClickDelegation(containerEl){
     if(ca){ cancelMyAuction(ca.dataset.cancelAuction); return; }
     const ao=e.target.closest("[data-auction-open]");
     if(ao){ openAuctionPanel(ao.dataset.auctionOpen); return; }
+    const so=e.target.closest("[data-shop-open]");
+    if(so){ openShopItem(so.dataset.shopOpen, so.dataset.shopOpenVersion||"Standard"); return; }
     const ofc=e.target.closest("[data-order-for-card]");
     if(ofc){ openOrderPage(ofc.dataset.orderForCard, ofc.dataset.orderForVariant||"Standard"); return; }
     const mc=e.target.closest("[data-market-card]");
@@ -6230,6 +6370,30 @@ function marketGridClickDelegation(containerEl){
 }
 marketGridClickDelegation($("marketShopGrid"));
 marketGridClickDelegation($("marketAuctionGrid"));
+$("marketShopItemView").addEventListener("click", e=>{
+  const iv=$("marketShopItemView");
+  if(e.target.closest("#shopItemBackBtn")){ closeShopItem(); return; }
+  const q=e.target.closest("[data-shop-item-qty]");
+  if(q){
+    const card=CARD_BY_ID[shopItemCardId]; if(!card) return;
+    const stock=shopNonMineListings(card.id, shopItemVariant()).length;
+    shopItemQty=Math.max(1, Math.min(Math.max(1,stock), (Math.floor(Number(shopItemQty)||1))+Number(q.dataset.shopItemQty||1)));
+    renderShopItem(); return;
+  }
+  const chip=e.target.closest("[data-shop-item-version]");
+  if(chip){ shopItemVersion=chip.dataset.shopItemVersion; shopItemQty=1; renderShopItem(); return; }
+  if(e.target.closest("#shopItemBuyBtn")){ buyShopItem(); return; }
+  if(e.target.closest("#shopItemOrderBtn")){ openOrderPage(shopItemCardId, shopItemVersion); return; }
+  if(e.target.closest("#shopItemFavBtn")){
+    state.favorites=state.favorites||[];
+    const i=state.favorites.indexOf(shopItemCardId);
+    if(i>=0){ state.favorites.splice(i,1); toast("☆ Removed from favorites"); }
+    else { state.favorites.push(shopItemCardId); toast("★ Added to favorites!"); }
+    save(); renderShopItem(); return;
+  }
+  const mc=e.target.closest("[data-market-card]");
+  if(mc && !e.target.closest("button,input,select,textarea")) openCardDetail(mc.dataset.marketCard, "market", mc.dataset.marketVariant||null);
+});
 $("auctionDrawerWrap").addEventListener("click", e=>{
   if(e.target.id==="auctionDrawerClose" || e.target.closest("[data-close-auction]")){ closeAuctionPanel(); return; }
   const quick=e.target.closest("[data-auction-quick]");
