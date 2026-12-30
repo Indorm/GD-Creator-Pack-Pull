@@ -745,9 +745,7 @@
   .order-history-row{padding:12px 0;border-top:1px solid #151b29}
   .order-history-row:first-of-type{border-top:none}
   .order-history-card{display:flex;align-items:center;gap:12px;min-width:0}
-  .order-thumb{width:70px;height:42px;border-radius:6px;overflow:hidden;flex:none;background:#0d1524}
-  .order-thumb .avatar-wrap{width:100%;height:100%;border-radius:0}
-  .order-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .order-history-card .cards-thumb{flex:none}
   .order-history-name{font-weight:900;color:#fff;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .order-history-price{font-weight:900;color:#fff;white-space:nowrap;font-size:14.5px}
   .order-history-bought{color:#e2e8f0;font-weight:800;white-space:nowrap;font-size:14px}
@@ -2233,7 +2231,7 @@ const DISCORD_CLIENT_ID = "1579479276078497886";
 const TEMP_DISABLE_LOGIN_GATE = true;
 /* Game version — bump this AND version.txt on every deploy so open games notice the update,
    show the top banner, refresh, and update automatically. */
-const GAME_VERSION = "1.109.0";
+const GAME_VERSION = "1.110.0";
 let updateCheckStarted=false, updateReloading=false;
 async function checkForGameUpdate(){
   if(updateReloading) return null;
@@ -6367,7 +6365,7 @@ function renderOrderHistory(){
         ? '<button type="button" class="order-cancel-link" data-cancel-order="'+o.id+'">Cancel</button>'
         : '<span class="small">'+fmtAgoLong(o.completedAt||o.createdAt||now)+'</span>';
       return '<div class="order-history-row">'+
-        '<div class="order-history-card"><div class="order-thumb">'+avatarHTML(card)+'</div><div style="min-width:0"><div class="order-history-name">'+esc(card.name)+'</div><div class="exchange-sub">'+esc(variantLabel(o.variant||null))+' · <span style="color:'+card.color+';font-weight:900">'+esc(card.rarity)+'</span></div></div></div>'+
+        '<div class="order-history-card"><img class="cards-thumb" style="--rc:'+card.color+'" src="'+esc(card.avatar)+'" alt="'+esc(card.name)+' profile picture" loading="lazy"><div style="min-width:0"><div class="order-history-name">'+esc(card.name)+'</div><div class="exchange-sub">'+esc(variantLabel(o.variant||null))+' · <span style="color:'+card.color+';font-weight:900">'+esc(card.rarity)+'</span></div></div></div>'+
         '<div class="order-history-price">'+ORB_STACK_XS+' '+fmtOrbs(o.price)+'</div>'+
         '<div class="order-history-bought">'+bought+' of '+qtyTotal+'</div>'+
         '<div><span class="order-status-pill'+pillClass+'"'+(detail?' title="'+esc(detail)+'"':'')+'>'+pillText+'</span></div>'+
