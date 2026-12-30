@@ -552,6 +552,12 @@
   .pip.on{background:#f59e0b;color:#1c1206}
   .btn-sell{background:linear-gradient(145deg,#f59e0b,#ea580c);color:#fff;box-shadow:0 4px 0 #7c2d12}
   .orb-dot{width:18px;height:18px;border-radius:50%;flex:none;display:inline-block;background:radial-gradient(circle at 35% 30%,#e0f2fe 0%,#38bdf8 38%,#2563eb 72%,#1e3a8a 100%);box-shadow:0 0 10px #38bdf888,inset 0 -3px 6px #0006}
+  .orb-cluster{display:inline-flex;align-items:center;flex:none}
+  .orb-cluster .orb-dot{width:18px;height:18px;margin-left:-8px;margin-right:0;vertical-align:0}
+  .orb-cluster .orb-dot:first-child{margin-left:0}
+  .orb-cluster.sm{margin-left:4px;vertical-align:-2px}
+  .orb-cluster.sm .orb-dot{width:14px;height:14px;margin-left:-6px;margin-right:0}
+  .orb-cluster.sm .orb-dot:first-child{margin-left:0}
   .orb-buy-row{display:flex;align-items:center;gap:6px;margin-top:14px}
   .orb-qty-input{width:58px;background:#05070c;border:1.5px solid #263048;border-radius:10px;color:#fff;padding:8px 6px;font-size:14px;font-weight:900;text-align:center;outline:none}
   .orb-qty-btn{width:34px;height:36px;border-radius:10px;background:#1b2a44;border:1.5px solid #2b3a58;color:#e2e8f0;font-weight:900;font-size:16px;cursor:pointer;font-family:inherit}
@@ -976,7 +982,7 @@
   <button class="nav-pill" id="navQuests">Quests</button>
   <button class="nav-pill" id="navDuel">Duel</button>
   <div class="spacer"></div>
-  <span class="nav-pill" id="orbPill" style="cursor:pointer" title="Your orbs — click to open the orb tab. Packs cost 350 orbs."><span class="orb-dot" aria-hidden="true"></span><span id="orbCount">2,000</span></span>
+  <span class="nav-pill" id="orbPill" style="cursor:pointer" title="Your orbs — click to open the orb tab. Packs cost 350 orbs."><span class="orb-cluster" aria-hidden="true"><span class="orb-dot"></span><span class="orb-dot"></span><span class="orb-dot"></span></span><span id="orbCount">2,000</span></span>
   <span id="discordArea"></span>
 </header>
 
@@ -1624,10 +1630,8 @@
 
 <!-- ============ INCOMING ORDER OFFER POPUP (35 seconds to answer) ============ -->
 <div class="order-offer-pop" id="orderOfferPop">
-  <div class="order-offer-title">ORDER OFFER — 35s TO ANSWER</div>
+  <div class="order-offer-title">Order offer!</div>
   <div id="orderOfferBody"></div>
-  <div class="order-offer-track"><i id="orderOfferBar"></i></div>
-  <div class="small" id="orderOfferTimer" style="font-weight:800"></div>
   <div style="display:flex;gap:10px;justify-content:center;margin-top:12px">
     <button class="btn btn-ghost" id="orderOfferReject" type="button">Reject</button>
     <button class="packs-open-btn" id="orderOfferAccept" type="button" style="padding:11px 26px;font-size:14px">Accept</button>
@@ -2072,7 +2076,7 @@ const DISCORD_CLIENT_ID = "1579479276078497886";
 const TEMP_DISABLE_LOGIN_GATE = true;
 /* Game version — bump this AND version.txt on every deploy so open games notice the update,
    show the top banner, refresh, and update automatically. */
-const GAME_VERSION = "1.92.0";
+const GAME_VERSION = "1.93.0";
 let updateCheckStarted=false, updateReloading=false;
 async function checkForGameUpdate(){
   if(updateReloading) return null;
@@ -2737,18 +2741,33 @@ function artMediaHTML(card, extraBadge="", variant=null){
     '</svg></span>' : "";
   const sigHash=[...card.id].reduce((a,ch)=>(((a*31)+ch.charCodeAt(0))>>>0),7);
   const sigStyle=sigHash%4;
+  /* ink colour varies per card: mostly gold, some white */
+  const sigWhite=((sigHash>>7)%3===0);
+  const sigInk=sigWhite ? "#f8fafc" : "#f59e0b";
+  const sigTextFill=sigWhite ? "#ffffff" : "#fbbf24";
+  const sigDotFill=sigWhite ? "#ffffff" : "#fde68a";
   const sigUnderline = sigStyle===0
-    ? '<path d="M14 36 C50 43, 110 43, 146 30" stroke="#f59e0b" stroke-width="3" fill="none" stroke-linecap="round"/>'
-    : sigStyle===2 ? '<path d="M22 35 C55 40, 95 40, 122 32" stroke="#f59e0b" stroke-width="3" fill="none" stroke-linecap="round"/>'
-    : sigStyle===3 ? '<path d="M14 36 C50 43, 110 43, 142 31" stroke="#f59e0b" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M140 31 C150 24, 156 32, 149 37 C144 40, 139 36, 142 31" stroke="#f59e0b" stroke-width="2.4" fill="none" stroke-linecap="round"/>'
+    ? '<path d="M14 36 C50 43, 110 43, 146 30" stroke="'+sigInk+'" stroke-width="3" fill="none" stroke-linecap="round"/>'
+    : sigStyle===2 ? '<path d="M22 35 C55 40, 95 40, 122 32" stroke="'+sigInk+'" stroke-width="3" fill="none" stroke-linecap="round"/>'
+    : sigStyle===3 ? '<path d="M14 36 C50 43, 110 43, 142 31" stroke="'+sigInk+'" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M140 31 C150 24, 156 32, 149 37 C144 40, 139 36, 142 31" stroke="'+sigInk+'" stroke-width="2.4" fill="none" stroke-linecap="round"/>'
     : "";
   const sigFont = card.name.length<=6 ? 30 : card.name.length<=10 ? 26 : 22;
   const sigFit = card.name.length>12 ? ' textLength="148" lengthAdjust="spacingAndGlyphs"' : "";
+  /* placement varies per card: bottom-right, big centre diagonal, bottom-left, top-right, right-middle */
+  const sigAngle=-14+(sigHash%15);
+  const sigPosHash=[...(card.id+"::pos")].reduce((a,ch)=>(((a*31)+ch.charCodeAt(0))>>>0),11);
+  const sigPos=sigPosHash%5;
+  let sigPosStyle;
+  if(sigPos===1) sigPosStyle='left:50%;right:auto;top:44%;bottom:auto;width:90%;transform:translate(-50%,-50%) rotate('+sigAngle+'deg)';
+  else if(sigPos===2) sigPosStyle='left:8px;right:auto;top:auto;bottom:10px;width:62%;transform:rotate('+sigAngle+'deg)';
+  else if(sigPos===3) sigPosStyle='left:auto;right:8px;top:38px;bottom:auto;width:56%;transform:rotate('+sigAngle+'deg)';
+  else if(sigPos===4) sigPosStyle='left:auto;right:6px;top:54%;bottom:auto;width:74%;transform:rotate('+sigAngle+'deg)';
+  else sigPosStyle='left:auto;right:10px;top:auto;bottom:8px;width:68%;transform:rotate('+sigAngle+'deg)';
   const sig = variantList(variant).includes("Signed") ?
-    '<span class="signature-overlay" aria-hidden="true" style="transform:rotate('+(-10+(sigHash%13))+'deg)"><svg viewBox="0 0 160 46" xmlns="http://www.w3.org/2000/svg">'
-    +'<text x="80" y="29" text-anchor="middle" '+sigFit+' font-size="'+sigFont+'" fill="#fbbf24" stroke="#000000a6" stroke-width="0.7" paint-order="stroke" style="font-family:\'Segoe Script\',\'Brush Script MT\',\'Palatino Linotype\',cursive;font-style:italic">'+esc(card.name)+'</text>'
+    '<span class="signature-overlay" aria-hidden="true" style="'+sigPosStyle+'"><svg viewBox="0 0 160 46" xmlns="http://www.w3.org/2000/svg">'
+    +'<text x="80" y="29" text-anchor="middle" '+sigFit+' font-size="'+sigFont+'" fill="'+sigTextFill+'" stroke="#000000a6" stroke-width="0.7" paint-order="stroke" style="font-family:\'Segoe Script\',\'Brush Script MT\',\'Palatino Linotype\',cursive;font-style:italic">'+esc(card.name)+'</text>'
     +sigUnderline+
-    +'<circle cx="146" cy="30" r="2" fill="#fde68a"/>'
+    +'<circle cx="146" cy="30" r="2" fill="'+sigDotFill+'"/>'
     +'</svg></span>' : "";
   return '<div class="art-media'+(extraBadge?" has-badge":"")+'">'+
     '<div class="art-initials" style="background:linear-gradient(150deg,'+card.color+'66,#0b1226)">'+esc(card.initials)+'</div>'+
@@ -2904,7 +2923,7 @@ function renderPackState(){
     else $("packMsg").textContent = "Tearing opens 1 pack for 350 orbs — click your orbs (top right) to open several at once";
   }
   if(ob) ob.style.display = pack.style.display==="none" ? "none" : "";
-  if(ob) ob.textContent = free>0 ? "Open pack (free)" : "Open pack · 350 orbs";
+  if(ob) ob.innerHTML = free>0 ? "Open pack (free)" : 'Open pack · 350 orbs <span class="orb-cluster sm" aria-hidden="true"><span class="orb-dot"></span><span class="orb-dot"></span><span class="orb-dot"></span></span>';
   updateOpenAllBtn();
 }
 function updateOpenAllBtn(){
@@ -5773,7 +5792,7 @@ function renderOrders(){
   if(incBox){
     if(m.incoming){
       const inc=m.incoming, card=CARD_BY_ID[inc.cardId];
-      incBox.innerHTML='<div class="market-row"><div class="sp"><b style="color:#fff">'+esc(card?card.name:"Card")+'</b><div class="small">@'+esc(inc.buyerName)+' will pay you <b style="color:#7dd3fc">'+fmtOrbs(inc.price)+' orbs</b> ('+fmtOrbs(inc.profit||0)+' over quick-sell value) — answer the popup before it moves to the next seller.</div></div><button type="button" class="btn-openall" data-show-order-offer="1">Show offer</button></div>';
+      incBox.innerHTML='<div class="market-row"><div class="sp"><b style="color:#fff">'+esc(card?card.name:"Card")+'</b><div class="small">Profit gained if you accept: <b style="color:#5eead4">+'+fmtOrbs(inc.profit||0)+' orbs</b></div></div><button type="button" class="btn-openall" data-show-order-offer="1">Show offer</button></div>';
     } else incBox.innerHTML='<div class="small">No order offers right now. If another player orders a duplicate card you own, you will get a 35-second popup here.</div>';
   }
 }
@@ -5900,8 +5919,7 @@ function showOrderOffer(scrollPop){
   if(!inc || !pop){ if(pop) pop.classList.remove("show"); return; }
   const card=CARD_BY_ID[inc.cardId];
   if(card){
-    $("orderOfferBody").innerHTML='<div style="font-size:14px;color:#e2e8f0;line-height:1.6"><b style="color:#fff">@'+esc(inc.buyerName)+'</b> wants to buy your <b style="color:#fff">'+esc(card.name)+'</b> ('+card.rarity+', '+esc(variantLabel(inc.variant||null))+').</div>'+
-      '<div class="small" style="margin-top:6px;line-height:1.6">You will receive <b style="color:#7dd3fc;font-size:16px">'+fmtOrbs(inc.price)+' orbs</b> — that is <b style="color:#5eead4">'+fmtOrbs(inc.profit||0)+' orbs profit</b> over its '+fmtOrbs(inc.value||0)+' orb quick-sell value. Accept, or reject / let the timer run out and the offer moves to the next seller.</div>';
+    $("orderOfferBody").innerHTML='<div style="font-size:15px;color:#e2e8f0;line-height:1.6">It will take your <b style="color:#fff">'+esc(card.name)+'</b>'+(variantList(inc.variant||null).length?(' ('+esc(variantLabel(inc.variant||null))+')'):'')+' — profit gained: <b style="color:#5eead4">+'+fmtOrbs(inc.profit||0)+' orbs</b></div>';
   }
   pop.classList.add("show");
   updateOrderOfferCountdown();
@@ -5910,9 +5928,6 @@ function updateOrderOfferCountdown(){
   const m=ensureMarket(), inc=m.incoming, pop=$("orderOfferPop");
   if(!inc){ if(pop) pop.classList.remove("show"); return; }
   const remaining=Math.max(0, inc.expiresAt-Date.now());
-  const bar=$("orderOfferBar"), tim=$("orderOfferTimer");
-  if(bar) bar.style.width=(remaining/35000*100)+"%";
-  if(tim) tim.textContent=Math.ceil(remaining/1000)+"s left — if nobody clicks, this offer moves on to the next seller";
   if(remaining<=0) expireIncomingOffer();
 }
 function closeIncomingOffer(reason){
