@@ -427,7 +427,7 @@
   .v-special .art-name,.v-special .art-handle,.v-special .art-pts .pts,.v-special .art-pts .rate{text-shadow:0 1px 3px #000d,0 0 5px #000a}
   .fcheck .fx-special{background:linear-gradient(90deg,#f8fafc,#94a3b8,#e2e8f0);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:900}
   .v-signed{box-shadow:0 0 16px #f59e0b66}
-  .signature-overlay{position:absolute;right:10px;bottom:8px;width:68%;z-index:5;pointer-events:none;filter:drop-shadow(0 2px 3px #000a);transform:rotate(-6deg)}
+  .signature-overlay{position:absolute;right:10px;bottom:8px;width:80%;z-index:5;pointer-events:none;filter:drop-shadow(0 2px 3px #000a);transform:rotate(-6deg)}
   .signature-overlay svg{display:block;width:100%;height:auto}
   .version-bubbles{margin-top:4px}
   .version-bubble{display:inline-block;border:1px solid #ffffff55;border-radius:999px;padding:3px 10px;font-size:10.5px;font-weight:900;letter-spacing:.3px;color:#fff;text-shadow:0 1px 2px #000c;box-shadow:0 1px 4px #0006}
@@ -2076,7 +2076,7 @@ const DISCORD_CLIENT_ID = "1579479276078497886";
 const TEMP_DISABLE_LOGIN_GATE = true;
 /* Game version — bump this AND version.txt on every deploy so open games notice the update,
    show the top banner, refresh, and update automatically. */
-const GAME_VERSION = "1.93.0";
+const GAME_VERSION = "1.94.0";
 let updateCheckStarted=false, updateReloading=false;
 async function checkForGameUpdate(){
   if(updateReloading) return null;
@@ -2751,18 +2751,18 @@ function artMediaHTML(card, extraBadge="", variant=null){
     : sigStyle===2 ? '<path d="M22 35 C55 40, 95 40, 122 32" stroke="'+sigInk+'" stroke-width="3" fill="none" stroke-linecap="round"/>'
     : sigStyle===3 ? '<path d="M14 36 C50 43, 110 43, 142 31" stroke="'+sigInk+'" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M140 31 C150 24, 156 32, 149 37 C144 40, 139 36, 142 31" stroke="'+sigInk+'" stroke-width="2.4" fill="none" stroke-linecap="round"/>'
     : "";
-  const sigFont = card.name.length<=6 ? 30 : card.name.length<=10 ? 26 : 22;
+  const sigFont = card.name.length<=6 ? 36 : card.name.length<=10 ? 31 : 26;
   const sigFit = card.name.length>12 ? ' textLength="148" lengthAdjust="spacingAndGlyphs"' : "";
   /* placement varies per card: bottom-right, big centre diagonal, bottom-left, top-right, right-middle */
   const sigAngle=-14+(sigHash%15);
   const sigPosHash=[...(card.id+"::pos")].reduce((a,ch)=>(((a*31)+ch.charCodeAt(0))>>>0),11);
   const sigPos=sigPosHash%5;
   let sigPosStyle;
-  if(sigPos===1) sigPosStyle='left:50%;right:auto;top:44%;bottom:auto;width:90%;transform:translate(-50%,-50%) rotate('+sigAngle+'deg)';
-  else if(sigPos===2) sigPosStyle='left:8px;right:auto;top:auto;bottom:10px;width:62%;transform:rotate('+sigAngle+'deg)';
-  else if(sigPos===3) sigPosStyle='left:auto;right:8px;top:38px;bottom:auto;width:56%;transform:rotate('+sigAngle+'deg)';
-  else if(sigPos===4) sigPosStyle='left:auto;right:6px;top:54%;bottom:auto;width:74%;transform:rotate('+sigAngle+'deg)';
-  else sigPosStyle='left:auto;right:10px;top:auto;bottom:8px;width:68%;transform:rotate('+sigAngle+'deg)';
+  if(sigPos===1) sigPosStyle='left:50%;right:auto;top:44%;bottom:auto;width:100%;transform:translate(-50%,-50%) rotate('+sigAngle+'deg)';
+  else if(sigPos===2) sigPosStyle='left:8px;right:auto;top:auto;bottom:10px;width:74%;transform:rotate('+sigAngle+'deg)';
+  else if(sigPos===3) sigPosStyle='left:auto;right:8px;top:38px;bottom:auto;width:68%;transform:rotate('+sigAngle+'deg)';
+  else if(sigPos===4) sigPosStyle='left:auto;right:6px;top:54%;bottom:auto;width:86%;transform:rotate('+sigAngle+'deg)';
+  else sigPosStyle='left:auto;right:10px;top:auto;bottom:8px;width:80%;transform:rotate('+sigAngle+'deg)';
   const sig = variantList(variant).includes("Signed") ?
     '<span class="signature-overlay" aria-hidden="true" style="'+sigPosStyle+'"><svg viewBox="0 0 160 46" xmlns="http://www.w3.org/2000/svg">'
     +'<text x="80" y="29" text-anchor="middle" '+sigFit+' font-size="'+sigFont+'" fill="'+sigTextFill+'" stroke="#000000a6" stroke-width="0.7" paint-order="stroke" style="font-family:\'Segoe Script\',\'Brush Script MT\',\'Palatino Linotype\',cursive;font-style:italic">'+esc(card.name)+'</text>'
