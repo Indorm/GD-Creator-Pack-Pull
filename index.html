@@ -2231,7 +2231,7 @@ const DISCORD_CLIENT_ID = "1579479276078497886";
 const TEMP_DISABLE_LOGIN_GATE = true;
 /* Game version — bump this AND version.txt on every deploy so open games notice the update,
    show the top banner, refresh, and update automatically. */
-const GAME_VERSION = "1.110.0";
+const GAME_VERSION = "1.111.0";
 let updateCheckStarted=false, updateReloading=false;
 async function checkForGameUpdate(){
   if(updateReloading) return null;
@@ -2947,8 +2947,10 @@ function artFootHTML(card, opts={}){
   const yt = (opts.yt===false || !card.yt) ? "" :
     '<a class="art-handle" href="'+esc(card.yt)+'" target="_blank" rel="noopener" title="Open '+esc(card.name)+' on YouTube">@'+esc(handleFor(card.name, card.rarity))+'</a>';
   const copies = opts.copiesText ? '<span class="art-handle" style="cursor:default">'+esc(opts.copiesText)+'</span>' : "";
-  const vBoost = variantList(opts.variant).map(v=>'<span class="rate" style="color:'+(EFFECTS[v]?EFFECTS[v].color||"#fbbf24":"#fbbf24")+'">'+esc(v)+' +'+EFFECTS[v].boost+'%</span>').join("");
   const vListB=variantList(opts.variant);
+  /* only the percentage points modifier at the bottom-right (the version name is already in the bubble below the name) */
+  const vBoostTotal=variantBoostTotal(vListB);
+  const vBoost = (vListB.length && vBoostTotal) ? '<span class="rate" style="color:'+(EFFECTS[vListB[0]]?EFFECTS[vListB[0]].color||"#fbbf24":"#fbbf24")+'">+'+vBoostTotal+'%</span>' : "";
   const vBubble = vListB.length===1
     ? '<span class="art-variant-below vtag-'+slug(vListB[0])+'">'+esc(vListB[0])+'</span>'
     : vListB.length ? '<div class="version-bubbles"><span class="version-bubble" style="background:linear-gradient(90deg,'+vListB.map(v=>EFFECTS[v]?EFFECTS[v].color:"#fbbf24").join(",")+')">'+vListB.map(v=>'<span>'+esc(v)+'</span>').join(" + ")+'</span></div>' : "";
