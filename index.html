@@ -321,7 +321,7 @@
   .cards-view-btn:hover{border-color:#38bdf8}
   /* ---- Profile page ---- */
   .profile-menu-wrap{position:relative;display:inline-block}
-  .profile-dropdown{position:absolute;right:0;top:calc(100% + 10px);width:280px;background:#0d1526;border:1.5px solid #263048;border-radius:14px;box-shadow:0 18px 40px #000c;padding:14px 6px 8px;display:none;z-index:200}
+  .profile-dropdown{position:absolute;right:0;top:calc(100% + 10px);width:212px;background:#0d1526;border:1.5px solid #263048;border-radius:14px;box-shadow:0 18px 40px #000c;padding:14px 6px 8px;display:none;z-index:200}
   .profile-dropdown.open{display:block}
   .profile-drop-head{display:flex;align-items:center;gap:11px;padding:2px 12px 12px;border-bottom:1px solid #1c2436;margin:0 6px 8px}
   .profile-drop-head>img{width:44px;height:44px;border-radius:10px;object-fit:cover;background:#1e293b}
@@ -1224,7 +1224,7 @@
       <div class="profile-badges" id="profileBadges"></div>
       <h3 class="profile-sec">Favorite cards</h3>
       <div class="profile-cards-row" id="profileFavs"></div>
-      <h3 class="profile-sec">Recently obtained <a class="profile-seeall" id="profileRecentAll">View all →</a></h3>
+      <h3 class="profile-sec">Rarest cards <a class="profile-seeall" id="profileRecentAll">View all →</a></h3>
       <div class="profile-cards-row" id="profileRecent"></div>
     </div>
   </div>
@@ -1890,7 +1890,7 @@ const DISCORD_CLIENT_ID = "1579479276078497886";
 const TEMP_DISABLE_LOGIN_GATE = true;
 /* Game version — bump this AND version.txt on every deploy so open games notice the update,
    show the top banner, refresh, and update automatically. */
-const GAME_VERSION = "1.83.0";
+const GAME_VERSION = "1.84.0";
 let updateCheckStarted=false, updateReloading=false;
 async function checkForGameUpdate(){
   if(updateReloading) return null;
@@ -3432,8 +3432,8 @@ function renderProfile(){
   const groupById=new Map(allGroups.map(g=>[g.card.id,g]));
   const favGroups=(state.favorites||[]).map(id=>groupById.get(id)||(CARD_BY_ID[id]?{card:CARD_BY_ID[id],variant:null,total:effectivePts(CARD_BY_ID[id],null),allCopies:[],instances:[]}:null)).filter(Boolean);
   $("profileFavs").innerHTML=favGroups.length?favGroups.map(g=>profileMiniCardHTML(g.card,g.variant,g.allCopies&&g.allCopies.length?g.allCopies.length:1,g.total)).join(""):'<div class="empty-state" style="flex:1">No favorite cards yet — tap ★ on a card to favorite it.</div>';
-  const recentGroups=groupInstances(state.collection.slice().sort((a,b)=>(b.pulledAt||0)-(a.pulledAt||0))).slice(0,7);
-  $("profileRecent").innerHTML=recentGroups.length?recentGroups.map(g=>profileMiniCardHTML(g.card,g.variant,g.allCopies.length,g.total)).join(""):'<div class="empty-state" style="flex:1">No cards yet — open a pack!</div>';
+  const rarestGroups=groupInstances(rarestInstances()).slice().sort((a,b)=>(b.card.rank-a.card.rank)||(b.total-a.total)||(b.newest-a.newest)).slice(0,7);
+  $("profileRecent").innerHTML=rarestGroups.length?rarestGroups.map(g=>profileMiniCardHTML(g.card,g.variant,g.allCopies.length,g.total)).join(""):'<div class="empty-state" style="flex:1">No cards yet — open a pack!</div>';
   document.querySelectorAll("[data-profile-card]").forEach(el=>el.addEventListener("click",()=>openCardDetail(el.dataset.profileCard,"profile",el.dataset.profileVariant||null)));
 }
 function openProfile(){
