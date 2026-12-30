@@ -700,24 +700,25 @@
   .order-break-row b{color:#fff;font-variant-numeric:tabular-nums}
   .order-break-row.total{border-top:2px solid #263048;font-size:16px}
   .order-break-row.total b{color:#7dd3fc;font-size:19px}
-  /* Orders history table */
-  .order-history-head,.order-history-row{display:grid;grid-template-columns:minmax(0,1fr) 132px 92px 152px 118px;gap:12px;align-items:center}
-  .order-history-head{padding:2px 4px 8px;font-size:10px;font-weight:900;letter-spacing:1.6px;color:#7d8aa5;text-transform:uppercase}
-  .order-history-head .r{text-align:right}
-  .order-history-row{padding:10px 4px;border-top:1px solid #1c2436}
+  /* Orders history table (matches the reference: flat dark list, no extra chrome) */
+  .order-history-wrap{background:#070b12;border:1.5px solid #151b29;border-radius:12px;padding:2px 20px 6px;margin-top:16px}
+  .order-history-head,.order-history-row{display:grid;grid-template-columns:minmax(0,1fr) 150px 110px 170px 130px;gap:12px;align-items:center}
+  .order-history-head{padding:12px 0 10px;font-size:10px;font-weight:900;letter-spacing:1.4px;color:#7d8aa5;text-transform:uppercase;border-bottom:1px solid #151b29}
+  .order-history-row{padding:12px 0;border-top:1px solid #151b29}
+  .order-history-row:first-of-type{border-top:none}
   .order-history-card{display:flex;align-items:center;gap:12px;min-width:0}
-  .order-thumb{width:66px;height:42px;border-radius:6px;overflow:hidden;flex:none;border:1.5px solid #263048;background:#0b1226}
-  .order-thumb .avatar-wrap{width:100%;height:100%}
+  .order-thumb{width:70px;height:42px;border-radius:6px;overflow:hidden;flex:none;background:#0d1524}
+  .order-thumb .avatar-wrap{width:100%;height:100%;border-radius:0}
   .order-thumb img{width:100%;height:100%;object-fit:cover;display:block}
   .order-history-name{font-weight:900;color:#fff;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .order-history-price{text-align:right;font-weight:900;color:#fff;white-space:nowrap}
-  .order-history-bought{text-align:right;color:#c7d0e4;font-weight:800;white-space:nowrap}
-  .order-status-pill{display:inline-block;background:#1b2436;color:#c7d0e4;border-radius:6px;padding:4px 10px;font-size:12px;font-weight:800;white-space:nowrap}
-  .order-status-pill.warn{background:#7f1d1d66;color:#fca5a5}
+  .order-history-price{font-weight:900;color:#fff;white-space:nowrap;font-size:14.5px}
+  .order-history-bought{color:#e2e8f0;font-weight:800;white-space:nowrap;font-size:14px}
+  .order-status-pill{display:inline-block;background:#1b2436;color:#c7d0e4;border-radius:6px;padding:5px 12px;font-size:12.5px;font-weight:800;white-space:nowrap}
+  .order-status-pill.warn{background:#7f1d1d99;color:#fca5a5}
   .order-history-action{text-align:right}
-  .order-cancel-link{background:transparent;border:none;color:#e2e8f0;font-weight:800;font-size:13.5px;cursor:pointer;font-family:inherit;padding:4px 0}
+  .order-cancel-link{background:transparent;border:none;color:#fff;font-weight:900;font-size:14px;cursor:pointer;font-family:inherit;padding:4px 0}
   .order-cancel-link:hover{color:#fca5a5}
-  @media(max-width:760px){.order-history-head,.order-history-row{grid-template-columns:minmax(0,1fr) 104px 70px 124px}.order-history-action{grid-column:1/-1;text-align:right}}
+  @media(max-width:760px){.order-history-head,.order-history-row{grid-template-columns:minmax(0,1fr) 92px 70px 128px}.order-history-action{display:none}}
   .order-offer-pop{position:fixed;right:18px;bottom:18px;z-index:450;width:min(370px,calc(100vw - 36px));background:#0d1430;border:2px solid #fbbf24;border-radius:16px;padding:16px 18px;box-shadow:0 24px 60px #000d;display:none}
   .order-offer-pop.show{display:block}
   .order-offer-title{font-size:11px;font-weight:900;letter-spacing:2.2px;color:#fbbf24;margin-bottom:8px}
@@ -1672,37 +1673,34 @@
             </div>
             <div class="market-grid exchange-grid" id="marketShopGrid"></div>
             <div id="marketShopOrderBox"></div>
+            <div class="market-panel" id="marketOrderBuilder" style="display:none;margin-top:18px">
+              <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+                <h3 style="margin:0">Place an order</h3>
+                <button type="button" class="nav-pill" id="marketOrderBuilderClose" style="margin-left:auto">✕ Close</button>
+              </div>
+              <input class="search-box" id="marketOrderSearch" type="search" placeholder="Search any card…" autocomplete="off" style="width:100%;max-width:520px;margin-top:10px">
+              <div class="order-page-grid">
+                <div class="order-preview-wrap">
+                  <div id="marketOrderCardPreview"></div>
+                  <div class="order-results-box" id="marketOrderResults"></div>
+                </div>
+                <div>
+                  <div id="marketOrderSummary"></div>
+                  <div class="small" style="font-weight:900;letter-spacing:1.6px;color:#8b98b5;margin-top:16px">VERSION — CHOOSE ONE</div>
+                  <div class="version-pills" id="marketOrderVersionPills"></div>
+                  <div id="marketOrderBreakdown" style="margin-top:16px"></div>
+                  <button class="order-place-btn" id="marketPlaceOrderBtn" type="button">Place buy order</button>
+                  <div class="small" style="margin-top:10px;line-height:1.6">The price each defaults to <b style="color:#7dd3fc">115% of the card's value</b> (sellers are more likely to accept higher offers) and you are only charged when a seller accepts — you pay nothing upfront. Sellers who own the card are asked one at a time (35 seconds each); if everyone rejects, the order waits for a new owner. Orders expire after 5 days.</div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
       <section id="marketOrdersPanel" style="display:none">
-        <div class="market-panel">
-          <h3>Place an order</h3>
-          <input class="search-box" id="marketOrderSearch" type="search" placeholder="Search any card…" autocomplete="off" style="width:100%;max-width:520px">
-          <div class="order-page-grid">
-            <div class="order-preview-wrap">
-              <div id="marketOrderCardPreview"></div>
-              <div class="order-results-box" id="marketOrderResults"></div>
-            </div>
-            <div>
-              <div id="marketOrderSummary"></div>
-              <div class="small" style="font-weight:900;letter-spacing:1.6px;color:#8b98b5;margin-top:16px">VERSION — CHOOSE ONE</div>
-              <div class="version-pills" id="marketOrderVersionPills"></div>
-              <div id="marketOrderBreakdown" style="margin-top:16px"></div>
-              <button class="order-place-btn" id="marketPlaceOrderBtn" type="button">Place buy order</button>
-              <div class="small" style="margin-top:10px;line-height:1.6">The price each defaults to <b style="color:#7dd3fc">115% of the card's value</b> (sellers are more likely to accept higher offers) and you are only charged when a seller accepts — you pay nothing upfront. Sellers who own the card are asked one at a time (35 seconds each); if everyone rejects, the order waits for a new owner. Orders expire after 5 days.</div>
-            </div>
-          </div>
-        </div>
-        <div class="market-panel">
-          <h3>Order history</h3>
+        <div class="order-history-wrap">
           <div id="marketOrderList"></div>
-        </div>
-        <div class="market-panel">
-          <h3>Order offers to you</h3>
-          <div class="small" style="margin-bottom:8px">When another player orders a card you own, an offer popup gives you 35 seconds to accept or reject before it moves on to the next seller.</div>
-          <div id="marketIncomingBox"></div>
         </div>
       </section>
 
@@ -2193,7 +2191,7 @@ const DISCORD_CLIENT_ID = "1579479276078497886";
 const TEMP_DISABLE_LOGIN_GATE = true;
 /* Game version — bump this AND version.txt on every deploy so open games notice the update,
    show the top banner, refresh, and update automatically. */
-const GAME_VERSION = "1.105.0";
+const GAME_VERSION = "1.106.0";
 let updateCheckStarted=false, updateReloading=false;
 async function checkForGameUpdate(){
   if(updateReloading) return null;
@@ -5750,10 +5748,16 @@ function openOrderPage(cardId, wantedRaw){
   if(cardId && CARD_BY_ID[cardId]) marketOrderCardId=cardId;
   marketOrderVersion=(!wantedRaw || wantedRaw==="Standard" || !EFFECTS[wantedRaw]) ? "Standard" : wantedRaw;
   marketOrderQty=1; marketOrderPriceEach=null; marketOrderMode="order";
-  marketTab="orders";
+  marketTab="shop";
+  const builder=$("marketOrderBuilder");
+  if(builder) builder.style.display="";
   renderMarket();
-  const panel=$("marketOrdersPanel");
-  if(panel) panel.scrollIntoView({behavior:"smooth", block:"start"});
+  if(builder){ builder.scrollIntoView({behavior:"smooth", block:"start"}); }
+}
+function closeOrderBuilder(){
+  const builder=$("marketOrderBuilder");
+  if(builder) builder.style.display="none";
+  const box=$("marketShopOrderBox"); if(box) box.innerHTML="";
 }
 function createMarketOrder(cardId, wantedRaw, qtyRaw, priceEachRaw){
   const card=CARD_BY_ID[cardId]; if(!card) return;
@@ -6012,14 +6016,14 @@ function closeAuctionPanel(){
   if(wrap) wrap.classList.remove("show");
   currentAuctionId=null;
 }
-function renderOrders(){
-  const resEl=$("marketOrderResults"), listEl=$("marketOrderList"), incBox=$("marketIncomingBox");
+function renderOrderBuilder(){
+  const resEl=$("marketOrderResults");
   if(!resEl) return;
   const m=ensureMarket(), now=Date.now();
   normalizeOrbState(state);
   const q=(($("marketOrderSearch")||{}).value||"").trim().toLowerCase();
   const matches=q ? CARDS.filter(c=>c.name.toLowerCase().includes(q)).slice(0,10) : [];
-  /* --- order page: selected card preview (left) + version/price form (right) --- */
+  /* --- order builder (in Shop): selected card preview (left) + version/price form (right) --- */
   if(!marketOrderCardId || !CARD_BY_ID[marketOrderCardId]) marketOrderCardId=(matches[0]||CARDS[0]).id;
   if(marketOrderVersion!=="Standard" && !EFFECTS[marketOrderVersion]) marketOrderVersion="Standard";
   const selCard=CARD_BY_ID[marketOrderCardId];
@@ -6080,6 +6084,20 @@ function renderOrders(){
     else if((state.orbs||0)<totalDue){ placeBtn.disabled=true; placeBtn.textContent="Need "+fmtOrbs(totalDue)+" orbs to order"; }
     else { placeBtn.disabled=false; placeBtn.textContent="Place buy order"; }
   }
+}
+function fmtAgoLong(ts){
+  const s=Math.max(0,Math.floor((Date.now()-ts)/1000));
+  if(s<60) return "just now";
+  const m=Math.floor(s/60); if(m<60) return m+" minute"+(m!==1?"s":"")+" ago";
+  const hh=Math.floor(m/60); if(hh<24) return hh+" hour"+(hh!==1?"s":"")+" ago";
+  const d=Math.floor(hh/24); if(d<7) return d+" day"+(d!==1?"s":"")+" ago";
+  return new Date(ts).toLocaleDateString();
+}
+function renderOrderHistory(){
+  const listEl=$("marketOrderList");
+  if(!listEl) return;
+  const m=ensureMarket(), now=Date.now();
+  normalizeOrbState(state);
   const isActiveOrder=o=>o.status==="open"||o.status==="awaiting";
   const history=m.orders.slice().sort((a,b)=>{
     const ag=isActiveOrder(a)?0:1, bg=isActiveOrder(b)?0:1;
@@ -6103,23 +6121,18 @@ function renderOrders(){
       else if(active) detail="Expires in "+fmtDurationMs(o.expiresAt-now);
       const action=active
         ? '<button type="button" class="order-cancel-link" data-cancel-order="'+o.id+'">Cancel</button>'
-        : '<span class="small">'+fmtAgo(o.completedAt||o.createdAt||now)+'</span>';
+        : '<span class="small">'+fmtAgoLong(o.completedAt||o.createdAt||now)+'</span>';
       return '<div class="order-history-row">'+
-        '<div class="order-history-card"><div class="order-thumb">'+avatarHTML(card)+'</div><div style="min-width:0"><div class="order-history-name">'+esc(card.name)+'</div><div class="exchange-sub">'+esc(variantLabel(o.variant||null))+' · <span style="color:'+card.color+';font-weight:900">'+esc(card.rarity)+'</span></div>'+(detail?('<div class="small" style="margin-top:1px">'+esc(detail)+'</div>'):'')+'</div></div>'+
+        '<div class="order-history-card"><div class="order-thumb">'+avatarHTML(card)+'</div><div style="min-width:0"><div class="order-history-name">'+esc(card.name)+'</div><div class="exchange-sub">'+esc(variantLabel(o.variant||null))+' · <span style="color:'+card.color+';font-weight:900">'+esc(card.rarity)+'</span></div></div></div>'+
         '<div class="order-history-price">'+ORB_STACK_XS+' '+fmtOrbs(o.price)+'</div>'+
         '<div class="order-history-bought">'+bought+' of '+qtyTotal+'</div>'+
         '<div><span class="order-status-pill'+pillClass+'"'+(detail?' title="'+esc(detail)+'"':'')+'>'+pillText+'</span></div>'+
         '<div class="order-history-action">'+action+'</div>'+
       '</div>';
     }).join("")
-    : '<div class="small">No orders yet. Place an order above, or order from the Shop when a card search has no listings.</div>';
-  if(incBox){
-    if(m.incoming){
-      const inc=m.incoming, card=CARD_BY_ID[inc.cardId];
-      incBox.innerHTML='<div class="market-row"><div class="sp"><b style="color:#fff">'+esc(card?card.name:"Card")+'</b><div class="small">@'+esc(inc.buyerName||"A player")+' wants to buy this card — profit gained if you accept: <b style="color:#5eead4">+'+fmtOrbs(inc.profit||0)+' orbs</b></div></div><button type="button" class="btn-openall" data-show-order-offer="1">Show offer</button></div>';
-    } else incBox.innerHTML='<div class="small">No order offers right now. If another player orders a duplicate card you own, you will get a 35-second popup here.</div>';
-  }
+    : '<div class="empty-state" style="margin-top:14px">No orders yet — order cards from the Shop tab.</div>';
 }
+function renderOrders(){ renderOrderBuilder(); renderOrderHistory(); }
 function renderMarket(){
   const m=ensureMarket();
   seedMarket();
@@ -6131,9 +6144,9 @@ function renderMarket(){
   if(sp) sp.style.display=marketTab==="shop"?"":"none";
   if(op) op.style.display=marketTab==="orders"?"":"none";
   renderMarketSell();
-  if(marketTab==="shop") renderShop();
+  if(marketTab==="shop"){ renderShop(); if($("marketOrderBuilder") && $("marketOrderBuilder").style.display!=="none") renderOrderBuilder(); }
   else if(marketTab==="auctions") renderAuctions();
-  else renderOrders();
+  else renderOrderHistory();
   const aw=$("auctionDrawerWrap"); if(aw && aw.classList.contains("show")) renderAuctionPanel();
   if(m.incoming) showOrderOffer(false);
 }
@@ -6274,7 +6287,9 @@ function marketOrderClickDelegation(containerEl){
   });
 }
 marketOrderClickDelegation($("marketShopOrderBox"));
+marketOrderClickDelegation($("marketOrderBuilder"));
 marketOrderClickDelegation($("marketOrdersPanel"));
+$("marketOrderBuilderClose").addEventListener("click", closeOrderBuilder);
 /* ---- incoming order offers (another player orders a card YOU own) ---- */
 function showOrderOffer(scrollPop){
   const m=ensureMarket(), inc=m.incoming, pop=$("orderOfferPop");
