@@ -484,7 +484,7 @@
   /* ---- Card detail view (click a card) ---- */
   .detail-wrap{display:grid;grid-template-columns:320px minmax(0,1fr);gap:38px;max-width:1040px;margin:14px auto 0;align-items:start}
   @media(max-width:820px){.detail-wrap{grid-template-columns:1fr;justify-items:center}}
-  .detail-scene{width:min(227px,82vw);aspect-ratio:227/333;perspective:1200px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+  .detail-scene{width:min(227px,82vw);aspect-ratio:227/333;perspective:1200px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:transform .18s ease-out}
   .detail-scene:active{cursor:grabbing}
   .detail-card3d{position:relative;width:100%;height:100%;transform-style:preserve-3d}
   .detail-face{position:absolute;inset:0;border-radius:16px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:7px solid var(--rc);background:#101010;display:flex;flex-direction:column;box-shadow:0 20px 44px #000c}
@@ -2249,7 +2249,7 @@ const DISCORD_CLIENT_ID = "1579479276078497886";
 const TEMP_DISABLE_LOGIN_GATE = true;
 /* Game version — bump this AND version.txt on every deploy so open games notice the update,
    show the top banner, refresh, and update automatically. */
-const GAME_VERSION = "1.117.0";
+const GAME_VERSION = "1.118.0";
 let updateCheckStarted=false, updateReloading=false;
 async function checkForGameUpdate(){
   if(updateReloading) return null;
@@ -4425,6 +4425,35 @@ document.addEventListener("pointermove", e=>{
   const r=el.getBoundingClientRect(); if(!r.width||!r.height) return;
   el.style.setProperty("--mx", Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100))+"%");
   el.style.setProperty("--my", Math.max(0,Math.min(100,(e.clientY-r.top)/r.height*100))+"%");
+});
+/* subtle hover tilt: the card leans very slightly toward the cursor (flat when the cursor is in the middle) */
+let hoverTiltEl=null;
+try{ if(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) hoverTiltEl="disabled"; }catch(e){}
+function setHoverTilt(el, clientX, clientY){
+  if(!el || hoverTiltEl==="disabled") return;
+  const r=el.getBoundingClientRect(); if(!r.width||!r.height) return;
+  let rx=(clientX-r.left)/r.width-0.5, ry=(clientY-r.top)/r.height-0.5;
+  if(Math.abs(rx)<0.04) rx=0;
+  if(Math.abs(ry)<0.04) ry=0;
+  el.style.transform="perspective(700px) rotateX("+(-ry*10).toFixed(2)+"deg) rotateY("+(rx*14).toFixed(2)+"deg)";
+  hoverTiltEl=el;
+}
+function clearHoverTilt(el){
+  const t=el||hoverTiltEl;
+  if(t && t!=="disabled" && t.style) t.style.transform="";
+  if(t===hoverTiltEl) hoverTiltEl=null;
+}
+document.addEventListener("pointermove", e=>{
+  if(hoverTiltEl==="disabled" || e.buttons) return;
+  const target=e.target;
+  if(!target || !target.closest) return;
+  const el=target.closest("#detailScene") || target.closest(".art-card");
+  if(hoverTiltEl && hoverTiltEl!==el) clearHoverTilt(hoverTiltEl);
+  if(el) setHoverTilt(el, e.clientX, e.clientY);
+});
+document.addEventListener("pointerout", e=>{
+  if(hoverTiltEl==="disabled" || !hoverTiltEl) return;
+  if(!e.relatedTarget || !hoverTiltEl.contains(e.relatedTarget)) clearHoverTilt(hoverTiltEl);
 });
 function renderDetail(cardId, variantHint){
   const card=CARD_BY_ID[cardId]; if(!card) return;
