@@ -1052,6 +1052,7 @@
     <!-- RIGHT: quests / invite / code -->
     <div class="side-col" style="margin-top:240px">
       <div style="display:flex;flex-direction:column;gap:10px;margin-top:18px">
+        <div class="small" id="freePacksNotice" style="display:none;text-align:center;font-weight:900;color:#5eead4;font-size:13px">+0 packs available</div>
         <button class="side-pill-btn" id="sideQuestsBtn" type="button">Quests</button>
         <button class="side-pill-btn" id="copyInviteBtn" type="button" title="Copy invite link">Invite friends</button>
       </div>
@@ -2077,7 +2078,7 @@ const DISCORD_CLIENT_ID = "1579479276078497886";
 const TEMP_DISABLE_LOGIN_GATE = true;
 /* Game version — bump this AND version.txt on every deploy so open games notice the update,
    show the top banner, refresh, and update automatically. */
-const GAME_VERSION = "1.97.0";
+const GAME_VERSION = "1.98.0";
 let updateCheckStarted=false, updateReloading=false;
 async function checkForGameUpdate(){
   if(updateReloading) return null;
@@ -2889,6 +2890,7 @@ function renderOrbUI(){
   const mb=$("marketOrbBalance"); if(mb) mb.textContent = fmtOrbs(orbs);
   const mob=$("orbModalBalance"); if(mob) mob.textContent = fmtOrbs(orbs);
   const ddSub=$("profileDropSub"); if(ddSub) ddSub.textContent = fmtOrbs(orbs)+" orbs · "+free+" free pack"+(free!==1?"s":"");
+  const fn=$("freePacksNotice"); if(fn){ fn.style.display=free>0?"":"none"; if(free>0) fn.textContent="+"+free+" pack"+(free!==1?"s":"")+" available"; }
   if(typeof syncOrbBuyUI==="function") syncOrbBuyUI();
   if(typeof renderPackState==="function") renderPackState();
 }
