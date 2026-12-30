@@ -556,6 +556,41 @@
   .pip{width:26px;height:26px;border-radius:50%;border:2px solid #fbbf24;display:grid;place-items:center;font-size:12px;font-weight:900;color:#fbbf24}
   .pip.on{background:#f59e0b;color:#1c1206}
   .btn-sell{background:linear-gradient(145deg,#f59e0b,#ea580c);color:#fff;box-shadow:0 4px 0 #7c2d12}
+  .orb-dot{width:18px;height:18px;border-radius:50%;flex:none;display:inline-block;background:radial-gradient(circle at 35% 30%,#e0f2fe 0%,#38bdf8 38%,#2563eb 72%,#1e3a8a 100%);box-shadow:0 0 10px #38bdf888,inset 0 -3px 6px #0006}
+  .orb-buy-row{display:flex;align-items:center;gap:6px;margin-top:14px}
+  .orb-qty-input{width:58px;background:#05070c;border:1.5px solid #263048;border-radius:10px;color:#fff;padding:8px 6px;font-size:14px;font-weight:900;text-align:center;outline:none}
+  .orb-qty-btn{width:34px;height:36px;border-radius:10px;background:#1b2a44;border:1.5px solid #2b3a58;color:#e2e8f0;font-weight:900;font-size:16px;cursor:pointer;font-family:inherit}
+  .orb-qty-btn:hover{border-color:#38bdf8}
+  .market-balance{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:14px;font-size:15px;color:#c7d0e4}
+  .market-balance b{color:#7dd3fc;font-size:20px}
+  .market-panel{background:linear-gradient(180deg,#0a1020cc,#070b14cc);border:1.5px solid #1c2436;border-radius:16px;padding:16px 18px;margin-top:18px}
+  .market-panel h3{margin:0 0 10px;font-size:16px;color:#fff}
+  .market-input{background:#05070c;border:1.5px solid #263048;border-radius:10px;color:#fff;padding:9px 12px;font-size:13.5px;font-weight:700;outline:none;font-family:inherit}
+  .market-input:focus{outline:none;border-color:#22d3ee}
+  .market-owned-list{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .market-owned-chip{border:1.5px solid #263048;border-radius:10px;background:#0b1226;color:#c7d0e4;padding:8px 11px;font-size:12.5px;font-weight:800;cursor:pointer;font-family:inherit;text-align:left}
+  .market-owned-chip:hover{border-color:#38bdf8;color:#fff}
+  .market-owned-chip.sel{border-color:#fbbf24;color:#fcd34d;background:#1c1403}
+  .market-copy-rows{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+  .market-copy-row{display:flex;align-items:center;gap:8px;font-size:13px;color:#c7d0e4;font-weight:700;cursor:pointer}
+  .market-action-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .market-tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+  .market-tab{border:1.5px solid #263048;border-radius:999px;background:#0b0f18;color:#c7d0e4;padding:9px 22px;font-size:13px;font-weight:900;cursor:pointer;font-family:inherit}
+  .market-tab:hover{border-color:#38bdf8;color:#fff}
+  .market-tab.active{border-color:#2dd4bf;color:#5eead4;background:#0b1a1c}
+  .market-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:14px;margin-top:16px}
+  .market-item{background:#0a1020;border:1.5px solid #1c2436;border-radius:14px;padding:10px}
+  .market-item .coll-card{width:100%}
+  .market-meta{font-size:12.5px;color:#9aa7c7;line-height:1.55;margin-top:8px;font-weight:700}
+  .market-meta b{color:#fff}
+  .market-price{font-size:16px;font-weight:900;color:#7dd3fc}
+  .market-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:1.5px solid #263048;border-radius:12px;padding:10px 12px;margin-top:8px;background:#0b1226}
+  .market-row .sp{flex:1;min-width:140px}
+  .order-offer-pop{position:fixed;right:18px;bottom:18px;z-index:450;width:min(370px,calc(100vw - 36px));background:#0d1430;border:2px solid #fbbf24;border-radius:16px;padding:16px 18px;box-shadow:0 24px 60px #000d;display:none}
+  .order-offer-pop.show{display:block}
+  .order-offer-title{font-size:11px;font-weight:900;letter-spacing:2.2px;color:#fbbf24;margin-bottom:8px}
+  .order-offer-track{height:8px;border-radius:99px;background:#1a2233;overflow:hidden;margin:12px 0 6px}
+  .order-offer-track i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#22d3ee,#3b82f6)}
   .discord-login{background:#5865F2 !important;border-color:#5865F2 !important;color:#fff !important}
   .discord-login:hover{filter:brightness(1.15);color:#fff !important}
   .discord-corner{position:fixed;top:74px;right:22px;z-index:49}
@@ -897,11 +932,12 @@
   <button class="nav-pill active" id="navHome">Home</button>
   <button class="nav-pill btn-collection" id="openCollectionBtn">Collection</button>
   <button class="nav-pill" id="navCards">Cards</button>
-  <button class="nav-pill" id="navTrading" title="Open your collection to sell Legendary+ cards">Trading</button>
+  <button class="nav-pill" id="navTrading" title="Trade cards with other players">Trading</button>
+  <button class="nav-pill" id="navMarket">Market</button>
   <button class="nav-pill" id="navQuests">Quests</button>
   <button class="nav-pill" id="navDuel">Duel</button>
   <div class="spacer"></div>
-  <span class="nav-pill" id="packsPill" style="cursor:pointer" title="Card packs you currently have (regular packs restock up to 5, bonus packs stack on top) — click to go Home"><img class="packs-pill-smiley" id="packsSmiley" alt=""><span id="packCount">5</span>/5</span>
+  <span class="nav-pill" id="orbPill" style="cursor:pointer" title="Your orbs — click to open the orb tab. Packs cost 350 orbs."><span class="orb-dot" aria-hidden="true"></span><span id="orbCount">2,000</span></span>
   <span id="discordArea"></span>
 </header>
 
@@ -912,8 +948,18 @@
   <div class="pack-zone">
     <!-- LEFT: packs available -->
     <div class="side-col" style="margin-top:86px">
-      <div class="pack-left-lab">PACKS AVAILABLE</div>
-      <div class="big-num"><span class="num" id="packText">5</span><span class="of">/ 5</span><span class="small" id="bonusLine" style="margin-left:auto;font-weight:900;color:#5eead4"></span></div>
+      <div class="pack-left-lab">ORBS</div>
+      <div class="big-num"><span class="num" id="orbText">2,000</span><span class="of">orbs</span><span class="small" id="bonusLine" style="margin-left:auto;font-weight:900;color:#5eead4"></span></div>
+      <div class="small" id="orbInfoLine" style="margin-top:8px;line-height:1.6">Packs cost <b style="color:#7dd3fc">350 orbs</b>. You earn 1 orb every 1.8 seconds (online cap 250,000 · offline gains cap at 4,000).</div>
+      <div class="orb-buy-row">
+        <span class="small" style="font-weight:900;color:#8b98b5">BUY &amp; OPEN</span>
+        <button class="orb-qty-btn" id="packBuyMinus" type="button" title="One fewer pack">−</button>
+        <input class="orb-qty-input" id="packBuyAmount" type="number" min="1" value="1" aria-label="Number of packs to buy">
+        <button class="orb-qty-btn" id="packBuyPlus" type="button" title="One more pack">+</button>
+        <button class="orb-qty-btn" id="packBuyMax" type="button" style="width:auto;padding:0 11px;font-size:12px" title="As many packs as your orbs allow">Max</button>
+      </div>
+      <button class="side-pill-btn" id="buyPacksBtn" type="button" style="margin-top:10px">Open packs</button>
+      <div class="small" id="packBuyCost" style="margin-top:8px;font-weight:800;color:#7dd3fc">1 pack · 350 orbs</div>
       <div id="oddsList" style="display:none"></div>
       <span id="bonusCount" style="display:none">0</span>
     </div>
@@ -939,7 +985,7 @@
         </div>
         <div style="margin-top:18px;display:flex;flex-direction:column;align-items:center;gap:8px">
           <button class="packs-open-btn" id="openPackBtn">Open pack</button>
-          <button class="btn-openall" id="openAllBtn" style="display:none">Open All Packs (<span id="openAllCount">0</span>)</button>
+          <button class="btn-openall" id="openAllBtn" style="display:none">Open all free packs (<span id="openAllCount">0</span>)</button>
         </div>
         <div class="tear-hint" id="tearHint">Tear along the dotted line at the top to open the pack</div>
         <div class="small" id="packMsg" style="margin-top:9px"></div>
@@ -982,11 +1028,11 @@
           <circle id="restockArc" cx="74" cy="74" r="66" fill="none" stroke="#67e8f9" stroke-width="7" stroke-linecap="round" stroke-dasharray="414.7" stroke-dashoffset="0"/>
         </svg>
         <div class="ct-center">
-          <span class="ct-lab" id="timerLabel">NEXT PACK</span>
-          <span class="ct-time timer" id="restockTimer">08:00</span>
+          <span class="ct-lab" id="timerLabel">NEXT ORB</span>
+          <span class="ct-time timer" id="restockTimer">1.8s</span>
         </div>
       </div>
-      <div class="small" id="restockText" style="display:none">One pack restocks every 8 minutes, up to 5.</div>
+      <div class="small" id="restockText" style="display:none">You earn 1 orb every 1.8 seconds.</div>
 
       <div style="display:flex;flex-direction:column;gap:10px;margin-top:18px">
         <button class="side-pill-btn" id="sideQuestsBtn" type="button">Quests</button>
@@ -1081,13 +1127,13 @@
 
     <div class="sell-bar" id="sellBar" style="display:none">
       <div style="flex:1;min-width:250px">
-        <h3>♻️ Discard / Sell Cards</h3>
-        <div class="small" style="color:#fed7aa">Click a <b>Legendary</b>, <b>Mythical</b>, <b>Secret</b>, <b>Apex</b> or <b>Exotic</b> card to select <b>all copies</b> of that card (duplicates are grouped as ×N). Click again to deselect.<br>
-        <b>Payouts per card:</b> Legendary <b>2 packs</b> · Mythical <b>3</b> · Secret <b>4</b> · Apex <b>6</b> · Exotic <b>15</b> 🎁</div>
+        <h3>Sell Cards</h3>
+        <div class="small" style="color:#fed7aa">Click any card to select <b>all copies</b> of it (duplicates are grouped as ×N). Click again to deselect.<br>
+        Every card sells for its listed points value <b>in orbs</b> — versions included (Holo etc. pay their boosted value).</div>
       </div>
       <div>
         <div class="sell-pips" id="sellPips" style="margin-bottom:7px"></div>
-        <div class="small" id="sellText" style="color:#fed7aa;font-weight:800">Legendary 2 · Mythical 3 · Secret 4 · Apex 6 · Exotic 15 packs each</div>
+        <div class="small" id="sellText" style="color:#fed7aa;font-weight:800">Every card sells for its points value in orbs (versions boosted)</div>
       </div>
       <button class="btn btn-sell" id="sellBtn" disabled>🗑️ Sell Selected (0)</button>
     </div>
@@ -1450,6 +1496,120 @@
       <button class="btn btn-ghost" id="ovCancelBtn">Cancel</button>
       <button class="packs-open-btn" id="ovConfirmBtn">Propose trade</button>
     </div>
+  </div>
+</div>
+
+<!-- ============ MARKET PAGE ============ -->
+<div class="overlay" id="marketOverlay">
+  <div class="modal" id="marketModal">
+    <div style="display:flex;justify-content:flex-end">
+      <button class="nav-pill" id="closeMarketBtn">← Home</button>
+    </div>
+    <div style="max-width:1120px;margin:0 auto">
+      <div style="text-align:center">
+        <span class="lb-pill">MARKET</span>
+        <div class="lb-title">Market</div>
+        <p class="lb-sub">Sell your cards for orbs, buy from other players, bid in auctions, or order a card you can't find.</p>
+      </div>
+      <div class="market-balance"><span class="orb-dot" aria-hidden="true"></span><span>Your orbs:</span><b id="marketOrbBalance">0</b></div>
+
+      <section class="market-panel">
+        <h3>Sell a card</h3>
+        <input class="search-box" id="marketSellSearch" type="search" placeholder="Search your cards…" autocomplete="off">
+        <div class="market-owned-list" id="marketOwnedList"></div>
+        <div id="marketSellActions">
+          <div class="market-copy-rows" id="marketSellCopies"></div>
+          <div class="market-action-row">
+            <button class="btn-openall" id="marketQuickSellBtn" type="button">Quick sell</button>
+            <input class="market-input" id="marketListPrice" type="number" min="1" step="1" style="width:130px" aria-label="Listing price in orbs">
+            <button class="btn-openall" id="marketListBtn" type="button">List for sale</button>
+          </div>
+          <div class="market-action-row" id="marketAuctionRow">
+            <span class="small" style="font-weight:800">Auction ends</span>
+            <input class="market-input" id="marketAuctionEnd" type="datetime-local">
+            <span class="small" id="marketAuctionStart" style="font-weight:800;color:#7dd3fc"></span>
+            <button class="btn-openall" id="marketAuctionBtn" type="button">List for auction</button>
+          </div>
+          <div class="small" id="marketSellNote" style="margin-top:10px">Pick a card above, then quick sell it at its current value, list it in the Shop, or (Mythical/Apex/Exotic only) auction it. Auctions run 5 hours to 3 days and start at 102% of the card's value.</div>
+        </div>
+      </section>
+
+      <div class="market-tabs">
+        <button type="button" class="market-tab" data-market-tab="auctions">Auctions</button>
+        <button type="button" class="market-tab active" data-market-tab="shop">Shop</button>
+        <button type="button" class="market-tab" data-market-tab="orders">Orders</button>
+      </div>
+
+      <section id="marketAuctionsPanel" style="display:none">
+        <div class="market-grid" id="marketAuctionGrid"></div>
+      </section>
+
+      <section id="marketShopPanel">
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center">
+          <input class="search-box" id="marketShopSearch" type="search" placeholder="Search the shop…" autocomplete="off">
+          <span class="small" id="marketShopCount" style="font-weight:800"></span>
+        </div>
+        <div class="market-grid" id="marketShopGrid"></div>
+        <div id="marketShopOrderBox"></div>
+      </section>
+
+      <section id="marketOrdersPanel" style="display:none">
+        <div class="market-panel">
+          <h3>Order a card</h3>
+          <div class="small" style="margin-bottom:10px">Pick a card and choose Standard or one version. Orders cost 115% of the card's value, are only charged when a seller accepts, and expire after 5 days. Sellers are asked one at a time.</div>
+          <input class="search-box" id="marketOrderSearch" type="search" placeholder="Search any card…" autocomplete="off">
+          <div id="marketOrderResults"></div>
+        </div>
+        <div class="market-panel">
+          <h3>Your orders</h3>
+          <div id="marketOrderList"></div>
+        </div>
+        <div class="market-panel">
+          <h3>Order offers to you</h3>
+          <div class="small" style="margin-bottom:8px">When another player orders a card you own, an offer popup gives you 35 seconds to accept or reject before it moves on to the next seller.</div>
+          <div id="marketIncomingBox"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ORB TAB (pulled up from the top orb pill) ============ -->
+<div class="overlay" id="orbOverlay">
+  <div class="modal" style="max-width:560px">
+    <div class="modal-head">
+      <div>
+        <div class="coll-eyebrow">ORBS</div>
+        <div class="coll-title" style="font-size:28px">Your orbs</div>
+      </div>
+      <div style="flex:1"></div>
+      <button class="nav-pill" id="orbCloseBtn">✕ Close</button>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;margin-top:6px"><span class="orb-dot" aria-hidden="true" style="width:26px;height:26px"></span><span id="orbModalBalance" style="font-size:34px;font-weight:900;color:#7dd3fc">0</span><span class="small" style="font-weight:800">orbs</span></div>
+    <div class="small" style="margin-top:10px;line-height:1.65">Card packs cost <b style="color:#7dd3fc">350 orbs</b> each. You earn <b>1 orb every 1.8 seconds</b> while playing (bank cap 250,000). While you're away you only bank up to <b>4,000</b> orbs of gains. Selling cards pays out their full points value in orbs.</div>
+    <div class="orb-buy-row" style="margin-top:18px">
+      <span class="small" style="font-weight:900;color:#8b98b5">PACKS TO OPEN</span>
+      <button class="orb-qty-btn" id="orbBuyMinus" type="button">−</button>
+      <input class="orb-qty-input" id="orbBuyAmount" type="number" min="1" value="1" aria-label="Number of packs to buy">
+      <button class="orb-qty-btn" id="orbBuyPlus" type="button">+</button>
+      <button class="orb-qty-btn" id="orbBuyMax" type="button" style="width:auto;padding:0 11px;font-size:12px">Max</button>
+    </div>
+    <label class="market-copy-row" style="margin-top:12px"><input type="checkbox" id="orbUseFreePacks"> <span id="orbUseFreeLabel">Also open my free packs at the same time</span></label>
+    <div class="small" id="orbBuyCost" style="margin-top:12px;font-weight:900;color:#7dd3fc;font-size:14px">1 pack · 350 orbs</div>
+    <div class="small" id="orbAffordLine" style="margin-top:4px"></div>
+    <div style="text-align:center;margin-top:18px"><button class="packs-open-btn" id="orbBuyOpenBtn" type="button">Buy &amp; open packs</button></div>
+  </div>
+</div>
+
+<!-- ============ INCOMING ORDER OFFER POPUP (35 seconds to answer) ============ -->
+<div class="order-offer-pop" id="orderOfferPop">
+  <div class="order-offer-title">ORDER OFFER — 35s TO ANSWER</div>
+  <div id="orderOfferBody"></div>
+  <div class="order-offer-track"><i id="orderOfferBar"></i></div>
+  <div class="small" id="orderOfferTimer" style="font-weight:800"></div>
+  <div style="display:flex;gap:10px;justify-content:center;margin-top:12px">
+    <button class="btn btn-ghost" id="orderOfferReject" type="button">Reject</button>
+    <button class="packs-open-btn" id="orderOfferAccept" type="button" style="padding:11px 26px;font-size:14px">Accept</button>
   </div>
 </div>
 
@@ -1891,7 +2051,7 @@ const DISCORD_CLIENT_ID = "1579479276078497886";
 const TEMP_DISABLE_LOGIN_GATE = true;
 /* Game version — bump this AND version.txt on every deploy so open games notice the update,
    show the top banner, refresh, and update automatically. */
-const GAME_VERSION = "1.88.0";
+const GAME_VERSION = "1.89.0";
 let updateCheckStarted=false, updateReloading=false;
 async function checkForGameUpdate(){
   if(updateReloading) return null;
@@ -2329,7 +2489,73 @@ function effectivePts(card, variant){
 function variantClass(variant){ return variantList(variant).map(v=>" v-"+slug(v)).join(""); }
 
 /* ================= STATE ================= */
-const RESTOCK_MS = 8*60*1000, MAX_PACKS = 5, SAVE_KEY = "gd-creator-packs-v1";
+const PACK_ORB_COST = 350, ORB_START = 2000, ORB_PER_MS = 1800, ORB_OFFLINE_CAP_GAIN = 4000, ORB_ONLINE_CAP = 250000;
+const SAVE_KEY = "gd-creator-packs-v1";
+function freshMarket(){ return {listings:[], auctions:[], orders:[], incoming:null, consumedSimUids:[], lastIncomingAt:0, lastIncomingCheck:0, lastSimBidAt:0, lastShopSaleAt:0, seeded:false}; }
+function normalizeOrbState(st){
+  if(!st || typeof st!=="object") return st;
+  if(typeof st.orbs!=="number" || !isFinite(st.orbs)){
+    /* first run of the orb economy: new players start at ORB_START; existing players also
+       get their previously stocked regular packs converted at the pack price */
+    st.orbs = ORB_START + (Number(st.packs)||0)*PACK_ORB_COST;
+  }
+  st.orbs = Math.max(0, Math.min(ORB_ONLINE_CAP, Math.floor(st.orbs)));
+  st.packs = 0; /* regular packs are gone — orbs buy packs now; bonusPacks (quests/badges/codes) stay as free packs */
+  st.nextRestockAt = 0;
+  if(typeof st.orbLastTickAt!=="number" || !isFinite(st.orbLastTickAt)) st.orbLastTickAt = Date.now();
+  if(!st.market || typeof st.market!=="object") st.market = freshMarket();
+  const m = st.market, fm = freshMarket();
+  ["listings","auctions","orders","consumedSimUids"].forEach(k=>{ if(!Array.isArray(m[k])) m[k]=fm[k]; });
+  ["lastIncomingAt","lastIncomingCheck","lastSimBidAt","lastShopSaleAt"].forEach(k=>{ if(typeof m[k]!=="number") m[k]=0; });
+  if(m.incoming!==null && (typeof m.incoming!=="object")) m.incoming=null;
+  if(typeof m.seeded!=="boolean") m.seeded=false;
+  return st;
+}
+function tickOrbs(offlineGainCap){
+  if(!state || typeof state!=="object") return false;
+  normalizeOrbState(state);
+  const now = Date.now();
+  let elapsed = now - state.orbLastTickAt;
+  if(elapsed < 0){ state.orbLastTickAt = now; return false; }
+  let gained = Math.floor(elapsed/ORB_PER_MS);
+  if(typeof offlineGainCap==="number") gained = Math.min(gained, offlineGainCap);
+  if(gained<=0) return false;
+  const before = state.orbs||0;
+  state.orbs = Math.min(ORB_ONLINE_CAP, before + gained);
+  state.orbLastTickAt += gained*ORB_PER_MS;
+  if(typeof offlineGainCap==="number" && elapsed > gained*ORB_PER_MS){
+    /* time beyond the offline cap is discarded, keeping only fractional progress */
+    state.orbLastTickAt = now - (elapsed % ORB_PER_MS);
+  }
+  save();
+  if(typeof renderOrbUI==="function") renderOrbUI();
+  return state.orbs!==before;
+}
+function tickOrbsOffline(st){
+  if(!st || typeof st!=="object") return;
+  const now = Date.now();
+  let elapsed = now - st.orbLastTickAt;
+  if(elapsed < 0){ st.orbLastTickAt = now; return; }
+  let gained = Math.min(Math.floor(elapsed/ORB_PER_MS), ORB_OFFLINE_CAP_GAIN);
+  if(gained>0) st.orbs = Math.min(ORB_ONLINE_CAP, (st.orbs||0)+gained);
+  st.orbLastTickAt = (elapsed > gained*ORB_PER_MS) ? (now - (elapsed % ORB_PER_MS)) : (st.orbLastTickAt + gained*ORB_PER_MS);
+}
+function addOrbs(amount){
+  normalizeOrbState(state);
+  const before = state.orbs||0;
+  state.orbs = Math.min(ORB_ONLINE_CAP, Math.max(0, before + (Number(amount)||0)));
+  return state.orbs-before;
+}
+function packsAffordable(){ normalizeOrbState(state); return Math.floor((state.orbs||0)/PACK_ORB_COST); }
+function fmtOrbs(n){ return Math.max(0, Math.floor(Number(n)||0)).toLocaleString(); }
+function fmtDurationMs(ms){
+  ms = Math.max(0, Math.round(ms||0));
+  const s = Math.floor(ms/1000), d = Math.floor(s/86400), h = Math.floor(s%86400/3600), m = Math.floor(s%3600/60), sec = s%60;
+  if(d>0) return d+"d "+h+"h";
+  if(h>0) return h+"h "+m+"m";
+  if(m>0) return m+"m "+String(sec).padStart(2,"0")+"s";
+  return sec+"s";
+}
 let state = loadState();
 function loadState(){
   try{
@@ -2355,13 +2581,17 @@ function loadState(){
       });
       if(st.signedPulls===undefined) st.signedPulls=(st.collection||[]).filter(i=>variantList(i.variant).includes("Signed")).length;
       if(st.firstEditionPulls===undefined) st.firstEditionPulls=(st.collection||[]).filter(i=>variantList(i.variant).includes("1st Edition")).length;
+      if(s.orbs===undefined) st.orbs=undefined; /* let normalizeOrbState convert previously stocked packs into orbs on top of the starter amount */
+      normalizeOrbState(st);
+      /* offline orb gains: 1 per 1.8s, but at most ORB_OFFLINE_CAP_GAIN orbs are banked while away */
+      tickOrbsOffline(st);
       return st;
     } }
   }catch(e){}
   return defaultState();
 }
 function defaultState(){
-  return {packs:MAX_PACKS, bonusPacks:0, nextRestockAt:Date.now()+RESTOCK_MS,
+  return {packs:0, bonusPacks:0, nextRestockAt:0, orbs:ORB_START, orbLastTickAt:Date.now(), market:freshMarket(),
     collection:[], soldProgress:0, totalSold:0, bonusEarned:0, packsOpened:0, playerName:"You", favorites:[], discord:null, discordReferrals:[],
     dailyLogin:{streak:0,lastDay:""}, pityPacks:0, pityBonus:0, indivChain:0, badges:{earned:{}},
     badgeStats:{holoUniqueIds:[],dryRarePacks:0,dryLegendaryPacks:0,everLegendary:false,everMythical:false,everSecret:false,everApex:false,everHolo:false,everTrade:false,everMythicTrade:false,everBeatScoobert:false,everDuelWin:false},
@@ -2370,23 +2600,14 @@ function defaultState(){
 }
 function save(){ try{ localStorage.setItem(SAVE_KEY, JSON.stringify(state)); }catch(e){} scheduleBackendSave(); }
 function tickRestock(){
-  const now = Date.now(); let changed=false;
-  if(state.packs>=MAX_PACKS){ if(state.nextRestockAt < now){ state.nextRestockAt = now+RESTOCK_MS; changed=true; } }
-  while(state.packs<MAX_PACKS && now>=state.nextRestockAt){
-    state.packs++; state.nextRestockAt += RESTOCK_MS; changed=true;
-    if(state.packs>=MAX_PACKS) state.nextRestockAt = Date.now()+RESTOCK_MS;
-  }
-  if(changed){ save(); renderHUD(); renderPackState(); }
+  /* legacy name: the pack restock timer is replaced by orb accrual (1 orb / 1.8s) + market ticks */
+  tickOrbs();
+  if(typeof tickMarket==="function") tickMarket();
+  if(typeof updateTimerUI==="function") updateTimerUI();
 }
-function totalPacks(){ return state.packs + state.bonusPacks; }
+function totalPacks(){ return state.bonusPacks||0; } /* free packs held (quests/badges/codes) */
 function consumePack(){
   if(state.bonusPacks>0){ state.bonusPacks--; return true; }
-  if(state.packs>0){
-    const wasFull = state.packs>=MAX_PACKS;
-    state.packs--;
-    if(wasFull) state.nextRestockAt = Date.now()+RESTOCK_MS;
-    return true;
-  }
   return false;
 }
 
@@ -2614,61 +2835,72 @@ function renderCollectionProgress(uniqArg){
   $("cpEffectLab").textContent="Holo ("+holoUnique+" / "+CARDS.length+")";
   $("cpPacks").textContent=state.packsOpened.toLocaleString();
 }
+function renderOrbUI(){
+  normalizeOrbState(state);
+  const orbs = state.orbs||0, free = state.bonusPacks||0;
+  const oc=$("orbCount"); if(oc) oc.textContent = fmtOrbs(orbs);
+  const ot=$("orbText"); if(ot) ot.textContent = fmtOrbs(orbs);
+  const bc=$("bonusCount"); if(bc) bc.textContent = free;
+  const bl=$("bonusLine"); if(bl) bl.textContent = free>0 ? ("+"+free+" free pack"+(free!==1?"s":"")) : "";
+  const mb=$("marketOrbBalance"); if(mb) mb.textContent = fmtOrbs(orbs);
+  const mob=$("orbModalBalance"); if(mob) mob.textContent = fmtOrbs(orbs);
+  const ddSub=$("profileDropSub"); if(ddSub) ddSub.textContent = fmtOrbs(orbs)+" orbs · "+free+" free pack"+(free!==1?"s":"");
+  if(typeof syncPackBuyUI==="function") syncPackBuyUI();
+  if(typeof syncOrbBuyUI==="function") syncOrbBuyUI();
+  if(typeof renderPackState==="function") renderPackState();
+}
 function renderHUD(){
   tickRestockQuiet();
-  $("packCount").textContent = totalPacks();
-  $("bonusCount").textContent = state.bonusPacks;
-  $("packText").textContent = state.packs;
-  $("bonusLine").textContent = state.bonusPacks>0 ? ("+"+state.bonusPacks+" bonus pack"+(state.bonusPacks!==1?"s":"")) : "";
-  // restock text updated by timer loop too
+  renderOrbUI();
   updateTimerUI();
-  // sell progress (collection page — per-rarity pack payouts, see SELL_PACKS)
   $("sellPips").innerHTML = "";
-  $("sellText").textContent = "Legendary 2 · Mythical 3 · Secret 4 · Apex 6 · Exotic 15 packs each • "+state.totalSold+" sold total • "+state.bonusEarned+" bonus packs earned";
-  // stats (collection progress bar only; the old text stats block was removed from the pack area)
+  $("sellText").textContent = "Every card sells for its points value in orbs (versions boosted) • "+state.totalSold+" sold total";
   const counts=ownedCounts(), uniq=Object.keys(counts).length;
   renderCollectionProgress(uniq);
   updateOpenAllBtn();
 }
-function tickRestockQuiet(){ /* timer loop handles restock adds; this only avoids recursion */ }
+function tickRestockQuiet(){ /* timer loop handles orb accrual; this only avoids recursion */ }
 function updateTimerUI(){
+  /* circle timer now counts down to the next orb (1 every 1.8s) */
   const now=Date.now();
-  let remaining = Math.max(0, state.nextRestockAt-now);
+  normalizeOrbState(state);
+  const elapsed = Math.max(0, now-(state.orbLastTickAt||now));
+  const intoCycle = elapsed % ORB_PER_MS;
+  const remaining = ORB_PER_MS - intoCycle;
   const arc=$("restockArc");
   const CIRC=414.7;
-  if(state.packs>=MAX_PACKS){
-    $("timerLabel").textContent = "NEXT PACK";
-    $("restockTimer").textContent = "READY";
-    $("restockText").textContent = "All 5 packs stocked. A new restock begins when you open one.";
-    if(arc) arc.style.strokeDashoffset = "0";
-    return;
-  }
-  $("timerLabel").textContent = "NEXT PACK";
-  const mins=Math.floor(remaining/60000), secs=Math.floor((remaining%60000)/1000);
-  const label = String(mins).padStart(2,"0")+":"+(secs<10?"0":"")+secs;
-  $("restockTimer").textContent = label;
-  const elapsedPct = Math.min(100, Math.max(0, 100*(1-remaining/RESTOCK_MS)));
-  if(arc) arc.style.strokeDashoffset = String(CIRC*(1-elapsedPct/100));
-  $("restockText").textContent = "One pack restocks every 8 minutes, up to 5.";
+  const lab=$("timerLabel"); if(lab) lab.textContent = "NEXT ORB";
+  const tEl=$("restockTimer"); if(tEl) tEl.textContent = (Math.ceil(remaining)/1000).toFixed(1).replace(/\.0$/,"")+"s";
+  if(arc) arc.style.strokeDashoffset = String(CIRC*(1-(intoCycle/ORB_PER_MS)));
+  const rt=$("restockText"); if(rt && rt.style.display!=="none") rt.textContent = "You earn 1 orb every 1.8 seconds (cap 250,000).";
 }
 setInterval(()=>{ tickRestock(); updateTimerUI(); ensureWeek(); updateQuestTimer(); }, 500);
 
 /* ================= PACK OPENING ================= */
 let tearInProgress=false, revealedCount=0;
+let pendingBoughtPacks=0, pendingFreePacks=0;
+function clearPendingPackOpen(){ pendingBoughtPacks=0; pendingFreePacks=0; pendingPackOpenAll=false; }
+function canOpenPacks(){ normalizeOrbState(state); return (state.bonusPacks||0)>0 || packsAffordable()>0; }
 function renderPackState(){
   const pack=$("foilPack");
   const ob=$("openPackBtn");
-  if(totalPacks()<=0){
+  if(!pack) return;
+  normalizeOrbState(state);
+  const free=state.bonusPacks||0, afford=packsAffordable();
+  if(!canOpenPacks()){
     pack.classList.add("empty");
     if(ob) ob.disabled=true;
-    $("tearHint").textContent = "Out of packs — wait for a restock";
-    $("packMsg").textContent = "Next pack in "+$("restockTimer").textContent+" · or sell 1 Legendary+ card for a bonus pack";
+    $("tearHint").textContent = "Out of orbs — earn 1 every 1.8s, or sell cards for orbs";
+    $("packMsg").textContent = "A pack costs 350 orbs · you have "+fmtOrbs(state.orbs)+" · next orb in "+(($("restockTimer")||{}).textContent||"—");
   } else {
     pack.classList.remove("empty");
     if(ob) ob.disabled=false;
     $("tearHint").textContent = "Tear along the dotted line at the top to open the pack";
+    if(free>0) $("packMsg").textContent = free+" free pack"+(free!==1?"s":"")+" from quests/badges ready — tearing opens 1 free pack (no orbs)";
+    else $("packMsg").textContent = "Tearing opens 1 pack for 350 orbs — or pick an amount on the left to open several at once";
   }
   if(ob) ob.style.display = pack.style.display==="none" ? "none" : "";
+  if(ob) ob.textContent = free>0 ? "Open pack (free)" : "Open pack · 350 orbs";
   updateOpenAllBtn();
 }
 function updateOpenAllBtn(){
@@ -2680,8 +2912,80 @@ function updateOpenAllBtn(){
 $("openAllBtn").addEventListener("click", ()=>showPackPopup(true));
 $("openPackBtn").addEventListener("click", ()=>{
   if(tearInProgress) return;
-  if(totalPacks()<=0){ toast("⏳ No packs left! Wait for restock (8 min) or sell 1 Legendary+ card for a bonus pack."); return; }
-  showPackPopup(false);
+  if((state.bonusPacks||0)>0){ showPackPopup(false); return; }
+  if(packsAffordable()>=1){ showPackPopup(false, 1); return; }
+  toast("You need 350 orbs for a pack — you earn 1 every 1.8 seconds, or sell cards for orbs.");
+  openOrbModal();
+});
+/* ---- orb amount selectors (home panel + orb tab) ---- */
+function clampPackBuyInput(inputEl){
+  const afford=packsAffordable();
+  let n=parseInt((inputEl&&inputEl.value)||"1",10);
+  if(isNaN(n)||n<1) n=1;
+  return {n:n, afford:afford};
+}
+function syncPackBuyUI(){
+  const input=$("packBuyAmount"), cost=$("packBuyCost"), btn=$("buyPacksBtn"); if(!input) return;
+  const {n, afford}=clampPackBuyInput(input);
+  if(cost) cost.textContent = n+" pack"+(n!==1?"s":"")+" · "+fmtOrbs(n*PACK_ORB_COST)+" orbs"+(n>afford?(" — you only have "+fmtOrbs(state.orbs||0)):"");
+  if(btn) btn.textContent = "Open "+n+" pack"+(n!==1?"s":"")+" · "+fmtOrbs(n*PACK_ORB_COST)+" orbs";
+}
+function syncOrbBuyUI(){
+  const input=$("orbBuyAmount"); if(!input) return;
+  const {n, afford}=clampPackBuyInput(input);
+  const cost=$("orbBuyCost"); if(cost) cost.textContent = n+" pack"+(n!==1?"s":"")+" · "+fmtOrbs(n*PACK_ORB_COST)+" orbs";
+  const aff=$("orbAffordLine"); if(aff) aff.textContent = "You can afford "+afford+" bought pack"+(afford!==1?"s":"")+" with "+fmtOrbs(state.orbs||0)+" orbs"+((state.bonusPacks||0)>0?(" · "+(state.bonusPacks||0)+" free pack"+(state.bonusPacks!==1?"s":"")+" held"):"")+".";
+  const lab=$("orbUseFreeLabel"); if(lab) lab.textContent = "Also open my "+(state.bonusPacks||0)+" free pack"+(state.bonusPacks!==1?"s":"")+" at the same time";
+  const btn=$("orbBuyOpenBtn"); if(btn) btn.textContent = "Buy & open "+n+" pack"+(n!==1?"s":"");
+}
+function setPackBuyInput(inputEl, n){
+  if(!inputEl) return;
+  n=Math.max(1, Math.floor(Number(n)||1));
+  inputEl.value=n;
+  if(inputEl.id==="packBuyAmount") syncPackBuyUI(); else syncOrbBuyUI();
+}
+function wirePackBuyControls(minusId, plusId, maxId, inputId){
+  const inp=$(inputId); if(!inp) return;
+  const minus=$(minusId), plus=$(plusId), maxB=$(maxId);
+  if(minus) minus.addEventListener("click", ()=>setPackBuyInput(inp, (parseInt(inp.value||"1",10)||1)-1));
+  if(plus) plus.addEventListener("click", ()=>setPackBuyInput(inp, (parseInt(inp.value||"1",10)||1)+1));
+  if(maxB) maxB.addEventListener("click", ()=>setPackBuyInput(inp, Math.max(1, packsAffordable())));
+  inp.addEventListener("input", ()=>{ if(inputId==="packBuyAmount") syncPackBuyUI(); else syncOrbBuyUI(); });
+}
+wirePackBuyControls("packBuyMinus","packBuyPlus","packBuyMax","packBuyAmount");
+wirePackBuyControls("orbBuyMinus","orbBuyPlus","orbBuyMax","orbBuyAmount");
+function startOrbPurchase(n, includeFree){
+  n=Math.max(1, Math.floor(Number(n)||1));
+  const afford=packsAffordable();
+  normalizeOrbState(state);
+  if(n>afford){
+    toast("You need "+fmtOrbs(n*PACK_ORB_COST)+" orbs for "+n+" pack"+(n!==1?"s":"")+" — you only have "+fmtOrbs(state.orbs||0)+".");
+    openOrbModal();
+    return false;
+  }
+  const free = includeFree ? (state.bonusPacks||0) : 0;
+  $("orbOverlay").classList.remove("open");
+  showPackPopup(false, n, free);
+  return true;
+}
+$("buyPacksBtn").addEventListener("click", ()=>{
+  const inp=$("packBuyAmount");
+  startOrbPurchase(parseInt((inp&&inp.value)||"1",10)||1, false);
+});
+function openOrbModal(){
+  normalizeOrbState(state);
+  const inp=$("orbBuyAmount");
+  if(inp){ const cur=parseInt(inp.value||"1",10)||1; inp.value=Math.max(1, Math.min(cur, Math.max(1,packsAffordable()))); }
+  syncOrbBuyUI();
+  $("orbOverlay").classList.add("open");
+}
+$("orbPill").addEventListener("click", openOrbModal);
+$("orbCloseBtn").addEventListener("click", ()=>$("orbOverlay").classList.remove("open"));
+$("orbOverlay").addEventListener("click", e=>{ if(e.target===$("orbOverlay")) $("orbOverlay").classList.remove("open"); });
+$("orbBuyOpenBtn").addEventListener("click", ()=>{
+  const inp=$("orbBuyAmount");
+  const useFree=$("orbUseFreePacks");
+  startOrbPurchase(parseInt((inp&&inp.value)||"1",10)||1, !!(useFree&&useFree.checked));
 });
 let pendingPackOpenAll=false;
 function clonePackEl(){
@@ -2694,11 +2998,20 @@ function clonePackEl(){
   const strip=c.querySelector(".tear-strip"); if(strip){ strip.style.transform=""; strip.style.transition=""; }
   return c;
 }
-function showPackPopup(openAll){
+function showPackPopup(openAll, boughtCount, freeCount){
   if(tearInProgress) return;
-  const count=openAll ? totalPacks() : 1;
-  if(count<=0){ toast("⏳ No packs left! Wait for restock (8 min) or sell 1 Legendary+ card for a bonus pack."); return; }
-  pendingPackOpenAll=!!openAll;
+  normalizeOrbState(state);
+  const bought=Math.max(0, Math.floor(Number(boughtCount)||0));
+  let free;
+  if(freeCount!=null) free=Math.max(0, Math.floor(Number(freeCount)||0));
+  else if(bought>0) free=0;
+  else free = openAll ? totalPacks() : Math.min(1, totalPacks());
+  const count=bought+free;
+  if(count<=0){ toast("You need 350 orbs for a pack — earn 1 every 1.8 seconds or sell cards for orbs."); openOrbModal(); return; }
+  if(bought*PACK_ORB_COST > (state.orbs||0)){ toast("You need "+fmtOrbs(bought*PACK_ORB_COST)+" orbs — you only have "+fmtOrbs(state.orbs||0)+"."); openOrbModal(); return; }
+  pendingBoughtPacks=bought;
+  pendingFreePacks=free;
+  pendingPackOpenAll=count>1;
   const stack=$("packPopStack"); stack.innerHTML="";
   const visual=Math.min(count,6); /* front pack + up to 5 stacked behind */
   const STEP=20, PADX=8, PADTOP=10;
@@ -2717,12 +3030,12 @@ function showPackPopup(openAll){
   front.classList.add("pack-pop-front");
   front.style.zIndex="10";
   stack.appendChild(front);
-  $("packPopTitle").textContent = openAll ? ("Opening "+count+" packs!") : "Open your pack";
-  $("packPopSub").textContent = openAll ? "Tear the front pack to open them all!" : "Tear along the top of the pack to open it!";
+  $("packPopTitle").textContent = count>1 ? ("Opening "+count+" packs!") : "Open your pack";
+  $("packPopSub").textContent = (count>1 ? "Tear the front pack to open them all!" : "Tear along the top of the pack to open it!")+(bought>0 ? " ("+fmtOrbs(bought*PACK_ORB_COST)+" orbs on tear)":"");
   attachPackTear(front, ()=>tearOpenPack(pendingPackOpenAll, front));
   $("packPopOverlay").classList.add("show");
 }
-$("packPopCancel").addEventListener("click", ()=>{ $("packPopOverlay").classList.remove("show"); });
+$("packPopCancel").addEventListener("click", ()=>{ $("packPopOverlay").classList.remove("show"); clearPendingPackOpen(); });
 $("redeemCodeBtn").addEventListener("click", ()=>{
   const code=($("codeInput").value||"").trim();
   if(!code){ toast("Enter a code first."); return; }
@@ -2740,9 +3053,26 @@ $("redeemCodeBtn").addEventListener("click", ()=>{
 $("codeInput").addEventListener("keydown", e=>{ if(e.key==="Enter") $("redeemCodeBtn").click(); });
 function tearOpenPack(openAll, packElOverride){
   if(tearInProgress) return;
-  if(totalPacks()<=0){ toast("⏳ No packs left! Wait for restock (8 min) or sell 1 Legendary+ card for a bonus pack."); return; }
-  const packCountToOpen = openAll ? totalPacks() : 1;
-  if(packCountToOpen<=0) return;
+  normalizeOrbState(state);
+  let boughtPlan=pendingBoughtPacks||0, freePlan=pendingFreePacks||0;
+  const hasPlan = !!packElOverride || boughtPlan>0 || freePlan>0 || pendingPackOpenAll;
+  if(!hasPlan){
+    /* tearing the pack on the home page directly: 1 free pack if held, otherwise buy 1 for 350 orbs */
+    if((state.bonusPacks||0)>0){ freePlan=1; }
+    else if(packsAffordable()>=1){ boughtPlan=1; }
+    else { toast("You need 350 orbs for a pack — you earn 1 every 1.8 seconds, or sell cards for orbs."); openOrbModal(); return; }
+  } else if(boughtPlan===0 && freePlan===0){
+    freePlan = pendingPackOpenAll ? totalPacks() : Math.min(1, totalPacks());
+  }
+  if(boughtPlan*PACK_ORB_COST > (state.orbs||0)){
+    clearPendingPackOpen();
+    toast("You need "+fmtOrbs(boughtPlan*PACK_ORB_COST)+" orbs — you only have "+fmtOrbs(state.orbs||0)+".");
+    openOrbModal();
+    return;
+  }
+  const packCountToOpen = boughtPlan+freePlan;
+  if(packCountToOpen<=0){ clearPendingPackOpen(); return; }
+  const openAllEffective = packCountToOpen>1;
   tearInProgress=true;
   $("openPackBtn").style.display="none";
   $("openAllBtn").style.display="none";
@@ -2750,9 +3080,13 @@ function tearOpenPack(openAll, packElOverride){
   pack.classList.add("shake");
   setTimeout(()=>{ pack.classList.remove("shake"); pack.classList.add("torn"); },380);
   setTimeout(()=>{
+    const boughtCapture=boughtPlan, freeCapture=freePlan;
+    clearPendingPackOpen();
+    if(boughtCapture>0) state.orbs = Math.max(0, (state.orbs||0) - boughtCapture*PACK_ORB_COST);
     let consumed=0;
-    while(consumed<packCountToOpen && consumePack()) consumed++;
-    if(consumed===0){ tearInProgress=false; return; }
+    while(consumed<freeCapture && (state.bonusPacks||0)>0){ state.bonusPacks--; consumed++; }
+    consumed+=boughtCapture;
+    if(consumed===0){ tearInProgress=false; renderHUD(); renderPackState(); return; }
     state.packsOpened+=consumed; revealedCount=0;
     const seen=new Set(state.collection.map(c=>c.cardId));
     const seenHolo=new Set(state.collection.filter(c=>variantList(c.variant).includes("Holo")).map(c=>c.cardId));
@@ -2760,17 +3094,17 @@ function tearOpenPack(openAll, packElOverride){
     pendingFirstEditions=new Set(); batchSignedPulls=0; batchFirstPulls=0;
     const pulls=[];
     let packHadMythic=false;
-    const manualSingle = !openAll && consumed===1;
-    if(openAll) state.indivChain=0;
+    const manualSingle = !openAllEffective && consumed===1;
+    if(openAllEffective) state.indivChain=0;
     else if(manualSingle) state.indivChain=(state.indivChain||0)+1;
     for(let i=0;i<consumed*3;i++){
       const pityBonus = state.pityPacks>=7 ? (state.pityBonus||0) : 0;
       const luckBoosted = manualSingle && state.indivChain>=3 && i===consumed*3-1;
-      const def=pullOne(openAll, pityBonus, luckBoosted?1.4:1);
+      const def=pullOne(openAllEffective, pityBonus, luckBoosted?1.4:1);
       if(def.rank>=5){ packHadMythic=true; state.pityPacks=0; state.pityBonus=0; }
       else if(state.pityPacks>=7){ state.pityBonus=Math.min(30,(state.pityBonus||0)+1); }
       const isNew=!seen.has(def.id); seen.add(def.id);
-      const variant=rollVariant(openAll, def);
+      const variant=rollVariant(openAllEffective, def);
       const vList=variantList(variant);
       const isNewHolo=vList.includes("Holo") && !seenHolo.has(def.id);
       if(vList.includes("Holo")) seenHolo.add(def.id);
@@ -3015,7 +3349,7 @@ function showReveal(pulls, mode){
     lastFlipAt=Math.max(lastFlipAt,delay);
     setTimeout(()=>{ if(!c.classList.contains("flipped")) c.click(); }, delay);
   });
-  setTimeout(()=>{ $("afterOpen").style.display="block"; $("openAnotherBtn").style.display=totalPacks()>0?"":"none"; $("openAnotherCount").textContent=totalPacks(); renderTop10(); renderRecentPulls(); renderPullHistory(); }, lastFlipAt+(currentRevealMode==="multi"?950:250));
+  setTimeout(()=>{ $("afterOpen").style.display="block"; $("openAnotherBtn").style.display=canOpenPacks()?"":"none"; $("openAnotherCount").textContent=(state.bonusPacks||0)>0?(state.bonusPacks||0):packsAffordable(); renderTop10(); renderRecentPulls(); renderPullHistory(); }, lastFlipAt+(currentRevealMode==="multi"?950:250));
   renderHUD();
 }
 function resetPackUI(){
@@ -3043,7 +3377,9 @@ $("viewCollectionBtn").addEventListener("click", ()=>{
 });
 $("openAnotherBtn").addEventListener("click", ()=>{
   resetPackUI();
-  showPackPopup(false);
+  if((state.bonusPacks||0)>0) showPackPopup(false);
+  else if(packsAffordable()>=1) showPackPopup(false, 1);
+  else openOrbModal();
 });
 /* Open a pack by tearing across the top strip (home pack and popup pack) */
 function attachPackTear(packEl, onTorn){
@@ -3174,11 +3510,18 @@ function setNavActive(page){
     $("duelModal").classList.toggle("page-mode", on);
     $("navDuel").classList.toggle("active", on);
   }
+  if($("marketOverlay")){
+    const on = page==="market";
+    $("marketOverlay").classList.toggle("open", on);
+    $("marketOverlay").classList.toggle("page-mode", on);
+    $("marketModal").classList.toggle("page-mode", on);
+    const nb=$("navMarket"); if(nb) nb.classList.toggle("active", on);
+  }
 }
 function showHomeView(){
   if(sellMode) setSellMode(false,true);
-  ["collectionOverlay","cardsOverlay","profileOverlay","leaderboardOverlay","questsOverlay","badgesOverlay","tradingOverlay"].forEach(id=>$(id).classList.remove("open","page-mode"));
-  ["collModal","cardsModal","profileModal","leaderboardModal","questsModal","badgesModal","tradingModal"].forEach(id=>$(id).classList.remove("page-mode"));
+  ["collectionOverlay","cardsOverlay","profileOverlay","leaderboardOverlay","questsOverlay","badgesOverlay","tradingOverlay","marketOverlay","duelOverlay"].forEach(id=>$(id).classList.remove("open","page-mode"));
+  ["collModal","cardsModal","profileModal","leaderboardModal","questsModal","badgesModal","tradingModal","marketModal","duelModal"].forEach(id=>$(id).classList.remove("page-mode"));
   $("homePage").style.display="";
   $("siteFooter").style.display="";
   document.body.style.overflow="";
@@ -3564,7 +3907,6 @@ $("openCollectionBtn").addEventListener("click", openCollection);
 $("cpOpenLink").addEventListener("click", ()=>$("openCollectionBtn").click());
 $("cpOpenLink").addEventListener("keydown", e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); $("openCollectionBtn").click(); } });
 $("navHome").addEventListener("click", ()=>{ closeCollection(); window.scrollTo({top:0,behavior:"smooth"}); });
-$("packsPill").addEventListener("click", ()=>$("navHome").click());
 $("navTrading").addEventListener("click", openTrading);
 /* Invite link (copies this page's address) */
 $("inviteLink").value = location.href;
@@ -3594,7 +3936,7 @@ $("sideQuestsBtn").addEventListener("click", ()=>{ if(typeof openQuests==="funct
 $("closeCollectionBtn").addEventListener("click", closeCollection);
 $("sellModeBtn").addEventListener("click", ()=>{
   setSellMode(!sellMode);
-  if(sellMode) toast("🏷 Sell mode on: click a Legendary, Mythical, Secret, Apex or Exotic card to select all its copies. Payouts: Legendary 2 · Mythical 3 · Secret 4 · Apex 6 · Exotic 15 packs each.", 4200);
+  if(sellMode) toast("Sell mode on: click any card to select all its copies. Every card sells for its points value in orbs (versions boosted).", 4200);
 });
 document.querySelectorAll(".cf-rarity").forEach(cb=>cb.addEventListener("change",()=>{
   if(cb.checked) collRaritySet.add(cb.value); else collRaritySet.delete(cb.value);
@@ -3648,7 +3990,7 @@ function renderCollection(){
   const counts=ownedCounts(), uniq=Object.keys(counts).length;
   const byRarity={}; state.collection.forEach(i=>{ const r=CARD_BY_ID[i.cardId].rarity; byRarity[r]=(byRarity[r]||0)+1; });
   $("collTitleCount").textContent = state.collection.length+" card"+(state.collection.length!==1?"s":"");
-  $("collStats").textContent = uniq+" / "+CARDS.length+" unique collected · "+state.packsOpened+" packs opened · "+state.bonusPacks+" bonus pack"+(state.bonusPacks!==1?"s":"")+" held · "+state.totalSold+" cards sold";
+  $("collStats").textContent = uniq+" / "+CARDS.length+" unique collected · "+state.packsOpened+" packs opened · "+fmtOrbs(state.orbs||0)+" orbs · "+state.bonusPacks+" free pack"+(state.bonusPacks!==1?"s":"")+" held · "+state.totalSold+" cards sold";
   document.querySelectorAll(".fcount").forEach(el=>{
     const k=el.dataset.countFor;
     el.textContent = (k==="All") ? state.collection.length : (byRarity[k]||0);
@@ -3705,10 +4047,10 @@ function renderCollection(){
   }
   updateSellBtn();
 }
-const SELL_PACKS = {Legendary:2, Mythical:3, Secret:4, Apex:6, Exotic:15};
-function sellPayoutOf(card){ return card ? (SELL_PACKS[card.rarity]||0) : 0; }
+/* Selling pays the card's listed points value in ORBS — every rarity, versions boosted (see effectivePts). */
+function sellPayoutOf(card, variant){ return card ? effectivePts(card, variant||null) : 0; }
 function selectedSellInstances(){ return state.collection.filter(i=>selected.has(i.uid)); }
-function selectedSellPayout(){ return selectedSellInstances().reduce((s,inst)=>s+sellPayoutOf(CARD_BY_ID[inst.cardId]),0); }
+function selectedSellPayout(){ return selectedSellInstances().reduce((s,inst)=>{ const c=CARD_BY_ID[inst.cardId]; return s+(c?effectivePts(c,inst.variant||null):0); },0); }
 function sellSelectionGroups(insts){
   const map=new Map();
   insts.forEach(inst=>{ const c=CARD_BY_ID[inst.cardId]; if(!c) return; const g=map.get(c.id)||{name:c.name, rarity:c.rarity, n:0}; g.n++; map.set(c.id,g); });
@@ -3717,7 +4059,7 @@ function sellSelectionGroups(insts){
 function updateSellBtn(){
   const n=selected.size, btn=$("sellBtn"), earned=selectedSellPayout();
   btn.disabled = n===0 || earned===0;
-  btn.textContent = n===0 ? "🗑️ Sell Selected (0)" : "🗑️ Sell "+n+" card"+(n!==1?"s":"")+" → +"+earned+" bonus pack"+(earned!==1?"s":"")+"! 🎁";
+  btn.textContent = n===0 ? "Sell Selected (0)" : "Sell "+n+" card"+(n!==1?"s":"")+" → +"+fmtOrbs(earned)+" orbs";
 }
 function closeSellConfirm(){ $("sellConfirmOverlay").classList.remove("open"); }
 function executeSellSelected(){
@@ -3727,11 +4069,11 @@ function executeSellSelected(){
   const sellSet=new Set(selected);
   state.collection = state.collection.filter(inst=>!sellSet.has(inst.uid));
   state.totalSold += sellSet.size;
-  state.bonusPacks+=earned; state.bonusEarned+=earned;
+  addOrbs(earned);
   state.soldProgress=0;
   selected.clear(); save();
   closeSellConfirm();
-  toast("🎁 Sold "+sellSet.size+" card"+(sellSet.size!==1?"s":"")+" — earned +"+earned+" bonus pack"+(earned!==1?"s":"")+"!", 4200);
+  toast("Sold "+sellSet.size+" card"+(sellSet.size!==1?"s":"")+" — earned +"+fmtOrbs(earned)+" orbs! You now have "+fmtOrbs(state.orbs)+" orbs.", 4200);
   bumpQuestStats(s=>{ s.sold+=sellSet.size; });
   playSound("sell");
   renderCollection(); renderHUD(); renderTop10(); renderPackState();
@@ -3748,14 +4090,14 @@ $("sellBtn").addEventListener("click", ()=>{
   if(hasApexOrExotic){
     $("sellConfirmBody").innerHTML=
       '<div style="font-size:17px;font-weight:900;color:#fff;line-height:1.4">Are you sure you want to sell these '+insts.length+' cards?</div>'+
-      '<div class="small" style="margin-top:8px;line-height:1.5">You will earn <b style="color:#fcd34d">+'+earned+' bonus packs</b>. This cannot be undone.</div>'+
+      '<div class="small" style="margin-top:8px;line-height:1.5">You will earn <b style="color:#fcd34d">+'+fmtOrbs(earned)+' orbs</b>. This cannot be undone.</div>'+
       '<div style="margin-top:12px;max-height:220px;overflow-y:auto;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;color:#c7d0e4;font-size:13px;line-height:1.7;font-weight:700">'+
       groups.map(g=>esc(g.name)+' <span style="color:#8492ad">('+esc(g.rarity)+')</span>'+(g.n>1?' ×'+g.n:'')).join("<br>")+'</div>';
-    $("sellConfirmBtn").textContent="Sell for +"+earned+" bonus pack"+(earned!==1?"s":"");
+    $("sellConfirmBtn").textContent="Sell for +"+fmtOrbs(earned)+" orbs";
     $("sellConfirmOverlay").classList.add("open");
     return;
   }
-  if(!confirm("Discard / sell these "+insts.length+" card(s)?\n\n"+listText+"\n\nYou will earn +"+earned+" bonus pack"+(earned!==1?"s":"")+". This cannot be undone.")) return;
+  if(!confirm("Sell these "+insts.length+" card(s)?\n\n"+listText+"\n\nYou will earn +"+fmtOrbs(earned)+" orbs. This cannot be undone.")) return;
   executeSellSelected();
 });
 $("sellConfirmBtn").addEventListener("click", executeSellSelected);
@@ -3768,7 +4110,7 @@ $("resetBtn").addEventListener("click", ()=>{
   if(!confirm("Reset everything? Collection, packs and sell progress will be cleared.")) return;
   state=defaultState(); save(); selected.clear(); resetPackUI();
   renderHUD(); renderTop10(); renderCollection();
-  toast("🔄 Progress reset. Fresh 5 packs ready!");
+  toast("Progress reset. Fresh 2,000 orbs ready!");
 });
 
 /* ================= LEADERBOARD (automatic points — no manual posting) ================= */
@@ -3872,7 +4214,7 @@ function renderDetail(cardId, variantHint){
     Common:"Commons are the backbone of every pack — reliable pulls that quietly build your points as duplicates stack up.",
     Uncommon:"An Uncommon pull sits a step above the everyday crowd, worth double a Common on the ranking.",
     Rare:"Rares are where packs start to get exciting — a solid chunk of points with a glow to match.",
-    Legendary:"A Legendary is a genuinely lucky pull at just 5% per card, and a prime candidate to sell toward a bonus pack.",
+    Legendary:"A Legendary is a genuinely lucky pull at just 5% per card, and a prime candidate to sell for 100 orbs.",
     Mythical:"Mythical cards are among the most valuable pulls in the game — and when one lands with a special effect, its points climb even higher.",
     Apex:"Apex is the summit of the pack — just 0.5% per card across the whole tier. Pulling one is the dream every pack is chasing.",
     Secret:"Secret sits above even Apex — a hidden tier whispered about in the community. If you're holding this card, you've beaten the odds everyone else is chasing.",
@@ -3890,14 +4232,14 @@ function renderDetail(cardId, variantHint){
 }
 function openCardDetail(cardId, returnTo, variantHint){
   detailReturn=returnTo||"home";
-  ["collectionOverlay","cardsOverlay","profileOverlay","leaderboardOverlay","questsOverlay","badgesOverlay","tradingOverlay"].forEach(id=>$(id).classList.remove("open","page-mode"));
-  ["collModal","cardsModal","profileModal","leaderboardModal","questsModal","badgesModal","tradingModal"].forEach(id=>$(id).classList.remove("page-mode"));
+  ["collectionOverlay","cardsOverlay","profileOverlay","leaderboardOverlay","questsOverlay","badgesOverlay","tradingOverlay","marketOverlay"].forEach(id=>$(id).classList.remove("open","page-mode"));
+  ["collModal","cardsModal","profileModal","leaderboardModal","questsModal","badgesModal","tradingModal","marketModal"].forEach(id=>$(id).classList.remove("page-mode"));
   $("cardDetailOverlay").classList.add("open","page-mode");
   $("cardDetailModal").classList.add("page-mode");
   $("homePage").style.display="none";
   $("siteFooter").style.display="none";
   document.body.style.overflow="";
-  setNavActive(detailReturn==="collection" ? "collection" : detailReturn==="cards" ? "cards" : detailReturn==="profile" ? "profile" : "home");
+  setNavActive(detailReturn==="collection" ? "collection" : detailReturn==="cards" ? "cards" : detailReturn==="profile" ? "profile" : detailReturn==="market" ? "market" : "home");
   window.scrollTo(0,0);
   renderDetail(cardId, variantHint||null);
 }
@@ -3922,6 +4264,12 @@ function closeCardDetail(){
     $("homePage").style.display="none"; $("siteFooter").style.display="none";
     setNavActive("profile");
     renderProfile();
+  } else if(detailReturn==="market"){
+    $("marketOverlay").classList.add("open","page-mode");
+    $("marketModal").classList.add("page-mode");
+    $("homePage").style.display="none"; $("siteFooter").style.display="none";
+    setNavActive("market");
+    if(typeof renderMarket==="function") renderMarket();
   } else {
     $("homePage").style.display=""; $("siteFooter").style.display="";
     setNavActive("home");
@@ -4240,7 +4588,7 @@ function renderDiscordArea(){
     registerKnownPlayer(u);
     el.innerHTML='<div class="profile-menu-wrap" id="profileMenuWrap"><span class="nav-pill" id="headerProfileBtn" style="cursor:pointer" title="Your profile menu"><img src="'+discordAvatarUrl(u)+'" alt="" style="width:30px;height:30px;border-radius:50%;object-fit:cover"> '+esc(discordDisplayName(u))+'</span>'
       +'<div class="profile-dropdown" id="profileDropdown">'
-      +'<div class="profile-drop-head"><img src="'+discordAvatarUrl(u)+'" alt=""><div><div class="profile-drop-name">'+esc(discordDisplayName(u))+'</div><div class="profile-drop-sub">'+totalPacks()+' packs</div></div><button type="button" class="profile-drop-gear" id="profileDropGear" title="Edit profile">⚙</button></div>'
+      +'<div class="profile-drop-head"><img src="'+discordAvatarUrl(u)+'" alt=""><div><div class="profile-drop-name">'+esc(discordDisplayName(u))+'</div><div class="profile-drop-sub" id="profileDropSub">'+fmtOrbs(state.orbs||0)+' orbs · '+(state.bonusPacks||0)+' free pack'+(state.bonusPacks!==1?"s":"")+'</div></div><button type="button" class="profile-drop-gear" id="profileDropGear" title="Edit profile">⚙</button></div>'
       +'<button type="button" class="profile-drop-item" data-drop-go="profile">Profile</button>'
       +'<button type="button" class="profile-drop-item" data-drop-go="leaderboard">Leaderboard</button>'
       +'<button type="button" class="profile-drop-item" data-drop-go="badges">Badges</button>'
@@ -4289,7 +4637,7 @@ function scheduleBackendSave(){
   },600);
 }
 function refreshAfterBackendLoad(){
-  try{ renderHUD(); renderPackState(); renderTop10(); renderRecentPulls(); renderPullHistory(); renderLeaderboard(); renderQuests(); renderBadges(); renderRecentTrades(); renderCommunityPulls(); renderTradeBoard(); renderCollection(); resetPackUI(); }catch(e){}
+  try{ renderHUD(); renderPackState(); renderTop10(); renderRecentPulls(); renderPullHistory(); renderLeaderboard(); renderQuests(); renderBadges(); renderRecentTrades(); renderCommunityPulls(); renderTradeBoard(); renderCollection(); if(typeof renderMarket==="function") renderMarket(); resetPackUI(); }catch(e){}
 }
 async function initBackendSave(){
   const base=backendBase(); if(!base) return false;
@@ -4322,6 +4670,8 @@ async function initBackendSave(){
           merged.collection.forEach(inst=>{ const vs=variantList(inst.variant).filter(v=>EFFECTS[v]); inst.variant=vs.length?vs:null; });
           if(merged.signedPulls===undefined) merged.signedPulls=merged.collection.filter(i=>variantList(i.variant).includes("Signed")).length;
           if(merged.firstEditionPulls===undefined) merged.firstEditionPulls=merged.collection.filter(i=>variantList(i.variant).includes("1st Edition")).length;
+          if(!payload.save || payload.save.orbs===undefined) merged.orbs=undefined;
+          normalizeOrbState(merged); tickOrbsOffline(merged);
           state=merged;
           save();
         }
@@ -4971,6 +5321,664 @@ $("ovConfirmBtn").addEventListener("click", ()=>{
   toast("🤝 Trade accepted! "+(net>0?("You gained +"+net.toLocaleString()+" pts."):net<0?("You gave up "+Math.abs(net).toLocaleString()+" pts of value."):"An even swap!"));
   resetTradeHome(); renderHUD(); renderTop10(); renderRecentPulls(); renderPullHistory();
 });
+/* ================= MARKET (orbs economy: shop listings, auctions, orders) =================
+   Until a backend stores real players' decks, market sellers are demo traders whose decks are
+   generated locally (same approach as Trading) plus any real logged-in players who are known.
+   Your own listings/auctions/orders are saved in state.market; simulated copies that were
+   bought or delivered are remembered in consumedSimUids so generated decks stay consistent. */
+const MARKET_SELLERS=[
+  {id:"novapulls",name:"NovaPulls"},{id:"pixelvault",name:"PixelVault"},{id:"orbmerchant",name:"OrbMerchant"},
+  {id:"cardsharkgd",name:"CardSharkGD"},{id:"lunapulls",name:"LunaPulls"},{id:"turbotrades",name:"TurboTrades"},
+  {id:"echodeck",name:"EchoDeck"},{id:"vaulthunter",name:"VaultHunter"}
+];
+const MARKET_VERSIONS=["Holo","Jolly","Prismatic","Signed","Special","1st Edition"];
+let marketTab="shop", marketSellCardId=null, marketSellUid=null, marketSellRenderedUid=null, marketDirty=false;
+function ensureMarket(){ normalizeOrbState(state); return state.market; }
+function myMarketName(){ try{ return state.discord ? discordDisplayName(state.discord) : "You"; }catch(e){ return "You"; } }
+function wantedVariantList(v){ if(!v || v==="Standard") return []; return Array.isArray(v) ? v.slice() : [v]; }
+function sameVariantList(a,b){ const x=variantList(a), y=variantList(b); return x.length===y.length && x.every(v=>y.includes(v)); }
+function variantLabel(v){ const l=variantList(v); return l.length ? l.join(" + ") : "Standard"; }
+function orderPriceFor(card, variant){ const val=effectivePts(card, variant?(Array.isArray(variant)?variant:[variant]):null); return Math.max(1, Math.ceil(val*1.15)); }
+function auctionStartFor(card, variant){ const val=effectivePts(card, variant||null); return Math.max(1, Math.ceil(val*1.02)); }
+function marketReservedSimUids(){
+  const m=ensureMarket(), s=new Set(m.consumedSimUids||[]);
+  (m.listings||[]).forEach(l=>{ if(l && !l.mine && l.uid) s.add(l.uid); });
+  (m.auctions||[]).forEach(a=>{ if(a && !a.mine && a.uid) s.add(a.uid); });
+  return s;
+}
+function marketSellerDecks(){
+  const consumed=new Set(ensureMarket().consumedSimUids||[]);
+  const byId=new Map();
+  MARKET_SELLERS.forEach(s=>{ byId.set(s.id, {id:s.id, name:s.name, deck:generateTraderDeck(s.id).filter(i=>!consumed.has(i.uid))}); });
+  try{ searchableKnownPlayers().forEach(p=>{ if(p && p.id && !byId.has(String(p.id))) byId.set(String(p.id), {id:String(p.id), name:discordDisplayName(p), deck:generateTraderDeck(String(p.id)).filter(i=>!consumed.has(i.uid))}); }); }catch(e){}
+  return [...byId.values()];
+}
+function seedMarket(){
+  const m=ensureMarket(); if(m.seeded) return;
+  m.seeded=true;
+  const now=Date.now(), reserved=new Set();
+  const decks=marketSellerDecks();
+  decks.forEach(seller=>{
+    const rng=seededRng(seller.id+"-market-seed");
+    const deck=seller.deck.slice();
+    for(let i=deck.length-1;i>0;i--){ const j=Math.floor(rng()*(i+1)); const t=deck[i]; deck[i]=deck[j]; deck[j]=t; }
+    let listed=0;
+    for(const inst of deck){
+      if(listed>=3) break;
+      if(reserved.has(inst.uid)) continue;
+      const card=CARD_BY_ID[inst.cardId]; if(!card) continue;
+      const val=effectivePts(card, inst.variant||null);
+      const price=Math.max(1, Math.round(val*(0.92+rng()*0.3)));
+      m.listings.push({id:uid(), sellerId:seller.id, sellerName:seller.name, mine:false, cardId:card.id, variant:inst.variant||null, price:price, uid:inst.uid, createdAt:now});
+      reserved.add(inst.uid); listed++;
+    }
+    const eligible=deck.filter(i=>{ const c=CARD_BY_ID[i.cardId]; return c && ["Mythical","Apex","Exotic"].includes(c.rarity) && !reserved.has(i.uid); });
+    if(eligible.length && rng()<0.85){
+      const inst=eligible[Math.floor(rng()*eligible.length)], card=CARD_BY_ID[inst.cardId];
+      const start=auctionStartFor(card, inst.variant||null);
+      const endsAt=now + (5*3600000) + Math.floor(rng()*((3*86400000)-(5*3600000)));
+      m.auctions.push({id:uid(), sellerId:seller.id, sellerName:seller.name, mine:false, cardId:card.id, variant:inst.variant||null, uid:inst.uid, startPrice:start, currentBid:start, highBidder:null, highBidderName:"", myBid:0, bids:[], createdAt:now, endsAt:endsAt});
+      reserved.add(inst.uid);
+    }
+  });
+  if(m.auctions.length<4){
+    const pool=[];
+    decks.forEach(s=>s.deck.forEach(i=>{ const c=CARD_BY_ID[i.cardId]; if(c && ["Mythical","Apex","Exotic"].includes(c.rarity) && !reserved.has(i.uid)) pool.push({s:s,inst:i,card:c}); }));
+    pool.sort((a,b)=>effectivePts(b.card,b.inst.variant||null)-effectivePts(a.card,a.inst.variant||null));
+    for(const p of pool){
+      if(m.auctions.length>=5) break;
+      const start=auctionStartFor(p.card, p.inst.variant||null);
+      m.auctions.push({id:uid(), sellerId:p.s.id, sellerName:p.s.name, mine:false, cardId:p.card.id, variant:p.inst.variant||null, uid:p.inst.uid, startPrice:start, currentBid:start, highBidder:null, highBidderName:"", myBid:0, bids:[], createdAt:now, endsAt:now+86400000});
+      reserved.add(p.inst.uid);
+    }
+  }
+  save();
+}
+function marketOwnersFor(cardId, wanted){
+  const want=wantedVariantList(wanted), reserved=marketReservedSimUids(), out=[];
+  marketSellerDecks().forEach(s=>{
+    const copies=s.deck.filter(i=>i.cardId===cardId && sameVariantList(i.variant||null, want) && !reserved.has(i.uid));
+    if(copies.length) out.push({sellerId:s.id, sellerName:s.name, copies:copies});
+  });
+  return out;
+}
+function marketCardHTML(card, variant, ptsOverride){
+  return '<div class="coll-card art-card r-'+card.rarity+variantClass(variant||null)+'" data-card-id="'+card.id+'" data-variant="'+esc(variantList(variant||null).join(","))+'" style="--rc:'+card.color+'">'+
+    artMediaHTML(card, "", variant||null)+
+    artFootHTML(card,{yt:false, variant:variant||null, ptsOverride:(ptsOverride!=null?ptsOverride:effectivePts(card,variant||null))})+'</div>';
+}
+function toLocalInputValue(ts){
+  const d=new Date(ts), p=n=>String(n).padStart(2,"0");
+  return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+"T"+p(d.getHours())+":"+p(d.getMinutes());
+}
+function marketSelectedCopies(){
+  if(!marketSellCardId) return [];
+  const card=CARD_BY_ID[marketSellCardId]; if(!card) return [];
+  return state.collection.filter(i=>i.cardId===card.id).sort((a,b)=>effectivePts(card,a.variant||null)-effectivePts(card,b.variant||null));
+}
+function marketSelectedCopy(){
+  const copies=marketSelectedCopies(); if(!copies.length) return null;
+  if(marketSellUid){ const f=copies.find(c=>c.uid===marketSellUid); if(f) return f; }
+  return copies[0];
+}
+function renderMarketSell(){
+  const listEl=$("marketOwnedList"); if(!listEl) return;
+  const q=(($("marketSellSearch")||{}).value||"").trim().toLowerCase();
+  const groups=groupInstances(state.collection).filter(g=>!q || g.card.name.toLowerCase().includes(q)).sort(tradeSortBest);
+  listEl.innerHTML = groups.length ? groups.map(g=>{
+    const vals=g.allCopies.map(i=>effectivePts(g.card,i.variant||null));
+    return '<button type="button" class="market-owned-chip'+(marketSellCardId===g.card.id?" sel":"")+'" data-sell-card="'+g.card.id+'">'+esc(g.card.name)+' <span style="color:'+g.card.color+'">'+g.card.rarity+'</span> · ×'+g.allCopies.length+' · '+fmtOrbs(Math.min.apply(null,vals))+(vals.length>1&&Math.max.apply(null,vals)!==Math.min.apply(null,vals)?("–"+fmtOrbs(Math.max.apply(null,vals))):"")+' orbs</button>';
+  }).join("") : '<span class="small">No cards yet — open some packs first, then sell from here.</span>';
+  const copies=marketSelectedCopies();
+  if(marketSellCardId && !copies.length){ marketSellCardId=null; marketSellUid=null; marketSellRenderedUid=null; }
+  const copy=marketSelectedCopy();
+  const copiesEl=$("marketSellCopies"), quickBtn=$("marketQuickSellBtn"), listBtn=$("marketListBtn"), aucBtn=$("marketAuctionBtn"), aucRow=$("marketAuctionRow"), aucStart=$("marketAuctionStart"), note=$("marketSellNote");
+  if(!copy){
+    if(copiesEl) copiesEl.innerHTML="";
+    if(quickBtn){ quickBtn.textContent="Quick sell"; quickBtn.disabled=true; }
+    if(listBtn){ listBtn.textContent="List for sale"; listBtn.disabled=true; }
+    if(aucBtn) aucBtn.disabled=true;
+    if(aucRow) aucRow.style.display="none";
+    if(note) note.textContent="Pick a card above, then quick sell it at its current value, list it in the Shop, or (Mythical/Apex/Exotic only) auction it.";
+    return;
+  }
+  const card=CARD_BY_ID[copy.cardId], val=effectivePts(card, copy.variant||null);
+  if(copiesEl) copiesEl.innerHTML=copies.map(c=>{
+    const v=effectivePts(card,c.variant||null);
+    return '<label class="market-copy-row"><input type="radio" name="marketSellCopy" value="'+esc(c.uid)+'"'+(c.uid===copy.uid?" checked":"")+'> '+esc(card.name)+' · '+esc(variantLabel(c.variant||null))+' — worth <b style="color:#7dd3fc">'+fmtOrbs(v)+' orbs</b></label>';
+  }).join("");
+  if(quickBtn){ quickBtn.disabled=false; quickBtn.textContent="Quick sell for "+fmtOrbs(val)+" orbs"; }
+  if(listBtn){ listBtn.disabled=false; listBtn.textContent="List for "+fmtOrbs(val)+" orbs"; }
+  const eligible=["Mythical","Apex","Exotic"].includes(card.rarity);
+  if(aucRow) aucRow.style.display=eligible?"":"none";
+  if(aucBtn) aucBtn.disabled=!eligible;
+  if(eligible && aucStart) aucStart.textContent="Starts at "+fmtOrbs(auctionStartFor(card,copy.variant||null))+" orbs (102% of value)";
+  if(note) note.textContent = eligible
+    ? "Quick sell pays "+fmtOrbs(val)+" orbs now. Listing for sale puts this copy in the Shop at your price. An auction runs 5 hours to 3 days, starts at "+fmtOrbs(auctionStartFor(card,copy.variant||null))+" orbs (102% of value), and other players can bid."
+    : "Quick sell pays "+fmtOrbs(val)+" orbs now, or list this copy in the Shop at your price. Auctions are only for Mythical, Apex and Exotic cards.";
+  if(marketSellRenderedUid!==copy.uid){
+    marketSellRenderedUid=copy.uid;
+    const lp=$("marketListPrice"); if(lp) lp.value=val;
+    const ae=$("marketAuctionEnd");
+    if(ae){
+      const now=Date.now();
+      ae.min=toLocalInputValue(now+5*3600000); ae.max=toLocalInputValue(now+3*86400000);
+      ae.value=toLocalInputValue(now+86400000);
+    }
+  }
+}
+function removeOwnedCopy(copyUid){
+  const ix=state.collection.findIndex(i=>i.uid===copyUid);
+  if(ix<0) return null;
+  return state.collection.splice(ix,1)[0];
+}
+function afterCopyLeavesCollection(cardId){
+  if(!state.collection.some(i=>i.cardId===cardId) && marketSellCardId===cardId){ marketSellCardId=null; marketSellUid=null; marketSellRenderedUid=null; }
+}
+function quickSellSelectedCopy(){
+  const copy=marketSelectedCopy(); if(!copy){ toast("Pick one of your cards first."); return; }
+  const card=CARD_BY_ID[copy.cardId], val=effectivePts(card, copy.variant||null);
+  removeOwnedCopy(copy.uid); afterCopyLeavesCollection(card.id);
+  addOrbs(val); state.totalSold=(state.totalSold||0)+1;
+  bumpQuestStats(s=>{ s.sold++; });
+  save(); playSound("sell");
+  toast("Quick sold "+card.name+" for "+fmtOrbs(val)+" orbs. Balance: "+fmtOrbs(state.orbs)+" orbs.", 4200);
+  renderMarket(); renderHUD(); renderCollection(); renderTop10(); renderRecentPulls();
+}
+function listSelectedForSale(){
+  const copy=marketSelectedCopy(); if(!copy){ toast("Pick one of your cards first."); return; }
+  const price=Math.floor(Number(($("marketListPrice")||{}).value)||0);
+  if(!(price>=1)){ toast("Enter a listing price of at least 1 orb."); return; }
+  const card=CARD_BY_ID[copy.cardId];
+  removeOwnedCopy(copy.uid); afterCopyLeavesCollection(card.id);
+  ensureMarket().listings.unshift({id:uid(), sellerId:"me", sellerName:myMarketName(), mine:true, cardId:card.id, variant:copy.variant||null, price:price, uid:copy.uid, createdAt:Date.now()});
+  save(); marketTab="shop";
+  toast("Listed "+card.name+" in the Shop for "+fmtOrbs(price)+" orbs. It stays there until someone buys it or you cancel.");
+  renderMarket(); renderHUD(); renderCollection();
+}
+function listSelectedForAuction(){
+  const copy=marketSelectedCopy(); if(!copy){ toast("Pick one of your cards first."); return; }
+  const card=CARD_BY_ID[copy.cardId];
+  if(!["Mythical","Apex","Exotic"].includes(card.rarity)){ toast("Only Mythical, Apex and Exotic cards can be auctioned."); return; }
+  const now=Date.now(), endsAt=new Date((($("marketAuctionEnd")||{}).value)||"").getTime();
+  if(!endsAt || endsAt<now+5*3600000-60000 || endsAt>now+3*86400000+60000){ toast("Auctions must end between 5 hours and 3 days from now."); return; }
+  const start=auctionStartFor(card, copy.variant||null);
+  removeOwnedCopy(copy.uid); afterCopyLeavesCollection(card.id);
+  ensureMarket().auctions.unshift({id:uid(), sellerId:"me", sellerName:myMarketName(), mine:true, cardId:card.id, variant:copy.variant||null, uid:copy.uid, startPrice:start, currentBid:start, highBidder:null, highBidderName:"", myBid:0, bids:[], createdAt:now, endsAt:endsAt});
+  save(); marketTab="auctions";
+  toast("Auction listed for "+card.name+" starting at "+fmtOrbs(start)+" orbs, ending "+new Date(endsAt).toLocaleString()+".");
+  renderMarket(); renderHUD(); renderCollection();
+}
+function buyMarketListing(listingId){
+  const m=ensureMarket(), ix=m.listings.findIndex(l=>l.id===listingId);
+  if(ix<0) return;
+  const l=m.listings[ix], card=CARD_BY_ID[l.cardId]; if(!card) return;
+  if(l.mine){ cancelMyListing(listingId); return; }
+  if((state.orbs||0)<l.price){ toast("You need "+fmtOrbs(l.price)+" orbs for that — you have "+fmtOrbs(state.orbs||0)+". Sell a card or wait for orbs."); return; }
+  state.orbs=Math.max(0,(state.orbs||0)-l.price);
+  state.collection.push({uid:uid(), cardId:l.cardId, pulledAt:Date.now(), variant:l.variant||null});
+  if(l.uid && String(l.uid).indexOf("sim-")===0 && !(m.consumedSimUids||[]).includes(l.uid)) m.consumedSimUids.push(l.uid);
+  m.listings.splice(ix,1);
+  save(); playSound("quest");
+  toast("Bought "+card.name+" for "+fmtOrbs(l.price)+" orbs from @"+l.sellerName+"!");
+  renderMarket(); renderHUD(); renderCollection(); renderTop10(); renderRecentPulls();
+}
+function cancelMyListing(listingId){
+  const m=ensureMarket(), ix=m.listings.findIndex(l=>l.id===listingId);
+  if(ix<0) return;
+  const l=m.listings[ix];
+  state.collection.push({uid:l.uid||uid(), cardId:l.cardId, pulledAt:Date.now(), variant:l.variant||null});
+  m.listings.splice(ix,1); save();
+  toast("Listing cancelled — your card is back in your collection.");
+  renderMarket(); renderHUD(); renderCollection();
+}
+function cancelMyAuction(auctionId){
+  const m=ensureMarket(), ix=m.auctions.findIndex(a=>a.id===auctionId);
+  if(ix<0) return;
+  const a=m.auctions[ix];
+  if(a.myBid>0){ addOrbs(a.myBid); }
+  state.collection.push({uid:a.uid||uid(), cardId:a.cardId, pulledAt:Date.now(), variant:a.variant||null});
+  m.auctions.splice(ix,1); save();
+  toast("Auction cancelled — your card is back in your collection.");
+  renderMarket(); renderHUD(); renderCollection();
+}
+function placeMarketBid(auctionId, amountRaw){
+  const m=ensureMarket(), a=m.auctions.find(x=>x.id===auctionId);
+  if(!a) return;
+  if(a.mine){ toast("This is your own auction — other players bid on it."); return; }
+  if(a.highBidder==="me"){ toast(m.myBid? "You are already the highest bidder." : "You are already the highest bidder."); return; }
+  const amount=Math.floor(Number(amountRaw)||0);
+  const minBid=a.highBidder ? a.currentBid+1 : a.currentBid;
+  if(!(amount>=minBid)){ toast("Your bid must be at least "+fmtOrbs(minBid)+" orbs."); return; }
+  if((state.orbs||0)<amount){ toast("You need "+fmtOrbs(amount)+" orbs to bid that — you have "+fmtOrbs(state.orbs||0)+"."); return; }
+  state.orbs=Math.max(0,(state.orbs||0)-amount);
+  a.myBid=amount; a.highBidder="me"; a.highBidderName=myMarketName();
+  a.bids=a.bids||[]; a.bids.push({bidder:myMarketName(), amount:amount, at:Date.now()});
+  save(); playSound("quest");
+  toast("You are now the highest bidder at "+fmtOrbs(amount)+" orbs."+(a.highBidderName?"":""));
+  renderMarket(); renderHUD();
+}
+function marketOrderOptions(selected){
+  return ['<option value="Standard"'+(!selected?" selected":"")+'>Standard</option>'].concat(MARKET_VERSIONS.map(v=>'<option value="'+esc(v)+'"'+(selected===v?" selected":"")+'>'+esc(v)+'</option>')).join("");
+}
+function marketOrderRowHTML(card){
+  return '<div class="market-row" data-order-row="'+card.id+'"><div class="sp"><b style="color:#fff">'+esc(card.name)+'</b> <span style="color:'+card.color+';font-weight:900;font-size:12px">'+card.rarity.toUpperCase()+'</span><div class="small">Standard value '+fmtOrbs(card.pts)+' orbs</div></div>'+
+    '<select class="market-input" data-order-variant aria-label="Version for '+esc(card.name)+'">'+marketOrderOptions(null)+'</select>'+
+    '<span class="small" data-order-price style="font-weight:900;color:#7dd3fc">'+fmtOrbs(orderPriceFor(card,null))+' orbs</span>'+
+    '<button type="button" class="btn-openall" data-place-order="'+card.id+'">Order</button></div>';
+}
+function updateOrderRowPrice(rowEl){
+  if(!rowEl) return;
+  const card=CARD_BY_ID[rowEl.dataset.orderRow]; if(!card) return;
+  const sel=rowEl.querySelector("[data-order-variant]"), priceEl=rowEl.querySelector("[data-order-price]");
+  const v=sel?sel.value:"Standard";
+  if(priceEl) priceEl.textContent=fmtOrbs(orderPriceFor(card, v==="Standard"?null:v))+" orbs";
+}
+function createMarketOrder(cardId, wantedRaw){
+  const card=CARD_BY_ID[cardId]; if(!card) return;
+  const m=ensureMarket(), now=Date.now();
+  const wanted=(wantedRaw && wantedRaw!=="Standard") ? wantedRaw : null;
+  const price=orderPriceFor(card, wanted);
+  if(m.orders.some(o=>o.cardId===card.id && sameVariantList(o.variant||null, wanted? [wanted]:null))){
+    toast("You already have an open order for that card — check the Orders tab.");
+    marketTab="orders"; renderMarket(); return;
+  }
+  normalizeOrbState(state);
+  if((state.orbs||0)<price){ toast("Ordering "+card.name+" will cost "+fmtOrbs(price)+" orbs when a seller accepts — you currently have "+fmtOrbs(state.orbs||0)+". You are not charged until then."); return; }
+  if(wanted==="1st Edition" && state.collection.some(i=>i.cardId===card.id && variantList(i.variant).includes("1st Edition"))){
+    toast("You already own the unique 1st Edition of "+card.name+"."); return;
+  }
+  m.orders.push({id:uid(), buyerId:"me", buyerName:myMarketName(), cardId:card.id, variant:wanted?[wanted]:null, price:price, createdAt:now, expiresAt:now+5*86400000, status:"open", tried:[], attempts:0, currentTarget:null, responseAt:0, nextAttemptAt:now+800});
+  save(); marketTab="orders";
+  toast("Order placed for "+card.name+(wanted?(" ("+wanted+")"):"")+" — "+fmtOrbs(price)+" orbs, charged only when a seller accepts. Sellers are asked one at a time; the order expires in 5 days.");
+  renderMarket();
+}
+function cancelMarketOrder(orderId){
+  const m=ensureMarket(), ix=m.orders.findIndex(o=>o.id===orderId);
+  if(ix<0) return;
+  m.orders.splice(ix,1); save();
+  toast("Order cancelled. You were never charged.");
+  renderMarket();
+}
+function renderShop(){
+  const grid=$("marketShopGrid"), orderBox=$("marketShopOrderBox"), countEl=$("marketShopCount");
+  if(!grid) return;
+  const m=ensureMarket();
+  const q=(($("marketShopSearch")||{}).value||"").trim().toLowerCase();
+  const listings=m.listings.filter(l=>{
+    const c=CARD_BY_ID[l.cardId]; return c && (!q || c.name.toLowerCase().includes(q));
+  });
+  if(countEl) countEl.textContent=listings.length+" listing"+(listings.length!==1?"s":"")+" available";
+  grid.innerHTML = listings.length ? listings.map(l=>{
+    const card=CARD_BY_ID[l.cardId], val=effectivePts(card,l.variant||null);
+    const btn=l.mine
+      ? '<button type="button" class="btn-openall" data-cancel-listing="'+l.id+'" style="width:100%;margin-top:8px">Cancel listing</button>'
+      : '<button type="button" class="packs-open-btn" data-buy-listing="'+l.id+'" style="width:100%;margin-top:8px;padding:11px 18px;font-size:13.5px">Buy for '+fmtOrbs(l.price)+' orbs</button>';
+    return '<div class="market-item"><div data-market-card="'+card.id+'" data-market-variant="'+esc(variantList(l.variant||null).join(","))+'" style="cursor:pointer" title="Click to view card">'+marketCardHTML(card,l.variant||null)+'</div>'+
+      '<div class="market-meta"><span class="market-price">'+fmtOrbs(l.price)+' orbs</span> · value '+fmtOrbs(val)+'<br>Seller: <b>@'+esc(l.mine?"You":l.sellerName)+'</b>'+(l.mine?' <span style="color:#fbbf24">(your listing)</span>':'')+'<br>'+esc(variantLabel(l.variant||null))+'</div>'+btn+'</div>';
+  }).join("") : '<div class="empty-state">No cards are available'+(q?(' for “'+esc(q)+'”'):'')+' right now.</div>';
+  if(orderBox){
+    if(!listings.length && q){
+      const matches=CARDS.filter(c=>c.name.toLowerCase().includes(q)).slice(0,8);
+      if(matches.length){
+        orderBox.innerHTML='<div class="market-panel"><h3>No cards available — order one instead</h3><div class="small">Choose Standard or a single version. Ordered cards cost 15% more than normal value and you are only charged when a seller accepts (orders expire after 5 days).</div>'+matches.map(marketOrderRowHTML).join("")+'</div>';
+      } else {
+        orderBox.innerHTML='<div class="small" style="margin-top:12px">No card matches “'+esc(q)+'”. Try a creator name from the Cards tab.</div>';
+      }
+    } else orderBox.innerHTML="";
+  }
+}
+function renderAuctions(){
+  const grid=$("marketAuctionGrid"); if(!grid) return;
+  const m=ensureMarket();
+  const auctions=m.auctions.slice().sort((a,b)=>(a.endsAt||0)-(b.endsAt||0));
+  grid.innerHTML = auctions.length ? auctions.map(a=>{
+    const card=CARD_BY_ID[a.cardId], val=effectivePts(card,a.variant||null);
+    const minBid=a.highBidder ? a.currentBid+1 : a.currentBid;
+    const bids=(a.bids||[]).slice(-3).map(b=>esc(b.bidder)+": "+fmtOrbs(b.amount)).join("<br>");
+    let controls="";
+    if(a.mine){
+      controls='<div class="market-meta">'+(a.bids&&a.bids.length?("Bids:<br>"+bids):"No bids yet.")+'</div><button type="button" class="btn-openall" data-cancel-auction="'+a.id+'" style="width:100%;margin-top:8px">Cancel auction</button>';
+    } else if(a.highBidder==="me"){
+      controls='<div class="market-meta" style="color:#5eead4;font-weight:900">You are winning with '+fmtOrbs(a.currentBid)+' orbs.</div>';
+    } else {
+      controls='<div class="market-action-row" style="margin-top:8px"><input class="market-input market-bid-input" type="number" min="'+minBid+'" step="1" placeholder="Min '+fmtOrbs(minBid)+'" data-bid-for="'+a.id+'" style="width:110px" aria-label="Bid amount"><button type="button" class="packs-open-btn" data-place-bid="'+a.id+'" style="padding:10px 18px;font-size:13px">Bid</button></div>'+(bids?'<div class="market-meta">Recent bids:<br>'+bids+'</div>':'');
+    }
+    return '<div class="market-item"><div data-market-card="'+card.id+'" data-market-variant="'+esc(variantList(a.variant||null).join(","))+'" style="cursor:pointer" title="Click to view card">'+marketCardHTML(card,a.variant||null)+'</div>'+
+      '<div class="market-meta"><span class="market-price">'+fmtOrbs(a.currentBid)+' orbs</span> current bid<br>Starts at '+fmtOrbs(a.startPrice)+' · value '+fmtOrbs(val)+'<br>Seller: <b>@'+esc(a.mine?"You":a.sellerName)+'</b>'+(a.highBidder?'<br>High bidder: <b>'+esc(a.highBidder==="me"?"You":a.highBidderName)+'</b>':'<br>No bids yet')+'<br>Ends in <b data-auction-ends="'+a.endsAt+'">'+fmtDurationMs(a.endsAt-Date.now())+'</b> · '+esc(variantLabel(a.variant||null))+'</div>'+controls+'</div>';
+  }).join("") : '<div class="empty-state">No auctions right now. Mythical, Apex and Exotic listings will appear here — or auction one of your own cards above.</div>';
+}
+function renderOrders(){
+  const resEl=$("marketOrderResults"), listEl=$("marketOrderList"), incBox=$("marketIncomingBox");
+  if(!resEl) return;
+  const m=ensureMarket(), now=Date.now();
+  const q=(($("marketOrderSearch")||{}).value||"").trim().toLowerCase();
+  if(!q) resEl.innerHTML='<div class="small" style="margin-top:10px">Search above to find a card to order.</div>';
+  else {
+    const matches=CARDS.filter(c=>c.name.toLowerCase().includes(q)).slice(0,10);
+    resEl.innerHTML=matches.length?matches.map(marketOrderRowHTML).join(""):'<div class="small" style="margin-top:10px">No card matches “'+esc(q)+'”.</div>';
+  }
+  const active=m.orders.filter(o=>o.status==="open"||o.status==="awaiting");
+  listEl.innerHTML = active.length ? active.map(o=>{
+    const card=CARD_BY_ID[o.cardId]; if(!card) return "";
+    let statusText;
+    if(o.status==="awaiting" && o.currentTarget) statusText="Offer sent to @"+o.currentTarget.sellerName+" — waiting for their answer (35s window)";
+    else if(o.tried&&o.tried.length) statusText=o.tried.length+" seller"+(o.tried.length!==1?"s":"")+" asked so far — trying the next owner";
+    else statusText="Looking for a seller who owns this card…";
+    return '<div class="market-row"><div class="sp"><b style="color:#fff">'+esc(card.name)+'</b> <span style="color:'+card.color+';font-weight:900;font-size:12px">'+card.rarity.toUpperCase()+'</span><div class="small">'+esc(variantLabel(o.variant||null))+' · you pay <b style="color:#7dd3fc">'+fmtOrbs(o.price)+' orbs</b> only if accepted</div><div class="small">'+esc(statusText)+' · expires in '+fmtDurationMs(o.expiresAt-now)+'</div></div><button type="button" class="btn-openall" data-cancel-order="'+o.id+'">Cancel order</button></div>';
+  }).join("") : '<div class="small">No open orders. Search above, or order from the Shop when a card search has no listings.</div>';
+  if(incBox){
+    if(m.incoming){
+      const inc=m.incoming, card=CARD_BY_ID[inc.cardId];
+      incBox.innerHTML='<div class="market-row"><div class="sp"><b style="color:#fff">'+esc(card?card.name:"Card")+'</b><div class="small">@'+esc(inc.buyerName)+' will pay you <b style="color:#7dd3fc">'+fmtOrbs(inc.price)+' orbs</b> ('+fmtOrbs(inc.profit||0)+' over quick-sell value) — answer the popup before it moves to the next seller.</div></div><button type="button" class="btn-openall" data-show-order-offer="1">Show offer</button></div>';
+    } else incBox.innerHTML='<div class="small">No order offers right now. If another player orders a duplicate card you own, you will get a 35-second popup here.</div>';
+  }
+}
+function renderMarket(){
+  const m=ensureMarket();
+  seedMarket();
+  normalizeOrbState(state);
+  const mb=$("marketOrbBalance"); if(mb) mb.textContent=fmtOrbs(state.orbs||0);
+  document.querySelectorAll("[data-market-tab]").forEach(b=>b.classList.toggle("active", b.dataset.marketTab===marketTab));
+  const ap=$("marketAuctionsPanel"), sp=$("marketShopPanel"), op=$("marketOrdersPanel");
+  if(ap) ap.style.display=marketTab==="auctions"?"":"none";
+  if(sp) sp.style.display=marketTab==="shop"?"":"none";
+  if(op) op.style.display=marketTab==="orders"?"":"none";
+  renderMarketSell();
+  if(marketTab==="shop") renderShop();
+  else if(marketTab==="auctions") renderAuctions();
+  else renderOrders();
+  if(m.incoming) showOrderOffer(false);
+}
+function openMarket(tab){
+  if(tab) marketTab=tab;
+  if(typeof clearDuelTimers==="function") clearDuelTimers();
+  ["collectionOverlay","cardsOverlay","profileOverlay","leaderboardOverlay","questsOverlay","badgesOverlay","tradingOverlay","duelOverlay","cardDetailOverlay"].forEach(id=>{ const el=$(id); if(el) el.classList.remove("open","page-mode"); });
+  ["collModal","cardsModal","profileModal","leaderboardModal","questsModal","badgesModal","tradingModal","duelModal","cardDetailModal"].forEach(id=>{ const el=$(id); if(el) el.classList.remove("page-mode"); });
+  const ov=$("marketOverlay"); if(!ov) return;
+  ov.classList.add("open","page-mode");
+  $("marketModal").classList.add("page-mode");
+  $("homePage").style.display="none";
+  $("siteFooter").style.display="none";
+  document.body.style.overflow="";
+  setNavActive("market");
+  window.scrollTo(0,0);
+  seedMarket();
+  tickMarket();
+  spawnIncomingOffer(true);
+  renderMarket();
+}
+$("navMarket").addEventListener("click", ()=>openMarket());
+$("closeMarketBtn").addEventListener("click", closeCollection);
+document.querySelectorAll("[data-market-tab]").forEach(b=>b.addEventListener("click", ()=>{ marketTab=b.dataset.marketTab; renderMarket(); }));
+$("marketSellSearch").addEventListener("input", renderMarketSell);
+$("marketShopSearch").addEventListener("input", renderShop);
+$("marketOrderSearch").addEventListener("input", renderOrders);
+$("marketOwnedList").addEventListener("click", e=>{
+  const chip=e.target.closest("[data-sell-card]"); if(!chip) return;
+  marketSellCardId=chip.dataset.sellCard; marketSellUid=null; marketSellRenderedUid=null;
+  renderMarketSell();
+});
+$("marketSellCopies").addEventListener("change", e=>{
+  if(e.target.name!=="marketSellCopy") return;
+  marketSellUid=e.target.value; marketSellRenderedUid=null;
+  renderMarketSell();
+});
+$("marketQuickSellBtn").addEventListener("click", quickSellSelectedCopy);
+$("marketListBtn").addEventListener("click", listSelectedForSale);
+$("marketAuctionBtn").addEventListener("click", listSelectedForAuction);
+function marketGridClickDelegation(containerEl){
+  if(!containerEl) return;
+  containerEl.addEventListener("click", e=>{
+    if(e.target.closest("a")) return;
+    const buy=e.target.closest("[data-buy-listing]");
+    if(buy){ buyMarketListing(buy.dataset.buyListing); return; }
+    const cl=e.target.closest("[data-cancel-listing]");
+    if(cl){ cancelMyListing(cl.dataset.cancelListing); return; }
+    const ca=e.target.closest("[data-cancel-auction]");
+    if(ca){ cancelMyAuction(ca.dataset.cancelAuction); return; }
+    const pb=e.target.closest("[data-place-bid]");
+    if(pb){
+      const inp=containerEl.querySelector('[data-bid-for="'+pb.dataset.placeBid+'"]');
+      placeMarketBid(pb.dataset.placeBid, inp?inp.value:"");
+      return;
+    }
+    const mc=e.target.closest("[data-market-card]");
+    if(mc && !e.target.closest("button,input,select,textarea")) openCardDetail(mc.dataset.marketCard, "market", mc.dataset.marketVariant||null);
+  });
+}
+marketGridClickDelegation($("marketShopGrid"));
+marketGridClickDelegation($("marketAuctionGrid"));
+function marketOrderClickDelegation(containerEl){
+  if(!containerEl) return;
+  containerEl.addEventListener("change", e=>{
+    const sel=e.target.closest("[data-order-variant]");
+    if(sel) updateOrderRowPrice(sel.closest("[data-order-row]"));
+  });
+  containerEl.addEventListener("click", e=>{
+    const btn=e.target.closest("[data-place-order]");
+    if(btn){
+      const row=btn.closest("[data-order-row]"), sel=row?row.querySelector("[data-order-variant]"):null;
+      createMarketOrder(btn.dataset.placeOrder, sel?sel.value:"Standard");
+      return;
+    }
+    const cancel=e.target.closest("[data-cancel-order]");
+    if(cancel){ cancelMarketOrder(cancel.dataset.cancelOrder); return; }
+    const show=e.target.closest("[data-show-order-offer]");
+    if(show){ showOrderOffer(true); return; }
+  });
+}
+marketOrderClickDelegation($("marketShopOrderBox"));
+marketOrderClickDelegation($("marketOrdersPanel"));
+/* ---- incoming order offers (another player orders a card YOU own) ---- */
+function showOrderOffer(scrollPop){
+  const m=ensureMarket(), inc=m.incoming, pop=$("orderOfferPop");
+  if(!inc || !pop){ if(pop) pop.classList.remove("show"); return; }
+  const card=CARD_BY_ID[inc.cardId];
+  if(card){
+    $("orderOfferBody").innerHTML='<div style="font-size:14px;color:#e2e8f0;line-height:1.6"><b style="color:#fff">@'+esc(inc.buyerName)+'</b> wants to buy your <b style="color:#fff">'+esc(card.name)+'</b> ('+card.rarity+', '+esc(variantLabel(inc.variant||null))+').</div>'+
+      '<div class="small" style="margin-top:6px;line-height:1.6">You will receive <b style="color:#7dd3fc;font-size:16px">'+fmtOrbs(inc.price)+' orbs</b> — that is <b style="color:#5eead4">'+fmtOrbs(inc.profit||0)+' orbs profit</b> over its '+fmtOrbs(inc.value||0)+' orb quick-sell value. Accept, or reject / let the timer run out and the offer moves to the next seller.</div>';
+  }
+  pop.classList.add("show");
+  updateOrderOfferCountdown();
+}
+function updateOrderOfferCountdown(){
+  const m=ensureMarket(), inc=m.incoming, pop=$("orderOfferPop");
+  if(!inc){ if(pop) pop.classList.remove("show"); return; }
+  const remaining=Math.max(0, inc.expiresAt-Date.now());
+  const bar=$("orderOfferBar"), tim=$("orderOfferTimer");
+  if(bar) bar.style.width=(remaining/35000*100)+"%";
+  if(tim) tim.textContent=Math.ceil(remaining/1000)+"s left — if nobody clicks, this offer moves on to the next seller";
+  if(remaining<=0) expireIncomingOffer();
+}
+function closeIncomingOffer(reason){
+  const m=ensureMarket();
+  m.incoming=null; m.lastIncomingAt=Date.now();
+  const pop=$("orderOfferPop"); if(pop) pop.classList.remove("show");
+  save();
+  if(reason==="rejected") toast("Offer rejected — it moves on to the next seller.");
+  else if(reason==="expired") toast("That order offer timed out and moved on to the next seller.");
+  if($("marketOverlay") && $("marketOverlay").classList.contains("open")) renderMarket();
+}
+function expireIncomingOffer(){ closeIncomingOffer("expired"); }
+function acceptIncomingOffer(){
+  const m=ensureMarket(), inc=m.incoming; if(!inc) return;
+  const ix=state.collection.findIndex(i=>i.uid===inc.copyUid && i.cardId===inc.cardId);
+  if(ix<0){ toast("You no longer own that copy."); closeIncomingOffer("gone"); return; }
+  const card=CARD_BY_ID[inc.cardId];
+  state.collection.splice(ix,1);
+  addOrbs(inc.price); state.totalSold=(state.totalSold||0)+1;
+  bumpQuestStats(s=>{ s.sold++; });
+  save(); playSound("sell");
+  closeIncomingOffer("accepted");
+  toast("Order filled! You received "+fmtOrbs(inc.price)+" orbs for "+(card?card.name:"your card")+".", 4500);
+  renderHUD(); renderCollection(); renderTop10(); renderRecentPulls();
+}
+function rejectIncomingOffer(){ closeIncomingOffer("rejected"); }
+$("orderOfferAccept").addEventListener("click", acceptIncomingOffer);
+$("orderOfferReject").addEventListener("click", rejectIncomingOffer);
+function spawnIncomingOffer(force){
+  const m=ensureMarket();
+  if(m.incoming) return false;
+  const now=Date.now();
+  if(!force && now-(m.lastIncomingAt||0)<90000) return false;
+  if(force && m.lastIncomingAt && now-m.lastIncomingAt<30000) return false;
+  const groups=groupInstances(state.collection).filter(g=>g.allCopies.length>=2);
+  if(!groups.length) return false;
+  const g=groups[Math.floor(Math.random()*groups.length)], card=g.card;
+  const copies=g.allCopies.slice().sort((a,b)=>effectivePts(card,a.variant||null)-effectivePts(card,b.variant||null));
+  const copy=copies[0], val=effectivePts(card, copy.variant||null);
+  const buyer=MARKET_SELLERS[Math.floor(Math.random()*MARKET_SELLERS.length)];
+  const price=Math.max(1, Math.ceil(val*1.15));
+  m.incoming={id:uid(), buyerId:buyer.id, buyerName:buyer.name, cardId:card.id, copyUid:copy.uid, variant:copy.variant||null, value:val, price:price, profit:price-val, createdAt:now, expiresAt:now+35000};
+  save();
+  showOrderOffer(false);
+  return true;
+}
+/* ---- market tick: settle auctions, simulated bids/sales, order requests, offer timer ---- */
+function settleExpiredAuctions(now){
+  const m=ensureMarket(); let changed=false;
+  for(let i=m.auctions.length-1;i>=0;i--){
+    const a=m.auctions[i];
+    if(!a || (a.endsAt||0)>now) continue;
+    const card=CARD_BY_ID[a.cardId];
+    if(a.mine){
+      if(a.highBidder && a.highBidder!=="me"){
+        addOrbs(a.currentBid||0);
+        toast("Your auction for "+(card?card.name:"a card")+" sold for "+fmtOrbs(a.currentBid||0)+" orbs!");
+      } else {
+        state.collection.push({uid:a.uid||uid(), cardId:a.cardId, pulledAt:now, variant:a.variant||null});
+        toast("Your auction for "+(card?card.name:"a card")+" ended with no bids — the card is back in your collection.");
+      }
+    } else if(a.highBidder==="me"){
+      state.collection.push({uid:uid(), cardId:a.cardId, pulledAt:now, variant:a.variant||null});
+      toast("You won "+(card?card.name:"the auction")+" for "+fmtOrbs(a.currentBid||0)+" orbs — it is in your collection!");
+      playSound("quest");
+    } else if(a.highBidder){
+      if(a.uid && String(a.uid).indexOf("sim-")===0 && !(m.consumedSimUids||[]).includes(a.uid)) m.consumedSimUids.push(a.uid);
+    }
+    if(a.myBid>0 && a.highBidder!=="me") addOrbs(a.myBid);
+    m.auctions.splice(i,1); changed=true;
+  }
+  return changed;
+}
+function simulatedAuctionBids(now){
+  const m=ensureMarket();
+  if(now-(m.lastSimBidAt||0)<15000) return false;
+  m.lastSimBidAt=now;
+  let changed=false;
+  const bidderNames=MARKET_SELLERS.map(s=>s.name).concat(["BidBot99","OrbRaider","QuietCollector"]);
+  m.auctions.forEach(a=>{
+    if((a.endsAt||0)<=now) return;
+    if(Math.random()>=0.35) return;
+    let name=bidderNames[Math.floor(Math.random()*bidderNames.length)];
+    if(name===a.sellerName) name="OrbRaider";
+    const inc=Math.max(1, Math.ceil((a.currentBid||a.startPrice||1)*(0.03+Math.random()*0.06)));
+    const newBid=(a.currentBid||a.startPrice||1)+inc;
+    if(a.highBidder==="me" && a.myBid>0){ addOrbs(a.myBid); toast("You were outbid on "+(CARD_BY_ID[a.cardId]?CARD_BY_ID[a.cardId].name:"an auction")+" — your "+fmtOrbs(a.myBid)+" orbs were refunded."); }
+    a.myBid=0; a.currentBid=newBid; a.highBidder="sim"; a.highBidderName=name;
+    a.bids=a.bids||[]; a.bids.push({bidder:name, amount:newBid, at:now});
+    changed=true;
+  });
+  return changed;
+}
+function simulatedShopSale(now){
+  const m=ensureMarket();
+  if(now-(m.lastShopSaleAt||0)<45000) return false;
+  m.lastShopSaleAt=now;
+  const mine=m.listings.filter(l=>l.mine);
+  if(!mine.length || Math.random()>=0.4) return false;
+  const l=mine[Math.floor(Math.random()*mine.length)], card=CARD_BY_ID[l.cardId];
+  m.listings=m.listings.filter(x=>x.id!==l.id);
+  addOrbs(l.price);
+  toast("Your Shop listing for "+(card?card.name:"a card")+" sold to @"+(l.buyerName||"a buyer")+" for "+fmtOrbs(l.price)+" orbs!");
+  return true;
+}
+function processMarketOrders(now){
+  const m=ensureMarket(); let changed=false;
+  for(let i=m.orders.length-1;i>=0;i--){
+    const o=m.orders[i];
+    if(!o) continue;
+    if((o.expiresAt||0)<=now){
+      m.orders.splice(i,1); changed=true;
+      const c=CARD_BY_ID[o.cardId];
+      toast("Your order for "+(c?c.name:"a card")+" expired after 5 days — you were never charged.");
+      continue;
+    }
+    if(o.status==="awaiting" && o.currentTarget){
+      if(now<(o.responseAt||0)) continue;
+      const card=CARD_BY_ID[o.cardId];
+      const rng=seededRng(o.id+"|"+o.currentTarget.sellerId+"|"+(o.attempts||0));
+      const copies=o.currentTarget.copiesCount||1;
+      let chance=0.72-((card?card.rank:3)*0.055)+(copies>1?0.12:0);
+      chance=Math.max(0.18, Math.min(0.82, chance));
+      if(rng()<chance){
+        if((state.orbs||0)<o.price){
+          m.orders.splice(i,1); changed=true;
+          toast("@"+o.currentTarget.sellerName+" accepted your order for "+(card?card.name:"a card")+", but you no longer have "+fmtOrbs(o.price)+" orbs — the order was cancelled.");
+          continue;
+        }
+        state.orbs=Math.max(0,(state.orbs||0)-o.price);
+        state.collection.push({uid:uid(), cardId:o.cardId, pulledAt:now, variant:o.variant||null});
+        if(o.currentTarget.simUid && String(o.currentTarget.simUid).indexOf("sim-")===0 && !(m.consumedSimUids||[]).includes(o.currentTarget.simUid)) m.consumedSimUids.push(o.currentTarget.simUid);
+        m.orders.splice(i,1); changed=true;
+        playSound("quest");
+        toast("@"+o.currentTarget.sellerName+" accepted your order — "+(card?card.name:"your card")+" is yours for "+fmtOrbs(o.price)+" orbs!");
+        renderTop10(); renderRecentPulls();
+      } else {
+        o.tried=(o.tried||[]).concat([o.currentTarget.sellerId]);
+        o.attempts=(o.attempts||0)+1;
+        o.currentTarget=null; o.status="open"; o.responseAt=0; o.nextAttemptAt=now+1200;
+        changed=true;
+      }
+      continue;
+    }
+    if(o.status==="open" && now>=(o.nextAttemptAt||0)){
+      const owners=marketOwnersFor(o.cardId, o.variant||null).filter(own=>!(o.tried||[]).includes(own.sellerId));
+      if(!owners.length){
+        /* everyone who owns it has been asked (or nobody owns it yet): wait for a new owner, rechecking periodically */
+        o.nextAttemptAt=now+30000;
+        continue;
+      }
+      owners.sort((a,b)=>b.copies.length-a.copies.length);
+      const targetSeller=owners[0], copy=targetSeller.copies[0];
+      o.currentTarget={sellerId:targetSeller.sellerId, sellerName:targetSeller.sellerName, simUid:copy.uid, copiesCount:targetSeller.copies.length};
+      o.status="awaiting";
+      o.responseAt=now+2000+Math.random()*4000;
+      changed=true;
+    }
+  }
+  return changed;
+}
+function tickMarket(){
+  try{
+    const m=ensureMarket();
+    seedMarket();
+    const now=Date.now();
+    let changed=false;
+    if(settleExpiredAuctions(now)) changed=true;
+    if(simulatedAuctionBids(now)) changed=true;
+    if(simulatedShopSale(now)) changed=true;
+    if(processMarketOrders(now)) changed=true;
+    if(m.incoming) updateOrderOfferCountdown();
+    if(now-(m.lastIncomingCheck||0)>=20000){
+      m.lastIncomingCheck=now;
+      if(!m.incoming && now-(m.lastIncomingAt||0)>=90000 && Math.random()<0.3){ if(spawnIncomingOffer(false)) changed=true; }
+    }
+    if(changed){
+      save(); marketDirty=true;
+      if(typeof renderHUD==="function") renderHUD();
+    }
+    const marketOpen=$("marketOverlay") && $("marketOverlay").classList.contains("open");
+    if(marketDirty && marketOpen){
+      const ae=document.activeElement;
+      const typing=ae && ae.closest && ae.closest("#marketOverlay") && /INPUT|SELECT|TEXTAREA/.test(ae.tagName||"");
+      if(!typing){ marketDirty=false; renderMarket(); }
+    }
+    return changed;
+  }catch(e){ return false; }
+}
+
 /* ================= RECENT TRADES + COMMUNITY PULLS (beside Pull History) ================= */
 function recordTrade(t){
   state.recentTrades=state.recentTrades||[];
