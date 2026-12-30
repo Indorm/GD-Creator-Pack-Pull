@@ -70,8 +70,8 @@
   .side-col{display:flex;flex-direction:column;justify-content:flex-start;min-width:0}
   .side-pill-btn{width:100%;padding:12px 16px;border-radius:12px;background:#1b2a44;border:1.5px solid #2b3a58;color:#e2e8f0;font-weight:900;font-size:13px;cursor:pointer;font-family:inherit}
   .side-pill-btn:hover{border-color:#38bdf8}
-  #openAllBtn{background:transparent;box-shadow:none;color:#93c5fd;border:1.5px solid #2b3a58;padding:8px 20px;font-size:12px}
-  #openAllBtn:hover{border-color:#38bdf8}
+  #openAllBtn,#openMultipleBtn{background:transparent;box-shadow:none;color:#93c5fd;border:1.5px solid #2b3a58;padding:8px 20px;font-size:12px}
+  #openAllBtn:hover,#openMultipleBtn:hover{border-color:#38bdf8}
   .pack-left-lab{font-size:11px;font-weight:900;letter-spacing:2.4px;color:#8b98b5;margin:0 0 10px}
   .big-num{display:flex;align-items:baseline;gap:7px}
   .big-num .num{font-size:44px;font-weight:900;line-height:1}
@@ -1014,6 +1014,7 @@
         <div style="margin-top:18px;display:flex;flex-direction:column;align-items:center;gap:8px">
           <button class="packs-open-btn" id="openPackBtn">Open pack</button>
           <button class="btn-openall" id="openAllBtn" style="display:none">Open all free packs (<span id="openAllCount">0</span>)</button>
+          <button class="btn-openall" id="openMultipleBtn" type="button">Open multiple packs</button>
         </div>
         <div class="tear-hint" id="tearHint">Tear along the dotted line at the top to open the pack</div>
         <div class="small" id="packMsg" style="margin-top:9px"></div>
@@ -2077,7 +2078,7 @@ const DISCORD_CLIENT_ID = "1579479276078497886";
 const TEMP_DISABLE_LOGIN_GATE = true;
 /* Game version — bump this AND version.txt on every deploy so open games notice the update,
    show the top banner, refresh, and update automatically. */
-const GAME_VERSION = "1.95.0";
+const GAME_VERSION = "1.96.0";
 let updateCheckStarted=false, updateReloading=false;
 async function checkForGameUpdate(){
   if(updateReloading) return null;
@@ -2927,9 +2928,10 @@ function renderPackState(){
     if(ob) ob.disabled=false;
     $("tearHint").textContent = "Tear along the dotted line at the top to open the pack";
     if(free>0) $("packMsg").textContent = free+" free pack"+(free!==1?"s":"")+" from quests/badges ready — tearing opens 1 free pack (no orbs)";
-    else $("packMsg").textContent = "Tearing opens 1 pack for 350 orbs — click your orbs (top right) to open several at once";
+    else $("packMsg").textContent = "Tearing opens 1 pack for 350 orbs — use Open multiple packs below to choose how many to open at once";
   }
   if(ob) ob.style.display = pack.style.display==="none" ? "none" : "";
+  const omb=$("openMultipleBtn"); if(omb) omb.style.display = pack.style.display==="none" ? "none" : "";
   if(ob) ob.innerHTML = free>0 ? "Open pack (free)" : 'Open pack · 350 orbs <span class="orb-cluster sm" aria-hidden="true"><span class="orb-dot"></span><span class="orb-dot"></span><span class="orb-dot"></span></span>';
   updateOpenAllBtn();
 }
@@ -2940,6 +2942,7 @@ function updateOpenAllBtn(){
   $("openAllCount").textContent=totalPacks();
 }
 $("openAllBtn").addEventListener("click", ()=>showPackPopup(true));
+$("openMultipleBtn").addEventListener("click", openOrbModal);
 $("openPackBtn").addEventListener("click", ()=>{
   if(tearInProgress) return;
   if((state.bonusPacks||0)>0){ showPackPopup(false); return; }
@@ -3095,6 +3098,7 @@ function tearOpenPack(openAll, packElOverride){
   tearInProgress=true;
   $("openPackBtn").style.display="none";
   $("openAllBtn").style.display="none";
+  const omb2=$("openMultipleBtn"); if(omb2) omb2.style.display="none";
   const pack=packElOverride || $("foilPack");
   pack.classList.add("shake");
   setTimeout(()=>{ pack.classList.remove("shake"); pack.classList.add("torn"); },380);
@@ -5799,7 +5803,7 @@ function renderOrders(){
   if(incBox){
     if(m.incoming){
       const inc=m.incoming, card=CARD_BY_ID[inc.cardId];
-      incBox.innerHTML='<div class="market-row"><div class="sp"><b style="color:#fff">'+esc(card?card.name:"Card")+'</b><div class="small">Profit gained if you accept: <b style="color:#5eead4">+'+fmtOrbs(inc.profit||0)+' orbs</b></div></div><button type="button" class="btn-openall" data-show-order-offer="1">Show offer</button></div>';
+      incBox.innerHTML='<div class="market-row"><div class="sp"><b style="color:#fff">'+esc(card?card.name:"Card")+'</b><div class="small">@'+esc(inc.buyerName||"A player")+' wants to buy this card — profit gained if you accept: <b style="color:#5eead4">+'+fmtOrbs(inc.profit||0)+' orbs</b></div></div><button type="button" class="btn-openall" data-show-order-offer="1">Show offer</button></div>';
     } else incBox.innerHTML='<div class="small">No order offers right now. If another player orders a duplicate card you own, you will get a 35-second popup here.</div>';
   }
 }
@@ -5926,7 +5930,7 @@ function showOrderOffer(scrollPop){
   if(!inc || !pop){ if(pop) pop.classList.remove("show"); return; }
   const card=CARD_BY_ID[inc.cardId];
   if(card){
-    $("orderOfferBody").innerHTML='<div style="font-size:15px;color:#e2e8f0;line-height:1.6">It will take your <b style="color:#fff">'+esc(card.name)+'</b>'+(variantList(inc.variant||null).length?(' ('+esc(variantLabel(inc.variant||null))+')'):'')+' — profit gained: <b style="color:#5eead4">+'+fmtOrbs(inc.profit||0)+' orbs</b></div>';
+    $("orderOfferBody").innerHTML='<div style="font-size:15px;color:#e2e8f0;line-height:1.6"><b style="color:#fff">@'+esc(inc.buyerName||"A player")+'</b> wants to buy your <b style="color:#fff">'+esc(card.name)+'</b>'+(variantList(inc.variant||null).length?(' ('+esc(variantLabel(inc.variant||null))+')'):'')+' — profit gained: <b style="color:#5eead4">+'+fmtOrbs(inc.profit||0)+' orbs</b></div>';
   }
   pop.classList.add("show");
   updateOrderOfferCountdown();
@@ -5957,7 +5961,7 @@ function acceptIncomingOffer(){
   bumpQuestStats(s=>{ s.sold++; });
   save(); playSound("sell");
   closeIncomingOffer("accepted");
-  toast("Order filled! You received "+fmtOrbs(inc.price)+" orbs for "+(card?card.name:"your card")+".", 4500);
+  toast("Order filled by @"+(inc.buyerName||"a player")+"! You received "+fmtOrbs(inc.price)+" orbs for "+(card?card.name:"your card")+".", 4500);
   renderHUD(); renderCollection(); renderTop10(); renderRecentPulls();
 }
 function rejectIncomingOffer(){ closeIncomingOffer("rejected"); }
@@ -5974,9 +5978,13 @@ function spawnIncomingOffer(force){
   const g=groups[Math.floor(Math.random()*groups.length)], card=g.card;
   const copies=g.allCopies.slice().sort((a,b)=>effectivePts(card,a.variant||null)-effectivePts(card,b.variant||null));
   const copy=copies[0], val=effectivePts(card, copy.variant||null);
-  const buyer=MARKET_SELLERS[Math.floor(Math.random()*MARKET_SELLERS.length)];
+  /* real logged-in players only — no bot buyers for incoming order offers */
+  let buyers=[];
+  try{ buyers=searchableKnownPlayers(); }catch(e){ buyers=[]; }
+  if(!buyers.length) return false;
+  const buyer=buyers[Math.floor(Math.random()*buyers.length)];
   const price=Math.max(1, Math.ceil(val*1.15));
-  m.incoming={id:uid(), buyerId:buyer.id, buyerName:buyer.name, cardId:card.id, copyUid:copy.uid, variant:copy.variant||null, value:val, price:price, profit:price-val, createdAt:now, expiresAt:now+35000};
+  m.incoming={id:uid(), buyerId:String(buyer.id), buyerName:discordDisplayName(buyer), cardId:card.id, copyUid:copy.uid, variant:copy.variant||null, value:val, price:price, profit:price-val, createdAt:now, expiresAt:now+35000};
   save();
   showOrderOffer(false);
   return true;
