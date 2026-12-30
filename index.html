@@ -65,7 +65,7 @@
   .rarity-chip .dot{width:7px;height:7px;border-radius:50%}
   .rarity-chip b{font-variant-numeric:tabular-nums}
   /* ---------- PACK AREA ---------- */
-  .pack-zone{display:grid;grid-template-columns:270px minmax(0,1fr) 270px;gap:8px;margin-top:6px;align-items:start;background:linear-gradient(180deg,rgba(148,163,184,.11),rgba(100,116,139,.07));border:1.5px solid rgba(148,163,184,.20);border-radius:22px;padding:28px 22px 30px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 14px 34px rgba(0,0,0,.25)}
+  .pack-zone{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:8px;margin-top:6px;align-items:start;background:linear-gradient(180deg,rgba(148,163,184,.11),rgba(100,116,139,.07));border:1.5px solid rgba(148,163,184,.20);border-radius:22px;padding:28px 22px 30px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 14px 34px rgba(0,0,0,.25)}
   @media(max-width:1000px){.pack-zone{grid-template-columns:1fr}.side-col{margin-top:0 !important}}
   .side-col{display:flex;flex-direction:column;justify-content:flex-start;min-width:0}
   .side-pill-btn{width:100%;padding:12px 16px;border-radius:12px;background:#1b2a44;border:1.5px solid #2b3a58;color:#e2e8f0;font-weight:900;font-size:13px;cursor:pointer;font-family:inherit}
@@ -78,11 +78,6 @@
   .big-num .of{color:#7d8aa5;font-weight:800;font-size:15px}
   .pack-blurb{font-size:13px;color:#8492ad;line-height:1.6;margin-top:12px;max-width:230px}
   .pack-left-stats{font-size:12.5px;color:#8492ad;line-height:1.9;margin-top:14px}
-  .circle-timer{position:relative;width:148px;height:148px;margin:0 auto}
-  .circle-timer svg{transform:rotate(-90deg)}
-  .circle-timer .ct-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-  .circle-timer .ct-lab{font-size:9px;font-weight:900;letter-spacing:2.2px;color:#8b98b5}
-  .circle-timer .ct-time{font-size:27px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.15}
   .invite-mini-card{border:1.5px solid #2b6cb0;border-radius:14px;padding:14px 16px;margin-top:18px;background:#0a1f3bcc;text-align:center}
   .invite-mini-card .im-title{font-weight:900;font-size:13.5px;line-height:1.4}
   .code-row{display:flex;align-items:center;gap:4px;margin-top:12px;background:#0a1428;border:1.5px solid #263048;border-radius:999px;padding:4px 6px 4px 16px}
@@ -946,24 +941,6 @@
   <h1>Pull your favourite<br><span class="grad">GD creators</span></h1>
 
   <div class="pack-zone">
-    <!-- LEFT: packs available -->
-    <div class="side-col" style="margin-top:86px">
-      <div class="pack-left-lab">ORBS</div>
-      <div class="big-num"><span class="num" id="orbText">2,000</span><span class="of">orbs</span><span class="small" id="bonusLine" style="margin-left:auto;font-weight:900;color:#5eead4"></span></div>
-      <div class="small" id="orbInfoLine" style="margin-top:8px;line-height:1.6">Packs cost <b style="color:#7dd3fc">350 orbs</b>. You earn 1 orb every 1.8 seconds (online cap 250,000 · offline gains cap at 4,000).</div>
-      <div class="orb-buy-row">
-        <span class="small" style="font-weight:900;color:#8b98b5">BUY &amp; OPEN</span>
-        <button class="orb-qty-btn" id="packBuyMinus" type="button" title="One fewer pack">−</button>
-        <input class="orb-qty-input" id="packBuyAmount" type="number" min="1" value="1" aria-label="Number of packs to buy">
-        <button class="orb-qty-btn" id="packBuyPlus" type="button" title="One more pack">+</button>
-        <button class="orb-qty-btn" id="packBuyMax" type="button" style="width:auto;padding:0 11px;font-size:12px" title="As many packs as your orbs allow">Max</button>
-      </div>
-      <button class="side-pill-btn" id="buyPacksBtn" type="button" style="margin-top:10px">Open packs</button>
-      <div class="small" id="packBuyCost" style="margin-top:8px;font-weight:800;color:#7dd3fc">1 pack · 350 orbs</div>
-      <div id="oddsList" style="display:none"></div>
-      <span id="bonusCount" style="display:none">0</span>
-    </div>
-
     <!-- CENTER: the pack -->
     <section class="pack-stage">
       <div id="packArea">
@@ -1020,20 +997,8 @@
       </div>
     </div>
 
-    <!-- RIGHT: circle timer + invite (like the reference) -->
+    <!-- RIGHT: quests / invite / code -->
     <div class="side-col">
-      <div class="circle-timer">
-        <svg width="148" height="148" viewBox="0 0 148 148">
-          <circle cx="74" cy="74" r="66" fill="none" stroke="#1e293b" stroke-width="7"/>
-          <circle id="restockArc" cx="74" cy="74" r="66" fill="none" stroke="#67e8f9" stroke-width="7" stroke-linecap="round" stroke-dasharray="414.7" stroke-dashoffset="0"/>
-        </svg>
-        <div class="ct-center">
-          <span class="ct-lab" id="timerLabel">NEXT ORB</span>
-          <span class="ct-time timer" id="restockTimer">1.8s</span>
-        </div>
-      </div>
-      <div class="small" id="restockText" style="display:none">You earn 1 orb every 1.8 seconds.</div>
-
       <div style="display:flex;flex-direction:column;gap:10px;margin-top:18px">
         <button class="side-pill-btn" id="sideQuestsBtn" type="button">Quests</button>
         <button class="side-pill-btn" id="copyInviteBtn" type="button" title="Copy invite link">Invite friends</button>
@@ -2051,7 +2016,7 @@ const DISCORD_CLIENT_ID = "1579479276078497886";
 const TEMP_DISABLE_LOGIN_GATE = true;
 /* Game version — bump this AND version.txt on every deploy so open games notice the update,
    show the top banner, refresh, and update automatically. */
-const GAME_VERSION = "1.89.0";
+const GAME_VERSION = "1.90.0";
 let updateCheckStarted=false, updateReloading=false;
 async function checkForGameUpdate(){
   if(updateReloading) return null;
@@ -2839,13 +2804,9 @@ function renderOrbUI(){
   normalizeOrbState(state);
   const orbs = state.orbs||0, free = state.bonusPacks||0;
   const oc=$("orbCount"); if(oc) oc.textContent = fmtOrbs(orbs);
-  const ot=$("orbText"); if(ot) ot.textContent = fmtOrbs(orbs);
-  const bc=$("bonusCount"); if(bc) bc.textContent = free;
-  const bl=$("bonusLine"); if(bl) bl.textContent = free>0 ? ("+"+free+" free pack"+(free!==1?"s":"")) : "";
   const mb=$("marketOrbBalance"); if(mb) mb.textContent = fmtOrbs(orbs);
   const mob=$("orbModalBalance"); if(mob) mob.textContent = fmtOrbs(orbs);
   const ddSub=$("profileDropSub"); if(ddSub) ddSub.textContent = fmtOrbs(orbs)+" orbs · "+free+" free pack"+(free!==1?"s":"");
-  if(typeof syncPackBuyUI==="function") syncPackBuyUI();
   if(typeof syncOrbBuyUI==="function") syncOrbBuyUI();
   if(typeof renderPackState==="function") renderPackState();
 }
@@ -2860,20 +2821,7 @@ function renderHUD(){
   updateOpenAllBtn();
 }
 function tickRestockQuiet(){ /* timer loop handles orb accrual; this only avoids recursion */ }
-function updateTimerUI(){
-  /* circle timer now counts down to the next orb (1 every 1.8s) */
-  const now=Date.now();
-  normalizeOrbState(state);
-  const elapsed = Math.max(0, now-(state.orbLastTickAt||now));
-  const intoCycle = elapsed % ORB_PER_MS;
-  const remaining = ORB_PER_MS - intoCycle;
-  const arc=$("restockArc");
-  const CIRC=414.7;
-  const lab=$("timerLabel"); if(lab) lab.textContent = "NEXT ORB";
-  const tEl=$("restockTimer"); if(tEl) tEl.textContent = (Math.ceil(remaining)/1000).toFixed(1).replace(/\.0$/,"")+"s";
-  if(arc) arc.style.strokeDashoffset = String(CIRC*(1-(intoCycle/ORB_PER_MS)));
-  const rt=$("restockText"); if(rt && rt.style.display!=="none") rt.textContent = "You earn 1 orb every 1.8 seconds (cap 250,000).";
-}
+function updateTimerUI(){ /* the next-orb countdown was removed from the home page */ }
 setInterval(()=>{ tickRestock(); updateTimerUI(); ensureWeek(); updateQuestTimer(); }, 500);
 
 /* ================= PACK OPENING ================= */
@@ -2891,13 +2839,13 @@ function renderPackState(){
     pack.classList.add("empty");
     if(ob) ob.disabled=true;
     $("tearHint").textContent = "Out of orbs — earn 1 every 1.8s, or sell cards for orbs";
-    $("packMsg").textContent = "A pack costs 350 orbs · you have "+fmtOrbs(state.orbs)+" · next orb in "+(($("restockTimer")||{}).textContent||"—");
+    $("packMsg").textContent = "A pack costs 350 orbs · you have "+fmtOrbs(state.orbs)+" · you earn 1 orb every 1.8 seconds";
   } else {
     pack.classList.remove("empty");
     if(ob) ob.disabled=false;
     $("tearHint").textContent = "Tear along the dotted line at the top to open the pack";
     if(free>0) $("packMsg").textContent = free+" free pack"+(free!==1?"s":"")+" from quests/badges ready — tearing opens 1 free pack (no orbs)";
-    else $("packMsg").textContent = "Tearing opens 1 pack for 350 orbs — or pick an amount on the left to open several at once";
+    else $("packMsg").textContent = "Tearing opens 1 pack for 350 orbs — click your orbs (top right) to open several at once";
   }
   if(ob) ob.style.display = pack.style.display==="none" ? "none" : "";
   if(ob) ob.textContent = free>0 ? "Open pack (free)" : "Open pack · 350 orbs";
@@ -2924,12 +2872,6 @@ function clampPackBuyInput(inputEl){
   if(isNaN(n)||n<1) n=1;
   return {n:n, afford:afford};
 }
-function syncPackBuyUI(){
-  const input=$("packBuyAmount"), cost=$("packBuyCost"), btn=$("buyPacksBtn"); if(!input) return;
-  const {n, afford}=clampPackBuyInput(input);
-  if(cost) cost.textContent = n+" pack"+(n!==1?"s":"")+" · "+fmtOrbs(n*PACK_ORB_COST)+" orbs"+(n>afford?(" — you only have "+fmtOrbs(state.orbs||0)):"");
-  if(btn) btn.textContent = "Open "+n+" pack"+(n!==1?"s":"")+" · "+fmtOrbs(n*PACK_ORB_COST)+" orbs";
-}
 function syncOrbBuyUI(){
   const input=$("orbBuyAmount"); if(!input) return;
   const {n, afford}=clampPackBuyInput(input);
@@ -2942,7 +2884,7 @@ function setPackBuyInput(inputEl, n){
   if(!inputEl) return;
   n=Math.max(1, Math.floor(Number(n)||1));
   inputEl.value=n;
-  if(inputEl.id==="packBuyAmount") syncPackBuyUI(); else syncOrbBuyUI();
+  syncOrbBuyUI();
 }
 function wirePackBuyControls(minusId, plusId, maxId, inputId){
   const inp=$(inputId); if(!inp) return;
@@ -2950,9 +2892,8 @@ function wirePackBuyControls(minusId, plusId, maxId, inputId){
   if(minus) minus.addEventListener("click", ()=>setPackBuyInput(inp, (parseInt(inp.value||"1",10)||1)-1));
   if(plus) plus.addEventListener("click", ()=>setPackBuyInput(inp, (parseInt(inp.value||"1",10)||1)+1));
   if(maxB) maxB.addEventListener("click", ()=>setPackBuyInput(inp, Math.max(1, packsAffordable())));
-  inp.addEventListener("input", ()=>{ if(inputId==="packBuyAmount") syncPackBuyUI(); else syncOrbBuyUI(); });
+  inp.addEventListener("input", syncOrbBuyUI);
 }
-wirePackBuyControls("packBuyMinus","packBuyPlus","packBuyMax","packBuyAmount");
 wirePackBuyControls("orbBuyMinus","orbBuyPlus","orbBuyMax","orbBuyAmount");
 function startOrbPurchase(n, includeFree){
   n=Math.max(1, Math.floor(Number(n)||1));
@@ -2968,10 +2909,6 @@ function startOrbPurchase(n, includeFree){
   showPackPopup(false, n, free);
   return true;
 }
-$("buyPacksBtn").addEventListener("click", ()=>{
-  const inp=$("packBuyAmount");
-  startOrbPurchase(parseInt((inp&&inp.value)||"1",10)||1, false);
-});
 function openOrbModal(){
   normalizeOrbState(state);
   const inp=$("orbBuyAmount");
@@ -3477,7 +3414,8 @@ function renderTop10(){
 
 /* ================= ODDS LIST ================= */
 function renderOdds(){
-  $("oddsList").innerHTML = Object.keys(RARITY_INFO).map(r=>{
+  const el=$("oddsList"); if(!el) return;
+  el.innerHTML = Object.keys(RARITY_INFO).map(r=>{
     const info=RARITY_INFO[r];
     return '<div class="odds-row"><span><span class="dot" style="background:'+info.color+'"></span><b>'+r+'</b> <span class="small">('+CARDS.filter(c=>c.rarity===r).length+')</span></span><b>'+info.chance+'%</b></div>';
   }).join("");
