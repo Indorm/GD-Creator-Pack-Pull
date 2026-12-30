@@ -320,6 +320,17 @@
   .cards-view-btn{background:#2a3348;border:1.5px solid #3b4a68;color:#fff;border-radius:9px;padding:7px 13px;font-weight:900;cursor:pointer;font-family:inherit}
   .cards-view-btn:hover{border-color:#38bdf8}
   /* ---- Profile page ---- */
+  .profile-menu-wrap{position:relative;display:inline-block}
+  .profile-dropdown{position:absolute;right:0;top:calc(100% + 10px);width:280px;background:#0d1526;border:1.5px solid #263048;border-radius:14px;box-shadow:0 18px 40px #000c;padding:14px 6px 8px;display:none;z-index:200}
+  .profile-dropdown.open{display:block}
+  .profile-drop-head{display:flex;align-items:center;gap:11px;padding:2px 12px 12px;border-bottom:1px solid #1c2436;margin:0 6px 8px}
+  .profile-drop-head>img{width:44px;height:44px;border-radius:10px;object-fit:cover;background:#1e293b}
+  .profile-drop-name{font-weight:900;color:#fff;font-size:15px;line-height:1.2}
+  .profile-drop-sub{color:#8492ad;font-size:12px;font-weight:700}
+  .profile-drop-gear{margin-left:auto;background:none;border:none;color:#9aa7c7;font-size:17px;cursor:pointer;padding:6px}
+  .profile-drop-gear:hover{color:#fff}
+  .profile-drop-item{display:block;width:100%;text-align:left;background:none;border:none;color:#e2e8f0;font-size:16.5px;font-weight:700;padding:11px 18px;border-radius:9px;cursor:pointer;font-family:inherit}
+  .profile-drop-item:hover{background:#ffffff0d;color:#fff}
   .profile-wrap{max-width:1120px;margin:0 auto}
   .profile-card{background:#0d1526;border:1.5px solid #1e3a5f;border-radius:14px;overflow:hidden}
   .profile-banner{position:relative;height:190px;background:linear-gradient(135deg,#1e293b,#0b1226)}
@@ -1879,7 +1890,7 @@ const DISCORD_CLIENT_ID = "1579479276078497886";
 const TEMP_DISABLE_LOGIN_GATE = true;
 /* Game version — bump this AND version.txt on every deploy so open games notice the update,
    show the top banner, refresh, and update automatically. */
-const GAME_VERSION = "1.82.0";
+const GAME_VERSION = "1.83.0";
 let updateCheckStarted=false, updateReloading=false;
 async function checkForGameUpdate(){
   if(updateReloading) return null;
@@ -3498,6 +3509,13 @@ $("pfEditSave").addEventListener("click", ()=>{
   renderDiscordArea(); renderLeaderboard(); renderProfile();
   toast("Profile saved! ✏️");
 });
+document.addEventListener("click", e=>{
+  const wrap=$("profileMenuWrap"), dd=$("profileDropdown");
+  if(wrap && dd && !wrap.contains(e.target)) dd.classList.remove("open");
+});
+document.addEventListener("keydown", e=>{
+  if(e.key==="Escape"){ const dd=$("profileDropdown"); if(dd) dd.classList.remove("open"); }
+});
 function openCollection(){
   selected.clear();
   $("leaderboardOverlay").classList.remove("open","page-mode");
@@ -4223,9 +4241,25 @@ function renderDiscordArea(){
   const u=state.discord;
   if(u && u.id){
     registerKnownPlayer(u);
-    el.innerHTML='<span class="nav-pill" style="cursor:pointer" title="View your profile"><img src="'+discordAvatarUrl(u)+'" alt="" style="width:30px;height:30px;border-radius:50%;object-fit:cover"> '+esc(discordDisplayName(u))+'</span>';
-    const profileEl=el.firstElementChild;
-    if(profileEl) profileEl.addEventListener("click", e=>{ e.preventDefault(); e.stopPropagation(); openProfile(); });
+    el.innerHTML='<div class="profile-menu-wrap" id="profileMenuWrap"><span class="nav-pill" id="headerProfileBtn" style="cursor:pointer" title="Your profile menu"><img src="'+discordAvatarUrl(u)+'" alt="" style="width:30px;height:30px;border-radius:50%;object-fit:cover"> '+esc(discordDisplayName(u))+'</span>'
+      +'<div class="profile-dropdown" id="profileDropdown">'
+      +'<div class="profile-drop-head"><img src="'+discordAvatarUrl(u)+'" alt=""><div><div class="profile-drop-name">'+esc(discordDisplayName(u))+'</div><div class="profile-drop-sub">'+totalPacks()+' packs</div></div><button type="button" class="profile-drop-gear" id="profileDropGear" title="Edit profile">⚙</button></div>'
+      +'<button type="button" class="profile-drop-item" data-drop-go="profile">Profile</button>'
+      +'<button type="button" class="profile-drop-item" data-drop-go="leaderboard">Leaderboard</button>'
+      +'<button type="button" class="profile-drop-item" data-drop-go="badges">Badges</button>'
+      +'</div></div>';
+    const profileEl=$("headerProfileBtn");
+    if(profileEl) profileEl.addEventListener("click", e=>{ e.preventDefault(); e.stopPropagation(); const dd=$("profileDropdown"); if(dd) dd.classList.toggle("open"); });
+    const gearEl=$("profileDropGear");
+    if(gearEl) gearEl.addEventListener("click", e=>{ e.preventDefault(); e.stopPropagation(); const dd=$("profileDropdown"); if(dd) dd.classList.remove("open"); openProfileEdit(); });
+    el.querySelectorAll("[data-drop-go]").forEach(btn=>btn.addEventListener("click", e=>{
+      e.preventDefault(); e.stopPropagation();
+      const dd=$("profileDropdown"); if(dd) dd.classList.remove("open");
+      const go=btn.dataset.dropGo;
+      if(go==="profile") openProfile();
+      else if(go==="leaderboard") openLeaderboard();
+      else if(go==="badges") openBadges();
+    }));
   } else {
     el.innerHTML='<button class="nav-pill discord-login" id="discordLoginBtn">Login with Discord</button>';
     $("discordLoginBtn").addEventListener("click", discordLogin);
