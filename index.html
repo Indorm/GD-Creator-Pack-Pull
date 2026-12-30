@@ -1597,7 +1597,6 @@
                 <option value="low">Lowest bid</option>
                 <option value="rarity">Rarity</option>
               </select>
-              <button type="button" class="exchange-listbtn" id="marketAuctionListBtn">List a card</button>
             </div>
             <div class="market-grid exchange-grid" id="marketAuctionGrid"></div>
           </div>
@@ -1664,26 +1663,6 @@
         </div>
       </section>
 
-      <section class="market-panel" id="marketSellPanel">
-        <h3>Sell a card</h3>
-        <input class="search-box" id="marketSellSearch" type="search" placeholder="Search your cards…" autocomplete="off">
-        <div class="market-owned-list" id="marketOwnedList"></div>
-        <div id="marketSellActions">
-          <div class="market-copy-rows" id="marketSellCopies"></div>
-          <div class="market-action-row">
-            <button class="btn-openall" id="marketQuickSellBtn" type="button">Quick sell</button>
-            <input class="market-input" id="marketListPrice" type="number" min="1" step="1" style="width:130px" aria-label="Listing price in orbs">
-            <button class="btn-openall" id="marketListBtn" type="button">List for sale</button>
-          </div>
-          <div class="market-action-row" id="marketAuctionRow">
-            <span class="small" style="font-weight:800">Auction ends</span>
-            <input class="market-input" id="marketAuctionEnd" type="datetime-local">
-            <span class="small" id="marketAuctionStart" style="font-weight:800;color:#7dd3fc"></span>
-            <button class="btn-openall" id="marketAuctionBtn" type="button">List for auction</button>
-          </div>
-          <div class="small" id="marketSellNote" style="margin-top:10px">Pick a card above, then quick sell it at its current value, list it in the Shop, or (Mythical/Apex/Exotic only) auction it. Auctions run 5 hours to 3 days and start at 102% of the card's value.</div>
-        </div>
-      </section>
     </div>
   </div>
 </div>
@@ -2162,7 +2141,7 @@ const DISCORD_CLIENT_ID = "1579479276078497886";
 const TEMP_DISABLE_LOGIN_GATE = true;
 /* Game version — bump this AND version.txt on every deploy so open games notice the update,
    show the top banner, refresh, and update automatically. */
-const GAME_VERSION = "1.102.0";
+const GAME_VERSION = "1.103.0";
 let updateCheckStarted=false, updateReloading=false;
 async function checkForGameUpdate(){
   if(updateReloading) return null;
@@ -6036,7 +6015,6 @@ function openMarket(tab){
 $("navMarket").addEventListener("click", ()=>openMarket());
 $("closeMarketBtn").addEventListener("click", closeCollection);
 document.querySelectorAll("[data-market-tab]").forEach(b=>b.addEventListener("click", ()=>{ marketTab=b.dataset.marketTab; renderMarket(); }));
-$("marketSellSearch").addEventListener("input", renderMarketSell);
 $("marketShopSearch").addEventListener("input", renderShop);
 $("marketOrderSearch").addEventListener("input", renderOrders);
 $("marketAuctionSearch").addEventListener("input", renderAuctions);
@@ -6070,29 +6048,12 @@ document.querySelectorAll("[data-shop-view]").forEach(b=>b.addEventListener("cli
   document.querySelectorAll("[data-shop-view]").forEach(x=>x.classList.toggle("active", x===b));
   renderShop();
 }));
-$("marketAuctionListBtn").addEventListener("click", ()=>{
-  const s=$("marketSellSearch");
-  if(s){ s.scrollIntoView({behavior:"smooth", block:"center"}); setTimeout(()=>{ try{ s.focus({preventScroll:true}); }catch(_){} }, 380); }
-});
 $("marketPlaceOrderBtn").addEventListener("click", placeMarketOrderFromPage);
 $("marketOrderBreakdown").addEventListener("input", e=>{
   if(!e.target.classList || !e.target.classList.contains("market-order-price")) return;
   marketOrderPriceEach=Math.floor(Number(e.target.value)||0);
   updateOrderPageTotals();
 });
-$("marketOwnedList").addEventListener("click", e=>{
-  const chip=e.target.closest("[data-sell-card]"); if(!chip) return;
-  marketSellCardId=chip.dataset.sellCard; marketSellUid=null; marketSellRenderedUid=null;
-  renderMarketSell();
-});
-$("marketSellCopies").addEventListener("change", e=>{
-  if(e.target.name!=="marketSellCopy") return;
-  marketSellUid=e.target.value; marketSellRenderedUid=null;
-  renderMarketSell();
-});
-$("marketQuickSellBtn").addEventListener("click", quickSellSelectedCopy);
-$("marketListBtn").addEventListener("click", listSelectedForSale);
-$("marketAuctionBtn").addEventListener("click", listSelectedForAuction);
 function marketGridClickDelegation(containerEl){
   if(!containerEl) return;
   containerEl.addEventListener("click", e=>{
