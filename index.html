@@ -1874,7 +1874,7 @@ const DISCORD_CLIENT_ID = "1579479276078497886";
 const TEMP_DISABLE_LOGIN_GATE = true;
 /* Game version — bump this AND version.txt on every deploy so open games notice the update,
    show the top banner, refresh, and update automatically. */
-const GAME_VERSION = "1.73.0";
+const GAME_VERSION = "1.74.0";
 let updateCheckStarted=false, updateReloading=false;
 async function checkForGameUpdate(){
   if(updateReloading) return null;
@@ -2477,10 +2477,16 @@ function artMediaHTML(card, extraBadge="", variant=null){
     '<circle cx="66" cy="28" r="3.4" fill="#fbbf24"/><circle cx="66" cy="28" r="1.4" fill="#92400e"/>'+
     '</svg></span>' : "";
   const sigHash=[...card.id].reduce((a,ch)=>(((a*31)+ch.charCodeAt(0))>>>0),7);
+  const sigStyle=sigHash%4;
+  const sigUnderline = sigStyle===0
+    ? '<path d="M14 36 C50 43, 110 43, 146 30" stroke="#f59e0b" stroke-width="3" fill="none" stroke-linecap="round"/>'
+    : sigStyle===2 ? '<path d="M22 35 C55 40, 95 40, 122 32" stroke="#f59e0b" stroke-width="3" fill="none" stroke-linecap="round"/>'
+    : sigStyle===3 ? '<path d="M14 36 C50 43, 110 43, 142 31" stroke="#f59e0b" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M140 31 C150 24, 156 32, 149 37 C144 40, 139 36, 142 31" stroke="#f59e0b" stroke-width="2.4" fill="none" stroke-linecap="round"/>'
+    : "";
   const sig = variantList(variant).includes("Signed") ?
     '<span class="signature-overlay" aria-hidden="true" style="transform:rotate('+(-10+(sigHash%13))+'deg)"><svg viewBox="0 0 160 46" xmlns="http://www.w3.org/2000/svg">'
     +'<text x="80" y="29" text-anchor="middle" textLength="148" lengthAdjust="spacingAndGlyphs" font-size="24" fill="#fbbf24" stroke="#000000a6" stroke-width="0.7" paint-order="stroke" style="font-family:\'Segoe Script\',\'Brush Script MT\',\'Palatino Linotype\',cursive;font-style:italic">'+esc(card.name)+'</text>'
-    +'<path d="M14 36 C50 43, 110 43, 146 30" stroke="#f59e0b" stroke-width="3" fill="none" stroke-linecap="round"/>'
+    +sigUnderline+
     +'<circle cx="146" cy="30" r="2" fill="#fde68a"/>'
     +'</svg></span>' : "";
   return '<div class="art-media'+(extraBadge?" has-badge":"")+'">'+
