@@ -418,6 +418,9 @@
   .v-signed{box-shadow:0 0 16px #f59e0b66}
   .signature-overlay{position:absolute;right:10px;bottom:8px;width:54%;z-index:5;pointer-events:none;filter:drop-shadow(0 2px 3px #000a);transform:rotate(-6deg)}
   .signature-overlay svg{display:block;width:100%;height:auto}
+  .signature-row{display:flex;align-items:center;gap:7px}
+  .signature-overlay .signature-pfp{position:static;width:30px;height:30px;border-radius:50%;object-fit:cover;border:2px solid #fbbf24;box-shadow:0 2px 5px #000a;flex:none;background:#1e293b}
+  .signature-row svg{flex:1;min-width:0;width:auto}
   .version-bubbles{margin-top:4px}
   .version-bubble{display:inline-block;border:1px solid #ffffff55;border-radius:999px;padding:3px 10px;font-size:10.5px;font-weight:900;letter-spacing:.3px;color:#fff;text-shadow:0 1px 2px #000c;box-shadow:0 1px 4px #0006}
   .art-foot .art-variant-below{margin:4px 0 0}
@@ -1874,7 +1877,7 @@ const DISCORD_CLIENT_ID = "1579479276078497886";
 const TEMP_DISABLE_LOGIN_GATE = true;
 /* Game version — bump this AND version.txt on every deploy so open games notice the update,
    show the top banner, refresh, and update automatically. */
-const GAME_VERSION = "1.71.0";
+const GAME_VERSION = "1.72.0";
 let updateCheckStarted=false, updateReloading=false;
 async function checkForGameUpdate(){
   if(updateReloading) return null;
@@ -2477,12 +2480,13 @@ function artMediaHTML(card, extraBadge="", variant=null){
     '<circle cx="66" cy="28" r="3.4" fill="#fbbf24"/><circle cx="66" cy="28" r="1.4" fill="#92400e"/>'+
     '</svg></span>' : "";
   const sigHash=[...card.id].reduce((a,ch)=>(((a*31)+ch.charCodeAt(0))>>>0),7);
+  const sigPfp = deadAvatars.has(card.avatar) ? "" : '<img class="signature-pfp" src="'+esc(card.avatar)+'" alt="">';
   const sig = variantList(variant).includes("Signed") ?
-    '<span class="signature-overlay" aria-hidden="true" style="transform:rotate('+(-10+(sigHash%13))+'deg)"><svg viewBox="0 0 160 46" xmlns="http://www.w3.org/2000/svg">'
+    '<span class="signature-overlay" aria-hidden="true" style="transform:rotate('+(-10+(sigHash%13))+'deg)"><span class="signature-row">'+sigPfp+'<svg viewBox="0 0 160 46" xmlns="http://www.w3.org/2000/svg">'
     +'<text x="80" y="29" text-anchor="middle" textLength="136" lengthAdjust="spacingAndGlyphs" font-size="20" fill="#fbbf24" style="font-family:\'Segoe Script\',\'Brush Script MT\',\'Palatino Linotype\',cursive;font-style:italic">'+esc(card.name)+'</text>'
     +'<path d="M14 36 C50 43, 110 43, 146 30" stroke="#f59e0b" stroke-width="2.2" fill="none" stroke-linecap="round"/>'
     +'<circle cx="146" cy="30" r="2" fill="#fde68a"/>'
-    +'</svg></span>' : "";
+    +'</svg></span></span>' : "";
   return '<div class="art-media'+(extraBadge?" has-badge":"")+'">'+
     '<div class="art-initials" style="background:linear-gradient(150deg,'+card.color+'66,#0b1226)">'+esc(card.initials)+'</div>'+
     imgTag+hat+sig+
