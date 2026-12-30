@@ -405,8 +405,7 @@
   .art-media.has-badge .art-variant{top:40px}
   .vtag-holo{background:linear-gradient(90deg,#f87171,#fbbf24,#4ade80,#60a5fa,#c084fc);color:#fff;text-shadow:0 1px 3px #000a;border:1px solid #ffffffcc}
   .vtag-jolly{background:#7f1d1de6;color:#fecaca;border:1px solid #ef4444}
-  .vtag-prismatic{background:linear-gradient(135deg,#7c3aed,#db2777 55%,#06b6d4);background-size:200% 200%;animation:prismTagSlide 3.5s ease-in-out infinite alternate;color:#fff;text-shadow:0 1px 3px #000a;border:1px solid #f0abfc}
-  @keyframes prismTagSlide{from{background-position:0% 0}to{background-position:100% 100%}}
+  .vtag-prismatic{background:linear-gradient(90deg,#ef4444,#f97316,#facc15,#22c55e,#38bdf8,#a855f7);color:#fff;text-shadow:0 1px 3px #000a;border:1px solid #ffffffcc}
   .vtag-1st-edition{background:linear-gradient(180deg,#fbbf24,#b45309);color:#fff;text-shadow:0 1px 2px #000a;border:1px solid #fde68a;font-family:"Palatino Linotype","Book Antiqua",Georgia,"Times New Roman",serif;font-style:italic;letter-spacing:.6px;font-size:10px}
   .v-1st-edition .art-pts .rate{font-family:"Palatino Linotype","Book Antiqua",Georgia,"Times New Roman",serif;font-style:italic}
   .vtag-signed{background:linear-gradient(180deg,#fde68a,#f59e0b);color:#451a03;border:1px solid #fef3c7;font-family:"Segoe Script","Brush Script MT","Palatino Linotype",cursive;font-size:11px;letter-spacing:.3px}
@@ -422,7 +421,7 @@
   .version-bubbles{margin-top:4px}
   .version-bubble{display:inline-block;border:1px solid #ffffff55;border-radius:999px;padding:3px 10px;font-size:10.5px;font-weight:900;letter-spacing:.3px;color:#fff;text-shadow:0 1px 2px #000c;box-shadow:0 1px 4px #0006}
   .art-foot .art-variant-below{margin:4px 0 0}
-  .v-prismatic{box-shadow:0 0 22px #e879f980,0 0 44px #38bdf840}
+  .v-prismatic{box-shadow:0 0 20px #22d3ee99}
   .v-1st-edition{box-shadow:0 0 20px #f59e0b99}
   .v-1st-edition .art-media{border-color:#f59e0b}
   .art-card.v-1st-edition,.face-front.v-1st-edition,.detail-face.v-1st-edition{border-color:#f59e0b}
@@ -437,11 +436,7 @@
      your cursor over the card and moves with the card as you spin it in detail view. */
   .v-holo .art-media::before,.art-card.v-holo::before,.flip-card.v-holo .face-front::before,.detail-face.v-holo::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:linear-gradient(115deg,#ef444452,#f9731652,#facc1552,#22c55e52,#3b82f652,#a855f752);mix-blend-mode:screen;animation:holoHue 4s linear infinite}
   /* Prismatic: sliding rainbow bands + twinkling sparkles (distinct from Holo's wash + cursor shine) */
-  .v-prismatic .art-media::before,.art-card.v-prismatic::before,.flip-card.v-prismatic .face-front::before,.detail-face.v-prismatic::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:repeating-linear-gradient(135deg,#ef44447d 0 22px,#f973167d 22px 44px,#facc157d 44px 66px,#22c55e7d 66px 88px,#38bdf87d 88px 110px,#a855f77d 110px 132px),repeating-linear-gradient(45deg,transparent 0 40px,#ffffff24 40px 46px,transparent 46px 84px);mix-blend-mode:screen;animation:prismSlide 5s linear infinite}
-  @keyframes prismSlide{0%{background-position:0 0;filter:hue-rotate(0deg)}100%{background-position:93px 93px;filter:hue-rotate(360deg)}}
-  .v-prismatic .art-media::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0 L14.5 9.5 L24 12 L14.5 14.5 L12 24 L9.5 14.5 L0 12 L9.5 9.5 Z' fill='%23ffffff'/%3E%3C/svg%3E") 18% 26%/18px 18px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0 L14.5 9.5 L24 12 L14.5 14.5 L12 24 L9.5 14.5 L0 12 L9.5 9.5 Z' fill='%23ffffff'/%3E%3C/svg%3E") 74% 62%/13px 13px no-repeat,radial-gradient(circle at 16% 24%,#ffffffd9 0 2px,transparent 3.4px),radial-gradient(circle at 68% 18%,#ffffffb3 0 1.6px,transparent 3px),radial-gradient(circle at 84% 52%,#ffffffcc 0 2px,transparent 3.4px),radial-gradient(circle at 34% 66%,#ffffff99 0 1.5px,transparent 2.8px),radial-gradient(circle at 58% 84%,#ffffffb3 0 1.8px,transparent 3px);animation:prismTwinkle 1.8s ease-in-out infinite alternate}
-  .art-card.v-prismatic,.flip-card.v-prismatic .face-front,.detail-face.v-prismatic{border:7px solid transparent;background:linear-gradient(#101010,#101010) padding-box,linear-gradient(135deg,#a855f7,#ec4899,#facc15,#22c55e,#38bdf8,#a855f7) border-box}
-  @keyframes prismTwinkle{from{opacity:.35}to{opacity:1}}
+  .v-prismatic .art-media::before,.art-card.v-prismatic::before,.flip-card.v-prismatic .face-front::before,.detail-face.v-prismatic::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:linear-gradient(115deg,#ef444473,#f9731673,#facc1573,#22c55e73,#38bdf873,#a855f773);mix-blend-mode:screen;animation:holoHue 2.5s linear infinite}
   /* cursor shine only outside the detail page (not on .detail-face) */
   .v-1st-edition .art-media::before,.art-card.v-1st-edition::before,.flip-card.v-1st-edition .face-front::before,.detail-face.v-1st-edition::before,.v-signed .art-media::before,.art-card.v-signed::before,.flip-card.v-signed .face-front::before,.detail-face.v-signed::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:linear-gradient(115deg,#f59e0b26,#fde68a26,#b4530926);mix-blend-mode:screen}
   .art-card.v-holo::after,.flip-card.v-holo .face-front::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),#ffffff42,transparent 46%)}
@@ -526,7 +521,7 @@
   .fcheck .fx-holo{background:linear-gradient(90deg,#ef4444,#f97316,#facc15,#22c55e,#38bdf8,#a855f7);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:900}
   .fcheck .fx-jolly{background:linear-gradient(90deg,#fca5a5,#ef4444);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:900}
   .fcheck .fx-signed{background:linear-gradient(90deg,#fde68a,#f59e0b,#b45309);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:900}
-  .fcheck .fx-prismatic{background:linear-gradient(90deg,#7c3aed,#db2777,#06b6d4);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:900}
+  .fcheck .fx-prismatic{background:linear-gradient(90deg,#ef4444,#f97316,#facc15,#22c55e,#38bdf8,#a855f7);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:900}
   .fcheck .fx-first{background:linear-gradient(180deg,#fbbf24,#b45309);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:900;font-family:"Palatino Linotype","Book Antiqua",Georgia,"Times New Roman",serif;font-style:italic}
   .fcheck:hover{color:#d6dce8}
   .fcheck input{appearance:none;-webkit-appearance:none;width:16px;height:16px;margin:0;cursor:pointer;border:1.5px solid #d1d5db;border-radius:4px;background:#4b5563;flex:none}
@@ -1881,7 +1876,7 @@ const DISCORD_CLIENT_ID = "1579479276078497886";
 const TEMP_DISABLE_LOGIN_GATE = true;
 /* Game version — bump this AND version.txt on every deploy so open games notice the update,
    show the top banner, refresh, and update automatically. */
-const GAME_VERSION = "1.77.0";
+const GAME_VERSION = "1.78.0";
 let updateCheckStarted=false, updateReloading=false;
 async function checkForGameUpdate(){
   if(updateReloading) return null;
