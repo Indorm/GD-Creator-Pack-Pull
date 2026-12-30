@@ -700,6 +700,24 @@
   .order-break-row b{color:#fff;font-variant-numeric:tabular-nums}
   .order-break-row.total{border-top:2px solid #263048;font-size:16px}
   .order-break-row.total b{color:#7dd3fc;font-size:19px}
+  /* Orders history table */
+  .order-history-head,.order-history-row{display:grid;grid-template-columns:minmax(0,1fr) 132px 92px 152px 118px;gap:12px;align-items:center}
+  .order-history-head{padding:2px 4px 8px;font-size:10px;font-weight:900;letter-spacing:1.6px;color:#7d8aa5;text-transform:uppercase}
+  .order-history-head .r{text-align:right}
+  .order-history-row{padding:10px 4px;border-top:1px solid #1c2436}
+  .order-history-card{display:flex;align-items:center;gap:12px;min-width:0}
+  .order-thumb{width:66px;height:42px;border-radius:6px;overflow:hidden;flex:none;border:1.5px solid #263048;background:#0b1226}
+  .order-thumb .avatar-wrap{width:100%;height:100%}
+  .order-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .order-history-name{font-weight:900;color:#fff;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .order-history-price{text-align:right;font-weight:900;color:#fff;white-space:nowrap}
+  .order-history-bought{text-align:right;color:#c7d0e4;font-weight:800;white-space:nowrap}
+  .order-status-pill{display:inline-block;background:#1b2436;color:#c7d0e4;border-radius:6px;padding:4px 10px;font-size:12px;font-weight:800;white-space:nowrap}
+  .order-status-pill.warn{background:#7f1d1d66;color:#fca5a5}
+  .order-history-action{text-align:right}
+  .order-cancel-link{background:transparent;border:none;color:#e2e8f0;font-weight:800;font-size:13.5px;cursor:pointer;font-family:inherit;padding:4px 0}
+  .order-cancel-link:hover{color:#fca5a5}
+  @media(max-width:760px){.order-history-head,.order-history-row{grid-template-columns:minmax(0,1fr) 104px 70px 124px}.order-history-action{grid-column:1/-1;text-align:right}}
   .order-offer-pop{position:fixed;right:18px;bottom:18px;z-index:450;width:min(370px,calc(100vw - 36px));background:#0d1430;border:2px solid #fbbf24;border-radius:16px;padding:16px 18px;box-shadow:0 24px 60px #000d;display:none}
   .order-offer-pop.show{display:block}
   .order-offer-title{font-size:11px;font-weight:900;letter-spacing:2.2px;color:#fbbf24;margin-bottom:8px}
@@ -1678,7 +1696,7 @@
           </div>
         </div>
         <div class="market-panel">
-          <h3>Your orders</h3>
+          <h3>Order history</h3>
           <div id="marketOrderList"></div>
         </div>
         <div class="market-panel">
@@ -2175,7 +2193,7 @@ const DISCORD_CLIENT_ID = "1579479276078497886";
 const TEMP_DISABLE_LOGIN_GATE = true;
 /* Game version — bump this AND version.txt on every deploy so open games notice the update,
    show the top banner, refresh, and update automatically. */
-const GAME_VERSION = "1.104.0";
+const GAME_VERSION = "1.105.0";
 let updateCheckStarted=false, updateReloading=false;
 async function checkForGameUpdate(){
   if(updateReloading) return null;
@@ -5745,8 +5763,8 @@ function createMarketOrder(cardId, wantedRaw, qtyRaw, priceEachRaw){
   const priceOverride=Math.floor(Number(priceEachRaw)||0);
   const price=priceOverride>=1 ? priceOverride : orderPriceFor(card, wanted);
   const total=price*qty;
-  if(m.orders.some(o=>o.cardId===card.id && sameVariantList(o.variant||null, wanted? [wanted]:null))){
-    toast("You already have an open order for that card — check Your orders below.");
+  if(m.orders.some(o=>(o.status==="open"||o.status==="awaiting") && o.cardId===card.id && sameVariantList(o.variant||null, wanted? [wanted]:null))){
+    toast("You already have an open order for that card — check Order history below.");
     marketTab="orders"; renderMarket(); return;
   }
   normalizeOrbState(state);
@@ -5754,7 +5772,7 @@ function createMarketOrder(cardId, wantedRaw, qtyRaw, priceEachRaw){
   if(wanted==="1st Edition" && state.collection.some(i=>i.cardId===card.id && variantList(i.variant).includes("1st Edition"))){
     toast("You already own the unique 1st Edition of "+card.name+"."); return;
   }
-  m.orders.push({id:uid(), buyerId:"me", buyerName:myMarketName(), cardId:card.id, variant:wanted?[wanted]:null, price:price, qty:qty, createdAt:now, expiresAt:now+5*86400000, status:"open", tried:[], attempts:0, currentTarget:null, responseAt:0, nextAttemptAt:now+800});
+  m.orders.push({id:uid(), buyerId:"me", buyerName:myMarketName(), cardId:card.id, variant:wanted?[wanted]:null, price:price, qty:qty, qtyTotal:qty, bought:0, createdAt:now, expiresAt:now+5*86400000, status:"open", tried:[], attempts:0, currentTarget:null, responseAt:0, nextAttemptAt:now+800});
   save(); marketTab="orders";
   toast("Order placed for "+qty+"× "+card.name+(wanted?(" ("+wanted+")"):"")+" — "+fmtOrbs(price)+" orbs each (up to "+fmtOrbs(total)+"), charged only when a seller accepts. Sellers are asked one at a time; the order expires in 5 days.");
   renderMarket();
@@ -5792,7 +5810,7 @@ function updateOrderPageTotals(){
   const btn=$("marketPlaceOrderBtn");
   if(btn && marketOrderMode!=="buy"){
     const selVariant=marketOrderVersion==="Standard"?null:[marketOrderVersion];
-    const already=ensureMarket().orders.some(o=>o.cardId===card.id && sameVariantList(o.variant||null, selVariant));
+    const already=ensureMarket().orders.some(o=>(o.status==="open"||o.status==="awaiting") && o.cardId===card.id && sameVariantList(o.variant||null, selVariant));
     btn.disabled=already||pe<1||(state.orbs||0)<total;
     btn.textContent=already?"Order already open for this card":(pe<1?"Enter a price each":((state.orbs||0)<total?("Need "+fmtOrbs(total)+" orbs to order"):"Place buy order"));
   }
@@ -6010,7 +6028,7 @@ function renderOrders(){
   const selTotal=orderPriceFor(selCard, selVariant);
   const selFee=Math.max(0, selTotal-selValue);
   const youOwn=state.collection.filter(i=>i.cardId===selCard.id).length;
-  const alreadyOpen=m.orders.some(o=>o.cardId===selCard.id && sameVariantList(o.variant||null, selVariant));
+  const alreadyOpen=m.orders.some(o=>(o.status==="open"||o.status==="awaiting") && o.cardId===selCard.id && sameVariantList(o.variant||null, selVariant));
   const previewEl=$("marketOrderCardPreview");
   if(previewEl) previewEl.innerHTML='<div class="order-preview-card" data-market-card="'+selCard.id+'" data-market-variant="'+esc(variantList(selVariant).join(","))+'" style="cursor:pointer" title="Click to view card">'+marketCardHTML(selCard, selVariant)+'</div><div class="small" style="text-align:center;margin-top:8px;font-weight:800">You own '+youOwn+' cop'+(youOwn===1?"y":"ies")+' of this card</div>';
   resEl.innerHTML = !q
@@ -6062,15 +6080,39 @@ function renderOrders(){
     else if((state.orbs||0)<totalDue){ placeBtn.disabled=true; placeBtn.textContent="Need "+fmtOrbs(totalDue)+" orbs to order"; }
     else { placeBtn.disabled=false; placeBtn.textContent="Place buy order"; }
   }
-  const active=m.orders.filter(o=>o.status==="open"||o.status==="awaiting");
-  listEl.innerHTML = active.length ? active.map(o=>{
-    const card=CARD_BY_ID[o.cardId]; if(!card) return "";
-    let statusText;
-    if(o.status==="awaiting" && o.currentTarget) statusText="Offer sent to @"+o.currentTarget.sellerName+" — waiting for their answer (35s window)";
-    else if(o.tried&&o.tried.length) statusText=o.tried.length+" seller"+(o.tried.length!==1?"s":"")+" asked so far — trying the next owner";
-    else statusText="Looking for a seller who owns this card…";
-    return '<div class="market-row"><div class="sp"><b style="color:#fff">'+esc(card.name)+'</b> <span style="color:'+card.color+';font-weight:900;font-size:12px">'+card.rarity.toUpperCase()+'</span><div class="small">'+esc(variantLabel(o.variant||null))+((o.qty||1)>1?(' · <b style="color:#fff">×'+o.qty+' remaining</b>'):'')+' · you pay <b style="color:#7dd3fc">'+fmtOrbs(o.price)+' orbs</b> each only if accepted</div><div class="small">'+esc(statusText)+' · expires in '+fmtDurationMs(o.expiresAt-now)+'</div></div><button type="button" class="btn-openall" data-cancel-order="'+o.id+'">Cancel order</button></div>';
-  }).join("") : '<div class="small">No open orders. Search above, or order from the Shop when a card search has no listings.</div>';
+  const isActiveOrder=o=>o.status==="open"||o.status==="awaiting";
+  const history=m.orders.slice().sort((a,b)=>{
+    const ag=isActiveOrder(a)?0:1, bg=isActiveOrder(b)?0:1;
+    if(ag!==bg) return ag-bg;
+    return ((b.completedAt||b.createdAt||0)-(a.completedAt||a.createdAt||0));
+  });
+  listEl.innerHTML = history.length
+    ? '<div class="order-history-head"><span>Card</span><span class="r">Price each</span><span class="r">Bought</span><span>Status</span><span></span></div>' + history.map(o=>{
+      const card=CARD_BY_ID[o.cardId]; if(!card) return "";
+      const qtyTotal=Math.max(1, Math.floor(Number(o.qtyTotal)||Number(o.qty)||1));
+      const bought=(o.bought!=null) ? Math.floor(Number(o.bought)||0) : Math.max(0, qtyTotal-Math.max(1,Math.floor(Number(o.qty)||1)));
+      const active=isActiveOrder(o);
+      let pill=pillClass="", pillText="", detail="";
+      if(o.status==="done"){ pillText="Done"; }
+      else if(o.status==="expired"){ pillText="Expired"; }
+      else if(o.status==="cancelled"){ pillText="Cancelled"; }
+      else if((state.orbs||0)<o.price){ pillText="Not enough orbs"; pillClass=" warn"; }
+      else { pillText="Open"; }
+      if(o.status==="awaiting" && o.currentTarget) detail="Offer sent to @"+o.currentTarget.sellerName+" — waiting for their answer (35s window)";
+      else if(active && o.tried && o.tried.length) detail=o.tried.length+" seller"+(o.tried.length!==1?"s":"")+" asked so far";
+      else if(active) detail="Expires in "+fmtDurationMs(o.expiresAt-now);
+      const action=active
+        ? '<button type="button" class="order-cancel-link" data-cancel-order="'+o.id+'">Cancel</button>'
+        : '<span class="small">'+fmtAgo(o.completedAt||o.createdAt||now)+'</span>';
+      return '<div class="order-history-row">'+
+        '<div class="order-history-card"><div class="order-thumb">'+avatarHTML(card)+'</div><div style="min-width:0"><div class="order-history-name">'+esc(card.name)+'</div><div class="exchange-sub">'+esc(variantLabel(o.variant||null))+' · <span style="color:'+card.color+';font-weight:900">'+esc(card.rarity)+'</span></div>'+(detail?('<div class="small" style="margin-top:1px">'+esc(detail)+'</div>'):'')+'</div></div>'+
+        '<div class="order-history-price">'+ORB_STACK_XS+' '+fmtOrbs(o.price)+'</div>'+
+        '<div class="order-history-bought">'+bought+' of '+qtyTotal+'</div>'+
+        '<div><span class="order-status-pill'+pillClass+'"'+(detail?' title="'+esc(detail)+'"':'')+'>'+pillText+'</span></div>'+
+        '<div class="order-history-action">'+action+'</div>'+
+      '</div>';
+    }).join("")
+    : '<div class="small">No orders yet. Place an order above, or order from the Shop when a card search has no listings.</div>';
   if(incBox){
     if(m.incoming){
       const inc=m.incoming, card=CARD_BY_ID[inc.cardId];
@@ -6330,8 +6372,9 @@ function processMarketOrders(now){
   for(let i=m.orders.length-1;i>=0;i--){
     const o=m.orders[i];
     if(!o) continue;
+    if(o.status==="done"||o.status==="expired"||o.status==="cancelled") continue;
     if((o.expiresAt||0)<=now){
-      m.orders.splice(i,1); changed=true;
+      o.status="expired"; o.completedAt=now; o.currentTarget=null; changed=true;
       const c=CARD_BY_ID[o.cardId];
       toast("Your order for "+(c?c.name:"a card")+" expired after 5 days — you were never charged.");
       continue;
@@ -6347,8 +6390,9 @@ function processMarketOrders(now){
       if(valueNow>0){ const ratio=o.price/valueNow; chance*=Math.max(0.12, Math.min(1.25, ratio/1.15)); chance=Math.max(0.05, Math.min(0.9, chance)); }
       if(rng()<chance){
         if((state.orbs||0)<o.price){
-          m.orders.splice(i,1); changed=true;
-          toast("@"+o.currentTarget.sellerName+" accepted your order for "+(card?card.name:"a card")+", but you no longer have "+fmtOrbs(o.price)+" orbs — the order was cancelled.");
+          const accSeller=o.currentTarget.sellerName;
+          o.status="cancelled"; o.completedAt=now; o.currentTarget=null; changed=true;
+          toast("@"+accSeller+" accepted your order for "+(card?card.name:"a card")+", but you no longer have "+fmtOrbs(o.price)+" orbs — the order was cancelled.");
           continue;
         }
         state.orbs=Math.max(0,(state.orbs||0)-o.price);
@@ -6357,6 +6401,7 @@ function processMarketOrders(now){
         changed=true;
         playSound("quest");
         const sellerName=o.currentTarget.sellerName;
+        o.bought=(Math.floor(Number(o.bought)||0))+1;
         const remainingQty=Math.max(1, Math.floor(Number(o.qty)||1));
         if(remainingQty>1){
           o.qty=remainingQty-1;
@@ -6365,7 +6410,7 @@ function processMarketOrders(now){
           o.currentTarget=null; o.status="open"; o.responseAt=0; o.nextAttemptAt=now+800;
           toast("@"+sellerName+" accepted — "+(card?card.name:"your card")+" is yours for "+fmtOrbs(o.price)+" orbs! "+(remainingQty-1)+" still to find.");
         } else {
-          m.orders.splice(i,1);
+          o.status="done"; o.completedAt=now; o.currentTarget=null;
           toast("@"+sellerName+" accepted your order — "+(card?card.name:"your card")+" is yours for "+fmtOrbs(o.price)+" orbs!");
         }
         renderTop10(); renderRecentPulls();
