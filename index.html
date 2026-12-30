@@ -1615,7 +1615,6 @@
       <button class="nav-pill" id="orbCloseBtn">✕ Close</button>
     </div>
     <div style="display:flex;align-items:center;gap:10px;margin-top:6px"><span class="orb-dot" aria-hidden="true" style="width:26px;height:26px"></span><span id="orbModalBalance" style="font-size:34px;font-weight:900;color:#7dd3fc">0</span><span class="small" style="font-weight:800">orbs</span></div>
-    <div class="small" style="margin-top:10px;line-height:1.65">Card packs cost <b style="color:#7dd3fc">350 orbs</b> each. You earn <b>1 orb every 1.8 seconds</b> while playing (bank cap 250,000). While you're away you only bank up to <b>4,000</b> orbs of gains. Selling cards pays out their full points value in orbs.</div>
     <div class="orb-buy-row" style="margin-top:18px">
       <span class="small" style="font-weight:900;color:#8b98b5">PACKS TO OPEN</span>
       <button class="orb-qty-btn" id="orbBuyMinus" type="button">−</button>
@@ -2078,7 +2077,7 @@ const DISCORD_CLIENT_ID = "1579479276078497886";
 const TEMP_DISABLE_LOGIN_GATE = true;
 /* Game version — bump this AND version.txt on every deploy so open games notice the update,
    show the top banner, refresh, and update automatically. */
-const GAME_VERSION = "1.96.0";
+const GAME_VERSION = "1.97.0";
 let updateCheckStarted=false, updateReloading=false;
 async function checkForGameUpdate(){
   if(updateReloading) return null;
