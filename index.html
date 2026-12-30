@@ -425,8 +425,9 @@
   .art-card.v-prismatic,.flip-card.v-prismatic .face-front,.detail-face.v-prismatic{border:7px solid transparent;background:linear-gradient(#101010,#101010) padding-box,linear-gradient(90deg,#ef4444,#f97316,#facc15,#22c55e,#38bdf8,#a855f7,#ef4444) border-box;background-size:auto,300% 100%;animation:prismBorderSlide 6s linear infinite}
   @keyframes prismBorderSlide{0%{background-position:0 0,0% 0}100%{background-position:0 0,300% 0}}
   .v-1st-edition{box-shadow:0 0 20px #f59e0b99}
-  .v-1st-edition .art-media{border-color:#f59e0b}
-  .art-card.v-1st-edition,.face-front.v-1st-edition,.detail-face.v-1st-edition{border-color:#f59e0b}
+  .v-1st-edition .art-media{border-color:#404040}
+  .art-card.v-1st-edition,.flip-card.v-1st-edition .face-front,.detail-face.v-1st-edition{border:7px solid transparent;background:linear-gradient(#101010,#101010) padding-box,linear-gradient(135deg,#000000,#525252 30%,#171717 55%,#737373 80%,#000000) border-box}
+  .v-1st-edition .art-name{font-family:Georgia,"Palatino Linotype","Times New Roman",serif;font-weight:700;letter-spacing:1.5px}
   .vtag-xmas{background:#052e16e6;color:#86efac;border:1px solid #22c55e}
   .vtag-xmas-spirit{background:linear-gradient(90deg,#166534,#991b1b);color:#fff;border:1px solid #fbbf24}
   .v-holo{box-shadow:0 0 18px #22d3ee66}
@@ -1878,7 +1879,7 @@ const DISCORD_CLIENT_ID = "1579479276078497886";
 const TEMP_DISABLE_LOGIN_GATE = true;
 /* Game version — bump this AND version.txt on every deploy so open games notice the update,
    show the top banner, refresh, and update automatically. */
-const GAME_VERSION = "1.79.0";
+const GAME_VERSION = "1.80.0";
 let updateCheckStarted=false, updateReloading=false;
 async function checkForGameUpdate(){
   if(updateReloading) return null;
