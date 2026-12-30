@@ -512,6 +512,11 @@
   .fbtn .fcount{color:#7d8aa5;font-weight:800;font-variant-numeric:tabular-nums}
   .fbtn.active .fcount{color:#c7d0e4}
   .fcheck{display:inline-flex;align-items:center;gap:7px;color:#9aa3b5;font-weight:700;font-size:13px;cursor:pointer;padding:4px 6px}
+  .fcheck .fx-holo{background:linear-gradient(90deg,#ef4444,#f97316,#facc15,#22c55e,#38bdf8,#a855f7);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:900}
+  .fcheck .fx-jolly{background:linear-gradient(90deg,#fca5a5,#ef4444);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:900}
+  .fcheck .fx-signed{background:linear-gradient(90deg,#fde68a,#f59e0b,#b45309);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:900}
+  .fcheck .fx-prismatic{background:linear-gradient(90deg,#a855f7,#38bdf8,#22c55e,#facc15,#f97316,#ef4444);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:900}
+  .fcheck .fx-first{background:linear-gradient(180deg,#fbbf24,#b45309);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:900;font-family:"Palatino Linotype","Book Antiqua",Georgia,"Times New Roman",serif;font-style:italic}
   .fcheck:hover{color:#d6dce8}
   .fcheck input{appearance:none;-webkit-appearance:none;width:16px;height:16px;margin:0;cursor:pointer;border:1.5px solid #d1d5db;border-radius:4px;background:#4b5563;flex:none}
   .fcheck input:hover{border-color:#e5e7eb}
@@ -1078,11 +1083,11 @@
       <label class="fcheck"><input type="checkbox" class="cf-rarity" value="Special"> Special <span class="fcount" data-count-for="Special">0</span></label>
       <span style="flex-basis:100%;height:0"></span>
       <span class="extra-lab">Effects:</span>
-      <label class="fcheck"><input type="checkbox" class="cf-effect" value="Holo"> <span style="color:#22d3ee;font-weight:900">Holo</span> <span class="fcount" id="holoCount">0</span></label>
-      <label class="fcheck"><input type="checkbox" class="cf-effect" value="Jolly"> <span style="color:#f87171;font-weight:900">Jolly</span> <span class="fcount" id="jollyCount">0</span></label>
-      <label class="fcheck"><input type="checkbox" class="cf-effect" value="Signed"> <span style="color:#fbbf24;font-weight:900">Signed</span> <span class="fcount" id="signedCount">0</span></label>
-      <label class="fcheck"><input type="checkbox" class="cf-effect" value="Prismatic"> <span style="color:#e879f9;font-weight:900">Prismatic</span> <span class="fcount" id="prismaticCount">0</span></label>
-      <label class="fcheck"><input type="checkbox" class="cf-effect" value="1st Edition"> <span style="color:#f59e0b;font-weight:900">1st Edition</span> <span class="fcount" id="firstEditionCount">0</span></label>
+      <label class="fcheck"><input type="checkbox" class="cf-effect" value="Holo"> <span class="fx-holo">Holo</span> <span class="fcount" id="holoCount">0</span></label>
+      <label class="fcheck"><input type="checkbox" class="cf-effect" value="Jolly"> <span class="fx-jolly">Jolly</span> <span class="fcount" id="jollyCount">0</span></label>
+      <label class="fcheck"><input type="checkbox" class="cf-effect" value="Signed"> <span class="fx-signed">Signed</span> <span class="fcount" id="signedCount">0</span></label>
+      <label class="fcheck"><input type="checkbox" class="cf-effect" value="Prismatic"> <span class="fx-prismatic">Prismatic</span> <span class="fcount" id="prismaticCount">0</span></label>
+      <label class="fcheck"><input type="checkbox" class="cf-effect" value="1st Edition"> <span class="fx-first">1st Edition</span> <span class="fcount" id="firstEditionCount">0</span></label>
       <span style="flex:1"></span>
       <input class="search-box" id="collSearch" type="search" placeholder="🔎 Search your cards…">
     </div>
@@ -1866,7 +1871,7 @@ const DISCORD_CLIENT_ID = "1579479276078497886";
 const TEMP_DISABLE_LOGIN_GATE = true;
 /* Game version — bump this AND version.txt on every deploy so open games notice the update,
    show the top banner, refresh, and update automatically. */
-const GAME_VERSION = "1.64.0";
+const GAME_VERSION = "1.65.0";
 let updateCheckStarted=false, updateReloading=false;
 async function checkForGameUpdate(){
   if(updateReloading) return null;
