@@ -405,7 +405,7 @@
   .art-media.has-badge .art-variant{top:40px}
   .vtag-holo{background:linear-gradient(90deg,#f87171,#fbbf24,#4ade80,#60a5fa,#c084fc);color:#fff;text-shadow:0 1px 3px #000a;border:1px solid #ffffffcc}
   .vtag-jolly{background:#7f1d1de6;color:#fecaca;border:1px solid #ef4444}
-  .vtag-prismatic{background:linear-gradient(90deg,#ef4444,#facc15,#22c55e,#38bdf8,#a855f7);color:#fff;text-shadow:0 1px 3px #000a;border:1px solid #ffffffcc}
+  .vtag-prismatic{background:linear-gradient(135deg,#7c3aed,#db2777 55%,#06b6d4);color:#fff;text-shadow:0 1px 3px #000a;border:1px solid #f0abfc}
   .vtag-1st-edition{background:linear-gradient(180deg,#fbbf24,#b45309);color:#fff;text-shadow:0 1px 2px #000a;border:1px solid #fde68a;font-family:"Palatino Linotype","Book Antiqua",Georgia,"Times New Roman",serif;font-style:italic;letter-spacing:.6px;font-size:10px}
   .v-1st-edition .art-pts .rate{font-family:"Palatino Linotype","Book Antiqua",Georgia,"Times New Roman",serif;font-style:italic}
   .vtag-signed{background:linear-gradient(180deg,#fde68a,#f59e0b);color:#451a03;border:1px solid #fef3c7;font-family:"Segoe Script","Brush Script MT","Palatino Linotype",cursive;font-size:11px;letter-spacing:.3px}
@@ -434,7 +434,12 @@
   .v-holo .art-media::after,.v-xmas-spirit .art-media::after{content:"";position:absolute;inset:-45%;pointer-events:none;z-index:2}
   /* Holo: the original subtle rainbow wash (hue-cycling), plus a soft shine that follows
      your cursor over the card and moves with the card as you spin it in detail view. */
-  .v-holo .art-media::before,.v-prismatic .art-media::before,.art-card.v-holo::before,.art-card.v-prismatic::before,.flip-card.v-holo .face-front::before,.flip-card.v-prismatic .face-front::before,.detail-face.v-holo::before,.detail-face.v-prismatic::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:linear-gradient(115deg,#ef444452,#f9731652,#facc1552,#22c55e52,#3b82f652,#a855f752);mix-blend-mode:screen;animation:holoHue 4s linear infinite}
+  .v-holo .art-media::before,.art-card.v-holo::before,.flip-card.v-holo .face-front::before,.detail-face.v-holo::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:linear-gradient(115deg,#ef444452,#f9731652,#facc1552,#22c55e52,#3b82f652,#a855f752);mix-blend-mode:screen;animation:holoHue 4s linear infinite}
+  /* Prismatic: sliding rainbow bands + twinkling sparkles (distinct from Holo's wash + cursor shine) */
+  .v-prismatic .art-media::before,.art-card.v-prismatic::before,.flip-card.v-prismatic .face-front::before,.detail-face.v-prismatic::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:repeating-linear-gradient(135deg,#ef44446b 0 22px,#f973166b 22px 44px,#facc156b 44px 66px,#22c55e6b 66px 88px,#38bdf86b 88px 110px,#a855f76b 110px 132px);mix-blend-mode:screen;animation:prismSlide 5s linear infinite}
+  @keyframes prismSlide{0%{background-position:0 0;filter:hue-rotate(0deg)}100%{background-position:93px 93px;filter:hue-rotate(360deg)}}
+  .v-prismatic .art-media::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:radial-gradient(circle at 16% 24%,#ffffffd9 0 2px,transparent 3.4px),radial-gradient(circle at 68% 18%,#ffffffb3 0 1.6px,transparent 3px),radial-gradient(circle at 84% 52%,#ffffffcc 0 2px,transparent 3.4px),radial-gradient(circle at 34% 66%,#ffffff99 0 1.5px,transparent 2.8px),radial-gradient(circle at 58% 84%,#ffffffb3 0 1.8px,transparent 3px);animation:prismTwinkle 1.8s ease-in-out infinite alternate}
+  @keyframes prismTwinkle{from{opacity:.35}to{opacity:1}}
   /* cursor shine only outside the detail page (not on .detail-face) */
   .v-1st-edition .art-media::before,.art-card.v-1st-edition::before,.flip-card.v-1st-edition .face-front::before,.detail-face.v-1st-edition::before,.v-signed .art-media::before,.art-card.v-signed::before,.flip-card.v-signed .face-front::before,.detail-face.v-signed::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:linear-gradient(115deg,#f59e0b26,#fde68a26,#b4530926);mix-blend-mode:screen}
   .art-card.v-holo::after,.flip-card.v-holo .face-front::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),#ffffff42,transparent 46%)}
@@ -519,7 +524,7 @@
   .fcheck .fx-holo{background:linear-gradient(90deg,#ef4444,#f97316,#facc15,#22c55e,#38bdf8,#a855f7);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:900}
   .fcheck .fx-jolly{background:linear-gradient(90deg,#fca5a5,#ef4444);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:900}
   .fcheck .fx-signed{background:linear-gradient(90deg,#fde68a,#f59e0b,#b45309);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:900}
-  .fcheck .fx-prismatic{background:linear-gradient(90deg,#a855f7,#38bdf8,#22c55e,#facc15,#f97316,#ef4444);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:900}
+  .fcheck .fx-prismatic{background:linear-gradient(90deg,#7c3aed,#db2777,#06b6d4);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:900}
   .fcheck .fx-first{background:linear-gradient(180deg,#fbbf24,#b45309);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:900;font-family:"Palatino Linotype","Book Antiqua",Georgia,"Times New Roman",serif;font-style:italic}
   .fcheck:hover{color:#d6dce8}
   .fcheck input{appearance:none;-webkit-appearance:none;width:16px;height:16px;margin:0;cursor:pointer;border:1.5px solid #d1d5db;border-radius:4px;background:#4b5563;flex:none}
@@ -1874,7 +1879,7 @@ const DISCORD_CLIENT_ID = "1579479276078497886";
 const TEMP_DISABLE_LOGIN_GATE = true;
 /* Game version — bump this AND version.txt on every deploy so open games notice the update,
    show the top banner, refresh, and update automatically. */
-const GAME_VERSION = "1.75.0";
+const GAME_VERSION = "1.76.0";
 let updateCheckStarted=false, updateReloading=false;
 async function checkForGameUpdate(){
   if(updateReloading) return null;
