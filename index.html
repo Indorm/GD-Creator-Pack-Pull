@@ -321,7 +321,7 @@
   .cards-view-btn:hover{border-color:#38bdf8}
   /* ---- Profile page ---- */
   .profile-menu-wrap{position:relative;display:inline-block}
-  .profile-dropdown{position:absolute;right:0;top:calc(100% + 10px);width:212px;background:#0d1526;border:1.5px solid #263048;border-radius:14px;box-shadow:0 18px 40px #000c;padding:14px 6px 8px;display:none;z-index:200}
+  .profile-dropdown{position:absolute;right:0;top:calc(100% + 10px);width:200px;background:#0d1526;border:1.5px solid #263048;border-radius:14px;box-shadow:0 18px 40px #000c;padding:14px 6px 8px;display:none;z-index:200}
   .profile-dropdown.open{display:block}
   .profile-drop-head{display:flex;align-items:center;gap:11px;padding:2px 12px 12px;border-bottom:1px solid #1c2436;margin:0 6px 8px}
   .profile-drop-head>img{width:44px;height:44px;border-radius:10px;object-fit:cover;background:#1e293b}
@@ -893,9 +893,7 @@
   <button class="nav-pill btn-collection" id="openCollectionBtn">Collection</button>
   <button class="nav-pill" id="navCards">Cards</button>
   <button class="nav-pill" id="navTrading" title="Open your collection to sell Legendary+ cards">⇄ Trading</button>
-  <button class="nav-pill" id="navLeaderboard" title="Jump to your 10 rarest cards">♛ Leaderboard</button>
   <button class="nav-pill" id="navQuests">📜 Quests <span class="badge-count" id="questBadge">0/5</span></button>
-  <button class="nav-pill" id="navBadges">🏅 Badges <span class="badge-count" id="badgeNavCount">0/9</span></button>
   <button class="nav-pill" id="navDuel">⚔ Duel</button>
   <div class="spacer"></div>
   <span class="nav-pill" id="packsPill" style="cursor:pointer" title="Card packs you currently have (regular packs restock up to 5, bonus packs stack on top) — click to go Home"><img class="packs-pill-smiley" id="packsSmiley" alt=""><span id="packCount">5</span>/5</span>
@@ -1890,7 +1888,7 @@ const DISCORD_CLIENT_ID = "1579479276078497886";
 const TEMP_DISABLE_LOGIN_GATE = true;
 /* Game version — bump this AND version.txt on every deploy so open games notice the update,
    show the top banner, refresh, and update automatically. */
-const GAME_VERSION = "1.84.0";
+const GAME_VERSION = "1.85.0";
 let updateCheckStarted=false, updateReloading=false;
 async function checkForGameUpdate(){
   if(updateReloading) return null;
@@ -3151,9 +3149,7 @@ let collRaritySet=new Set(), collEffectSet=new Set(), collSearch="", selected=ne
 function setNavActive(page){
   $("navHome").classList.toggle("active", page==="home");
   $("openCollectionBtn").classList.toggle("active", page==="collection");
-  $("navLeaderboard").classList.toggle("active", page==="leaderboard");
   $("navQuests").classList.toggle("active", page==="quests");
-  $("navBadges").classList.toggle("active", page==="badges");
   $("navTrading").classList.toggle("active", page==="trading");
   if($("cardsOverlay")){
     const cardsOn = page==="cards";
@@ -3567,7 +3563,6 @@ $("cpOpenLink").addEventListener("keydown", e=>{ if(e.key==="Enter"||e.key===" "
 $("navHome").addEventListener("click", ()=>{ closeCollection(); window.scrollTo({top:0,behavior:"smooth"}); });
 $("packsPill").addEventListener("click", ()=>$("navHome").click());
 $("navTrading").addEventListener("click", openTrading);
-$("navLeaderboard").addEventListener("click", openLeaderboard);
 /* Invite link (copies this page's address) */
 $("inviteLink").value = location.href;
 function buildInviteLink(){
@@ -4673,7 +4668,6 @@ function openBadges(){
   window.scrollTo(0,0);
   renderBadges();
 }
-$("navBadges").addEventListener("click", openBadges);
 $("closeBadgesBtn").addEventListener("click", closeCollection);
 
 /* ================= PULL HISTORY FEED (Legendary+) ================= */
