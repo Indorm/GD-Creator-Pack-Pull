@@ -1699,31 +1699,32 @@
             </div>
             <div class="market-grid exchange-grid" id="marketShopGrid"></div>
             <div id="marketShopOrderBox"></div>
-            <div class="market-panel" id="marketOrderBuilder" style="display:none;margin-top:18px">
-              <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
-                <h3 style="margin:0">Place an order</h3>
-                <button type="button" class="nav-pill" id="marketOrderBuilderClose" style="margin-left:auto">✕ Close</button>
-              </div>
-              <input class="search-box" id="marketOrderSearch" type="search" placeholder="Search any card…" autocomplete="off" style="width:100%;max-width:520px;margin-top:10px">
-              <div class="order-page-grid">
-                <div class="order-preview-wrap">
-                  <div id="marketOrderCardPreview"></div>
-                  <div class="order-results-box" id="marketOrderResults"></div>
-                </div>
-                <div>
-                  <div id="marketOrderSummary"></div>
-                  <div class="small" style="font-weight:900;letter-spacing:1.6px;color:#8b98b5;margin-top:16px">VERSION — CHOOSE ONE</div>
-                  <div class="version-pills" id="marketOrderVersionPills"></div>
-                  <div id="marketOrderBreakdown" style="margin-top:16px"></div>
-                  <button class="order-place-btn" id="marketPlaceOrderBtn" type="button">Place buy order</button>
-                  <div class="small" style="margin-top:10px;line-height:1.6">The price each defaults to <b style="color:#7dd3fc">115% of the card's value</b> (sellers are more likely to accept higher offers) and you are only charged when a seller accepts — you pay nothing upfront. Sellers who own the card are asked one at a time (35 seconds each); if everyone rejects, the order waits for a new owner. Orders expire after 5 days.</div>
-                </div>
-              </div>
-            </div>
           </div>
         </div>
         <!-- Shop item page: click a card in the Shop to open this -->
         <div id="marketShopItemView" style="display:none"></div>
+        <!-- Order page: its own page (Buy order opens this instead of scrolling) -->
+        <div id="marketOrderBuilder" style="display:none">
+          <button type="button" class="shop-item-back" id="marketOrderBuilderClose">← Back to Shop</button>
+          <div class="market-panel" style="margin-top:0">
+            <h3 style="margin:0 0 10px">Place an order</h3>
+            <input class="search-box" id="marketOrderSearch" type="search" placeholder="Search any card…" autocomplete="off" style="width:100%;max-width:520px">
+            <div class="order-page-grid">
+              <div class="order-preview-wrap">
+                <div id="marketOrderCardPreview"></div>
+                <div class="order-results-box" id="marketOrderResults"></div>
+              </div>
+              <div>
+                <div id="marketOrderSummary"></div>
+                <div class="small" style="font-weight:900;letter-spacing:1.6px;color:#8b98b5;margin-top:16px">VERSION — CHOOSE ONE</div>
+                <div class="version-pills" id="marketOrderVersionPills"></div>
+                <div id="marketOrderBreakdown" style="margin-top:16px"></div>
+                <button class="order-place-btn" id="marketPlaceOrderBtn" type="button">Place buy order</button>
+                <div class="small" style="margin-top:10px;line-height:1.6">The price each defaults to <b style="color:#7dd3fc">115% of the card's value</b> (sellers are more likely to accept higher offers) and you are only charged when a seller accepts — you pay nothing upfront. Sellers who own the card are asked one at a time (35 seconds each); if everyone rejects, the order waits for a new owner. Orders expire after 5 days.</div>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
       <section id="marketOrdersPanel" style="display:none">
@@ -2219,7 +2220,7 @@ const DISCORD_CLIENT_ID = "1579479276078497886";
 const TEMP_DISABLE_LOGIN_GATE = true;
 /* Game version — bump this AND version.txt on every deploy so open games notice the update,
    show the top banner, refresh, and update automatically. */
-const GAME_VERSION = "1.107.0";
+const GAME_VERSION = "1.108.0";
 let updateCheckStarted=false, updateReloading=false;
 async function checkForGameUpdate(){
   if(updateReloading) return null;
@@ -5504,6 +5505,7 @@ let marketTab="shop", marketSellCardId=null, marketSellUid=null, marketSellRende
 let marketOrderCardId=null, marketOrderVersion="Standard", marketOrderQty=1, marketOrderPriceEach=null, marketOrderMode="order";
 let shopRaritySet=new Set(), shopVersionFilter="Any", shopForSaleOnly=true, shopSort="most", shopView="grid";
 let shopItemCardId=null, shopItemVersion="Standard", shopItemQty=1;
+let orderPageOpen=false, orderPageFromItem=null, orderPageFromItemVersion="Standard";
 let aucRaritySet=new Set(), aucVersionFilter="Any", aucWithBids=false, aucFavOnly=false, aucSort="ending", currentAuctionId=null;
 const EXCHANGE_RARITIES=["Common","Uncommon","Rare","Legendary","Mythical","Apex","Secret","Exotic"];
 const ORB_STACK_XS='<span class="orb-cluster xs" aria-hidden="true"><span class="orb-dot"></span><span class="orb-dot"></span><span class="orb-dot"></span></span>';
@@ -5780,16 +5782,24 @@ function openOrderPage(cardId, wantedRaw){
   marketOrderVersion=(!wantedRaw || wantedRaw==="Standard" || !EFFECTS[wantedRaw]) ? "Standard" : wantedRaw;
   marketOrderQty=1; marketOrderPriceEach=null; marketOrderMode="order";
   marketTab="shop";
+  /* remember a shop item page we came from so Back returns there */
+  if(shopItemCardId && CARD_BY_ID[shopItemCardId]){ orderPageFromItem=shopItemCardId; orderPageFromItemVersion=shopItemVersion; }
+  else if(!orderPageOpen){ orderPageFromItem=null; }
+  orderPageOpen=true;
   shopItemCardId=null; shopItemVersion="Standard"; shopItemQty=1;
-  const builder=$("marketOrderBuilder");
-  if(builder) builder.style.display="";
   renderMarket();
-  if(builder){ builder.scrollIntoView({behavior:"smooth", block:"start"}); }
+  try{ window.scrollTo(0,0); }catch(_){}
 }
 function closeOrderBuilder(){
+  orderPageOpen=false;
   const builder=$("marketOrderBuilder");
   if(builder) builder.style.display="none";
   const box=$("marketShopOrderBox"); if(box) box.innerHTML="";
+  if(orderPageFromItem && CARD_BY_ID[orderPageFromItem]){
+    shopItemCardId=orderPageFromItem; shopItemVersion=orderPageFromItemVersion||"Standard"; shopItemQty=1;
+  }
+  orderPageFromItem=null; orderPageFromItemVersion="Standard";
+  if(marketTab==="shop") renderMarket();
 }
 function createMarketOrder(cardId, wantedRaw, qtyRaw, priceEachRaw){
   const card=CARD_BY_ID[cardId]; if(!card) return;
@@ -5800,8 +5810,10 @@ function createMarketOrder(cardId, wantedRaw, qtyRaw, priceEachRaw){
   const price=priceOverride>=1 ? priceOverride : orderPriceFor(card, wanted);
   const total=price*qty;
   if(m.orders.some(o=>(o.status==="open"||o.status==="awaiting") && o.cardId===card.id && sameVariantList(o.variant||null, wanted? [wanted]:null))){
-    toast("You already have an open order for that card — check Order history below.");
-    marketTab="orders"; renderMarket(); return;
+    toast("You already have an open order for that card — check the Orders tab.");
+    marketTab="orders"; orderPageOpen=false; orderPageFromItem=null;
+    if($("marketOrderBuilder")) $("marketOrderBuilder").style.display="none";
+    renderMarket(); return;
   }
   normalizeOrbState(state);
   if((state.orbs||0)<total){ toast("Ordering "+qty+"× "+card.name+" will cost up to "+fmtOrbs(total)+" orbs when sellers accept — you currently have "+fmtOrbs(state.orbs||0)+". You are not charged until then."); return; }
@@ -5809,7 +5821,8 @@ function createMarketOrder(cardId, wantedRaw, qtyRaw, priceEachRaw){
     toast("You already own the unique 1st Edition of "+card.name+"."); return;
   }
   m.orders.push({id:uid(), buyerId:"me", buyerName:myMarketName(), cardId:card.id, variant:wanted?[wanted]:null, price:price, qty:qty, qtyTotal:qty, bought:0, createdAt:now, expiresAt:now+5*86400000, status:"open", tried:[], attempts:0, currentTarget:null, responseAt:0, nextAttemptAt:now+800});
-  save(); marketTab="orders";
+  save(); marketTab="orders"; orderPageOpen=false; orderPageFromItem=null;
+  if($("marketOrderBuilder")) $("marketOrderBuilder").style.display="none";
   toast("Order placed for "+qty+"× "+card.name+(wanted?(" ("+wanted+")"):"")+" — "+fmtOrbs(price)+" orbs each (up to "+fmtOrbs(total)+"), charged only when a seller accepts. Sellers are asked one at a time; the order expires in 5 days.");
   renderMarket();
 }
@@ -6279,8 +6292,19 @@ function renderMarket(){
   if(op) op.style.display=marketTab==="orders"?"":"none";
   renderMarketSell();
   if(marketTab==="shop"){
-    if(shopItemCardId && CARD_BY_ID[shopItemCardId]){ renderShopItem(); }
-    else { renderShop(); if($("marketOrderBuilder") && $("marketOrderBuilder").style.display!=="none") renderOrderBuilder(); }
+    const browse=$("marketShopBrowse"), iv=$("marketShopItemView"), builder=$("marketOrderBuilder");
+    if(orderPageOpen){
+      if(browse) browse.style.display="none";
+      if(iv) iv.style.display="none";
+      if(builder) builder.style.display="";
+      renderOrderBuilder();
+    } else if(shopItemCardId && CARD_BY_ID[shopItemCardId]){
+      if(builder) builder.style.display="none";
+      renderShopItem();
+    } else {
+      if(builder) builder.style.display="none";
+      renderShop();
+    }
   }
   else if(marketTab==="auctions") renderAuctions();
   else renderOrderHistory();
@@ -6290,6 +6314,7 @@ function renderMarket(){
 function openMarket(tab){
   if(tab) marketTab=tab;
   shopItemCardId=null; shopItemVersion="Standard"; shopItemQty=1;
+  orderPageOpen=false; orderPageFromItem=null; if($("marketOrderBuilder")) $("marketOrderBuilder").style.display="none";
   if(typeof clearDuelTimers==="function") clearDuelTimers();
   ["collectionOverlay","cardsOverlay","profileOverlay","leaderboardOverlay","questsOverlay","badgesOverlay","tradingOverlay","duelOverlay","cardDetailOverlay"].forEach(id=>{ const el=$(id); if(el) el.classList.remove("open","page-mode"); });
   ["collModal","cardsModal","profileModal","leaderboardModal","questsModal","badgesModal","tradingModal","duelModal","cardDetailModal"].forEach(id=>{ const el=$(id); if(el) el.classList.remove("page-mode"); });
@@ -6308,7 +6333,7 @@ function openMarket(tab){
 }
 $("navMarket").addEventListener("click", ()=>openMarket());
 $("closeMarketBtn").addEventListener("click", closeCollection);
-document.querySelectorAll("[data-market-tab]").forEach(b=>b.addEventListener("click", ()=>{ marketTab=b.dataset.marketTab; shopItemCardId=null; shopItemVersion="Standard"; shopItemQty=1; renderMarket(); }));
+document.querySelectorAll("[data-market-tab]").forEach(b=>b.addEventListener("click", ()=>{ marketTab=b.dataset.marketTab; shopItemCardId=null; shopItemVersion="Standard"; shopItemQty=1; orderPageOpen=false; orderPageFromItem=null; if($("marketOrderBuilder")) $("marketOrderBuilder").style.display="none"; renderMarket(); }));
 $("marketShopSearch").addEventListener("input", renderShop);
 $("marketOrderSearch").addEventListener("input", renderOrders);
 $("marketAuctionSearch").addEventListener("input", renderAuctions);
