@@ -612,7 +612,7 @@
   .exchange-viewtoggle button.active{background:#263048;color:#fff}
   .exchange-listbtn{background:linear-gradient(180deg,#f59e0b,#ea580c);color:#231303;border:none;border-radius:10px;padding:9px 18px;font-weight:900;font-size:13.5px;cursor:pointer;font-family:inherit;box-shadow:0 3px 0 #7c2d12}
   .exchange-listbtn:hover{filter:brightness(1.12)}
-  .exchange-grid{grid-template-columns:repeat(auto-fill,minmax(164px,1fr));gap:22px 16px}
+  .exchange-grid{grid-template-columns:repeat(auto-fill,227px);gap:22px 16px}
   .exchange-item{background:transparent;border:none;padding:0}
   .exchange-item .coll-card{width:100%}
   .exchange-title{font-size:16px;font-weight:900;color:#fff;margin-top:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -630,7 +630,7 @@
   .exchange-bidrow button{padding:8px 16px;font-size:12.5px}
   .auction-ends-soon{color:#f87171 !important}
   .exchange-grid.list{grid-template-columns:1fr;gap:14px}
-  .exchange-grid.list .exchange-item{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:start}
+  .exchange-grid.list .exchange-item{display:grid;grid-template-columns:227px minmax(0,1fr);gap:14px;align-items:start}
   .order-page-grid{display:grid;grid-template-columns:250px minmax(0,1fr);gap:20px;margin-top:14px;align-items:start}
   @media(max-width:760px){.order-page-grid{grid-template-columns:1fr}.order-preview-wrap{margin:0 auto}}
   .order-preview-wrap{width:250px;max-width:100%}
@@ -2165,7 +2165,7 @@ const DISCORD_CLIENT_ID = "1579479276078497886";
 const TEMP_DISABLE_LOGIN_GATE = true;
 /* Game version — bump this AND version.txt on every deploy so open games notice the update,
    show the top banner, refresh, and update automatically. */
-const GAME_VERSION = "1.99.0";
+const GAME_VERSION = "1.100.0";
 let updateCheckStarted=false, updateReloading=false;
 async function checkForGameUpdate(){
   if(updateReloading) return null;
