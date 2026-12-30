@@ -40,6 +40,11 @@
   .nav-pill{display:inline-flex;align-items:center;gap:7px;background:#0b0f18;color:#c7d0e4;border:1.5px solid #1d2536;border-radius:999px;padding:8px 15px;font-weight:800;font-size:13px;transition:.15s}
   .nav-pill:hover{border-color:#2b3a58;color:#fff}
   .nav-pill.active{border-color:#2dd4bf;color:#5eead4;background:#0b1a1c}
+  header .nav-pill{background:transparent;border:none;border-radius:0;box-shadow:none;padding:8px 10px}
+  header .nav-pill:hover{border-color:transparent;color:#fff}
+  header .nav-pill.active{background:transparent;border-color:transparent;color:#5eead4}
+  header .btn-collection{background:transparent;border:none;box-shadow:none;color:#c7d0e4}
+  header .btn-collection:hover{border-color:transparent;color:#5eead4}
   .nav-pill .timer{color:#fbbf24;font-variant-numeric:tabular-nums}
   button{font-family:inherit;cursor:pointer}
   .btn{border:none;border-radius:12px;padding:11px 18px;font-weight:900;font-size:14.5px;transition:.15s}
@@ -889,12 +894,12 @@
 
 <header class="topbar">
   <div class="logo"><img class="logo-smiley" id="logoSmiley" alt=""><div>PACK PULL<small>GD CREATORS</small></div></div>
-  <button class="nav-pill active" id="navHome">⌂ Home</button>
+  <button class="nav-pill active" id="navHome">Home</button>
   <button class="nav-pill btn-collection" id="openCollectionBtn">Collection</button>
   <button class="nav-pill" id="navCards">Cards</button>
-  <button class="nav-pill" id="navTrading" title="Open your collection to sell Legendary+ cards">⇄ Trading</button>
-  <button class="nav-pill" id="navQuests">📜 Quests <span class="badge-count" id="questBadge">0/5</span></button>
-  <button class="nav-pill" id="navDuel">⚔ Duel</button>
+  <button class="nav-pill" id="navTrading" title="Open your collection to sell Legendary+ cards">Trading</button>
+  <button class="nav-pill" id="navQuests">Quests</button>
+  <button class="nav-pill" id="navDuel">Duel</button>
   <div class="spacer"></div>
   <span class="nav-pill" id="packsPill" style="cursor:pointer" title="Card packs you currently have (regular packs restock up to 5, bonus packs stack on top) — click to go Home"><img class="packs-pill-smiley" id="packsSmiley" alt=""><span id="packCount">5</span>/5</span>
   <span id="discordArea"></span>
@@ -1888,7 +1893,7 @@ const DISCORD_CLIENT_ID = "1579479276078497886";
 const TEMP_DISABLE_LOGIN_GATE = true;
 /* Game version — bump this AND version.txt on every deploy so open games notice the update,
    show the top banner, refresh, and update automatically. */
-const GAME_VERSION = "1.86.0";
+const GAME_VERSION = "1.87.0";
 let updateCheckStarted=false, updateReloading=false;
 async function checkForGameUpdate(){
   if(updateReloading) return null;
@@ -4116,7 +4121,6 @@ function questIconSVG(id){
 function renderQuests(){
   ensureWeek();
   const q=state.quests;
-  $("questBadge").textContent = Object.keys(q.completed).length+"/5";
   const elapsedPct=Math.min(100, Math.max(0, (Date.now()-q.weekStart)/Math.max(1,(nextQuestResetTs()-q.weekStart))*100));
   $("questWeekBarFill").style.width=elapsedPct+"%";
   updateQuestTimer();
