@@ -2288,7 +2288,7 @@ const DISCORD_CLIENT_ID = "1579479276078497886";
 const TEMP_DISABLE_LOGIN_GATE = true;
 /* Game version — bump this AND version.txt on every deploy so open games notice the update,
    show the top banner, refresh, and update automatically. */
-const GAME_VERSION = "1.151.0";
+const GAME_VERSION = "1.152.0";
 let updateCheckStarted=false, updateReloading=false;
 async function checkForGameUpdate(){
   if(updateReloading) return null;
@@ -2330,7 +2330,7 @@ const RARITY_INFO = {
   Exotic:    {rank:8, chance:0.0133333,color:"#ec4899", pts:500}
 };
 const POOLS = {
-  Common: ["Tride","Voxicat","XenderGame","Zobros","Riot","Vortrox","SDslayer","Bimms","Krmal","Funnygame","Viprin","Mulpan","Xaro","Jeyzor","Lemon","Darnoc","TriAxis","Sohn9024","TheRealSalad","Minesap","Zepheron","Galofuf","Lithifusion","Unzor","nikrodox","Waboo","sneze","Presta","Loltad","Sillow","CooperMitchel","AntGam3r","NexusGD","GuitarHeroStyles","Gd Colon","StallionGD","GeoBlitzy","Netermind","Vernosis","TrusTa","JudeLow","Razing717","Lappwv","Mizukii","ItsLuminous","Majin","teminite","Juniper","Voltage","Merring","feat.","PaxL","Jambrie","Andromeda","Mloki","ZynthFrox","TurnaGD"],
+  Common: ["Tride","Voxicat","XenderGame","Zobros","Riot","SDslayer","Bimms","Krmal","Funnygame","Viprin","Mulpan","Xaro","Jeyzor","Lemon","Darnoc","TriAxis","Sohn9024","TheRealSalad","Minesap","Zepheron","Galofuf","Lithifusion","Unzor","nikrodox","Waboo","sneze","Presta","Loltad","Sillow","CooperMitchel","AntGam3r","NexusGD","GuitarHeroStyles","Gd Colon","StallionGD","GeoBlitzy","Netermind","Vernosis","TrusTa","JudeLow","Razing717","Lappwv","Mizukii","ItsLuminous","Majin","teminite","Juniper","Voltage","Merring","feat.","PaxL","Jambrie","Andromeda","Mloki","ZynthFrox","TurnaGD"],
   Uncommon: ["MindCap","Blueskii","iMist","JonathanGD","CherryTeam","ZenthicAlpha","IcEDcave","Doggie","GrenadeOfTacos","Etzer","Wulzy","spu7nix","YunHaSeu14","Roadbose","Mineber","ZelLink","Jghost","LordVaderCraft","TrickGMD","Neiro","Chill Guy","Xtra8nuggies","TotalGD","Hover","TatoX3","DailyDoseGD","Kolzaru","Bolyarb","PimtoGD","Vidish","Mariner","theitha","Pukklez","Ironodude","Qalli","Anoosy","Exiled_Shade","RippyDoggy","WrongWay98","Jynxi","Androxma","Yngvarr","Ario M","Quackbu","Topi","SpaceUK"],
   Rare: ["Iris","TripLash","ItsHybrid","Ren241","MercuryGD","Royen","TCD","Conix","EndLevel","Neptune","Manix648","Dorami","JamAttack","Rafer","Neigefeu","Experience D","Destriv","DemiShio","GeoGD","Vealt","Snacckless","ItsExtinct","EVW","Dewbbs","Diamond","Npesta","Taiago","Apple GD","Rybertrion","Dj Nate","PureL","Aceabase","ZoinkLive","KingSammeLive","Vortrox","Nacho21"],
   Legendary: ["AirBound","akunakun","Cursed","Ryamu","Exen","Neomarbilan","OniLink","Unarwhall","ITZkiba","Serponge","AbstractDark","Bli","Knobbelboy","Mercury","Zimnyte","f3lixsram","Carminus","Zeronium","Greafer","Vit12","NanGD","Denni","Avrae","Apunch","Zoink"],
@@ -2977,7 +2977,7 @@ function loadState(){
     if(raw){ const s = JSON.parse(raw); if(s && Array.isArray(s.collection)){
       const st=Object.assign(defaultState(), s);
       /* cards that changed rarity keep their copies under the new card id */
-      const ID_REMAP={"12-year-old-zoink-rare":"12-year-old-zoink-secret","greafer-uncommon":"greafer-legendary","indorm-apex":"indorm-secret","kingsammelot-rare":"kingsammelot-mythical","presta-mythical":"presta-common","loltad-legendary":"loltad-common","sillow-rare":"sillow-common","wpopoff-common":"wpopoff-mythical","the-purgatori-mythical":"the-purgatori-exotic","zenicalpha-uncommon":"zenthicalpha-uncommon","trusta-secret":"trusta-common","trusta-exotic":"trusta-common","kingsammelive-special":"kingsammelive-rare","vortrox-special":"vortrox-rare","zoinklive-special":"zoinklive-rare","rippydoggy-special":"rippydoggy-uncommon","merring-special":"merring-common","feat-special":"feat-common","paxl-special":"paxl-common","jynxi-special":"jynxi-uncommon","wrongway98-special":"wrongway98-uncommon","fakedenni-legendary":"denni-legendary","diamondgmd-rare":"diamond-rare"};
+      const ID_REMAP={"12-year-old-zoink-rare":"12-year-old-zoink-secret","greafer-uncommon":"greafer-legendary","indorm-apex":"indorm-secret","kingsammelot-rare":"kingsammelot-mythical","presta-mythical":"presta-common","loltad-legendary":"loltad-common","sillow-rare":"sillow-common","wpopoff-common":"wpopoff-mythical","the-purgatori-mythical":"the-purgatori-exotic","zenicalpha-uncommon":"zenthicalpha-uncommon","trusta-secret":"trusta-common","trusta-exotic":"trusta-common","kingsammelive-special":"kingsammelive-rare","vortrox-special":"vortrox-rare","zoinklive-special":"zoinklive-rare","rippydoggy-special":"rippydoggy-uncommon","merring-special":"merring-common","feat-special":"feat-common","paxl-special":"paxl-common","jynxi-special":"jynxi-uncommon","wrongway98-special":"wrongway98-uncommon","fakedenni-legendary":"denni-legendary","diamondgmd-rare":"diamond-rare","vortrox-common":"vortrox-rare"};
       (st.collection||[]).forEach(inst=>{ if(ID_REMAP[inst.cardId]) inst.cardId=ID_REMAP[inst.cardId]; });
       if(Array.isArray(st.favorites)) st.favorites=st.favorites.map(id=>ID_REMAP[id]||id);
       if(Array.isArray(st.duelDeckIds)) st.duelDeckIds=st.duelDeckIds.map(id=>ID_REMAP[id]||id);
@@ -5325,7 +5325,7 @@ async function initBackendSave(){
         if(payload && payload.exists && payload.save && Array.isArray(payload.save.collection)){
           const merged=Object.assign(defaultState(), payload.save);
           merged.discord=state.discord;
-          const SPECIAL_REMAP={"kingsammelive-special":"kingsammelive-rare","vortrox-special":"vortrox-rare","zoinklive-special":"zoinklive-rare","rippydoggy-special":"rippydoggy-uncommon","merring-special":"merring-common","feat-special":"feat-common","paxl-special":"paxl-common","jynxi-special":"jynxi-uncommon","wrongway98-special":"wrongway98-uncommon","fakedenni-legendary":"denni-legendary","diamondgmd-rare":"diamond-rare"};
+          const SPECIAL_REMAP={"kingsammelive-special":"kingsammelive-rare","vortrox-special":"vortrox-rare","zoinklive-special":"zoinklive-rare","rippydoggy-special":"rippydoggy-uncommon","merring-special":"merring-common","feat-special":"feat-common","paxl-special":"paxl-common","jynxi-special":"jynxi-uncommon","wrongway98-special":"wrongway98-uncommon","fakedenni-legendary":"denni-legendary","diamondgmd-rare":"diamond-rare","vortrox-common":"vortrox-rare"};
           if(merged.favorites) merged.favorites=merged.favorites.map(id=>SPECIAL_REMAP[id]||id);
           merged.collection=(merged.collection||[])
             .map(inst=>({...inst, cardId:SPECIAL_REMAP[inst.cardId]||inst.cardId}))
