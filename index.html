@@ -2290,7 +2290,7 @@ const DISCORD_CLIENT_ID = "1579479276078497886";
 const TEMP_DISABLE_LOGIN_GATE = true;
 /* Game version — bump this AND version.txt on every deploy so open games notice the update,
    show the top banner, refresh, and update automatically. */
-const GAME_VERSION = "1.158.0";
+const GAME_VERSION = "1.159.0";
 let updateCheckStarted=false, updateReloading=false;
 async function checkForGameUpdate(){
   if(updateReloading) return null;
@@ -2322,14 +2322,14 @@ function backendBase(){ return ((window.PACKPULL_BACKEND_URL||BACKEND_DEFAULT_BA
 
 /* ================= DATA ================= */
 const RARITY_INFO = {
-  Common:    {rank:1, chance:66.2801215,color:"#94a3b8", pts:10},
+  Common:    {rank:1, chance:66.2854548,color:"#94a3b8", pts:10},
   Uncommon:  {rank:2, chance:25,  color:"#22c55e", pts:20},
   Rare:      {rank:3, chance:6.6666667,color:"#3b82f6", pts:35},
   Legendary: {rank:4, chance:1.1111111,   color:"#f59e0b", pts:100},
   Mythical:  {rank:5, chance:0.1333333, color:"#c026d3", pts:100},
   Apex:      {rank:6, chance:0.1254341,color:"#ef4444", pts:200},
   Secret:    {rank:7, chance:0.67,color:"#fde047", pts:150},
-  Exotic:    {rank:8, chance:0.0133333,color:"#ec4899", pts:500}
+  Exotic:    {rank:8, chance:0.008,color:"#ec4899", pts:500}
 };
 const POOLS = {
   Common: ["Tride","Voxicat","XenderGame","Zobros","Riot","SDslayer","Bimms","Krmal","Funnygame","Viprin","Mulpan","Xaro","Jeyzor","Lemon","Darnoc","TriAxis","Sohn9024","TheRealSalad","Minesap","Zepheron","Galofuf","Lithifusion","Unzor","nikrodox","Waboo","sneze","Presta","Loltad","Sillow","CooperMitchel","AntGam3r","NexusGD","GuitarHeroStyles","Gd Colon","StallionGD","GeoBlitzy","Netermind","Vernosis","TrusTa","JudeLow","Razing717","Lappwv","Mizukii","ItsLuminous","Majin","teminite","Juniper","Voltage","Merring","feat.","PaxL","Jambrie","Andromeda","Mloki","ZynthFrox","TurnaGD"],
@@ -2686,11 +2686,11 @@ function cardOddsText(card){
 const EFFECTS = {
   "Holo":        {chance:2.5, boost:200, mult:3.0,  color:"#22d3ee"},
   "Jolly":       {chance:4,   boost:75,  mult:1.75, color:"#f87171"},
-  "Prismatic":   {chance:0.8, boost:225, mult:3.25,  color:"#e879f9"},
-  "Icon":        {chance:0.35, boost:65, mult:1.65, color:"#38bdf8"},
+  "Prismatic":   {chance:0.45, boost:225, mult:3.25,  color:"#e879f9"},
+  "Icon":        {chance:0.3, boost:65, mult:1.65, color:"#38bdf8"},
   "Signed":      {chance:0.09, boost:75, mult:1.75, color:"#fbbf24"},
   "Special":     {chance:0.75, boost:50, mult:1.5,  color:"#cbd5e1"},
-  "1st Edition": {chance:0.015, boost:275, mult:3.75, color:"#f59e0b"},
+  "1st Edition": {chance:0.0095, boost:275, mult:3.75, color:"#f59e0b"},
 };
 /* Versions can stack in pairs: after one version is applied, each unlocked partner gets one
    roll at its own chance, and newly applied versions can unlock more (chains included). */
