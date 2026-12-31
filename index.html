@@ -468,9 +468,9 @@
   .v-prismatic{box-shadow:0 0 20px #22d3ee99}
   .art-card.v-prismatic,.flip-card.v-prismatic .face-front,.detail-face.v-prismatic{border:7px solid transparent;background:linear-gradient(#101010,#101010) padding-box,linear-gradient(90deg,#ef4444,#f97316,#facc15,#22c55e,#38bdf8,#a855f7,#ef4444) border-box;background-size:auto,300% 100%;animation:prismBorderSlide 6s linear infinite}
   @keyframes prismBorderSlide{0%{background-position:0 0,0% 0}100%{background-position:0 0,300% 0}}
-  /* Icon: two-colour gradient outline — the rarity colour blending into white, slowly sliding */
-  .v-icon{box-shadow:0 0 16px #ffffff59}
-  .art-card.v-icon,.flip-card.v-icon .face-front,.detail-face.v-icon{border:7px solid transparent;background:linear-gradient(#101010,#101010) padding-box,linear-gradient(90deg,var(--rc,#ffffff),#ffffff 25%,var(--rc,#ffffff) 50%,#ffffff 75%,var(--rc,#ffffff)) border-box;background-size:auto,200% 100%;animation:iconStripeSlide 5s linear infinite}
+  /* Icon: two-colour gradient outline — the rarity colour blending into black, slowly sliding */
+  .v-icon{box-shadow:0 0 16px #000000a6}
+  .art-card.v-icon,.flip-card.v-icon .face-front,.detail-face.v-icon{border:7px solid transparent;background:linear-gradient(#101010,#101010) padding-box,linear-gradient(90deg,var(--rc,#000000),#000000 25%,var(--rc,#000000) 50%,#000000 75%,var(--rc,#000000)) border-box;background-size:auto,200% 100%;animation:iconStripeSlide 5s linear infinite}
   @keyframes iconStripeSlide{from{background-position:0 0,0% 0}to{background-position:0 0,100% 0}}
   .v-1st-edition{box-shadow:0 0 22px #f5c542aa}
   .v-1st-edition .art-media{border-color:#6b4a12}
@@ -2286,7 +2286,7 @@ const DISCORD_CLIENT_ID = "1579479276078497886";
 const TEMP_DISABLE_LOGIN_GATE = true;
 /* Game version — bump this AND version.txt on every deploy so open games notice the update,
    show the top banner, refresh, and update automatically. */
-const GAME_VERSION = "1.129.0";
+const GAME_VERSION = "1.130.0";
 let updateCheckStarted=false, updateReloading=false;
 async function checkForGameUpdate(){
   if(updateReloading) return null;
