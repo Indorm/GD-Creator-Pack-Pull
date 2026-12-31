@@ -184,12 +184,15 @@
   .single-hint{text-align:center;color:#c7d0e4;font-weight:800;margin-top:7px;font-size:14.5px}
   /* after the last flip: all pulled cards shown, best one highlighted */
   .single-summary{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:6px;padding-top:38px}
-  .single-summary .flip-card{flex:0 0 auto;margin:0 0 42px}
+  .single-summary .flip-card{flex:0 0 auto;margin:0 0 42px;transition:transform .35s ease,filter .5s ease}
+  .single-summary.highlighting .flip-card:not(.best-pull){filter:brightness(.55) saturate(.6)}
   .flip-card.best-pull{transform:scale(1.08);z-index:3}
   .flip-card.best-pull .face-front{box-shadow:inset 0 0 0 3px #fbbf24,0 0 38px #f59e0baa}
-  .best-pull-label{position:absolute;left:50%;top:-38px;transform:translateX(-50%);background:linear-gradient(180deg,#fde68a,#f59e0b);color:#451a03;font-weight:900;font-size:12px;letter-spacing:1.4px;text-transform:uppercase;padding:6px 14px;border-radius:999px;white-space:nowrap;box-shadow:0 4px 14px #000a;z-index:9}
+  .best-pull-label{position:absolute;left:50%;top:-38px;transform:translateX(-50%);background:linear-gradient(180deg,#fde68a,#f59e0b);color:#451a03;font-weight:900;font-size:12px;letter-spacing:1.4px;text-transform:uppercase;padding:6px 14px;border-radius:999px;white-space:nowrap;box-shadow:0 4px 14px #000a;z-index:9;opacity:0;transition:opacity .35s ease;pointer-events:none}
+  .flip-card.best-pull .best-pull-label{opacity:1}
   @media(max-width:760px){.pack-overlay .reveal-row.grid6{grid-template-columns:repeat(6,156px)}}
   .pack-overlay-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  #afterOpen{margin-top:22px}
   #afterOpen.sticky-bar{position:sticky;bottom:12px;z-index:20;background:rgba(4,6,12,.82);backdrop-filter:blur(6px);border:1.5px solid #263048;border-radius:16px;padding:12px 14px;box-shadow:0 12px 30px #000a}
   /* pack popup: the actual pack pops up to tear open (stacked behind for multi-open) */
   .pack-pop-overlay{position:fixed;inset:0;z-index:48;display:none;align-items:center;justify-content:center;overflow-y:auto;background:radial-gradient(ellipse at 50% 42%,rgba(4,6,12,.62) 0%,rgba(4,6,12,.90) 78%);padding:26px 12px}
@@ -2266,7 +2269,7 @@ const DISCORD_CLIENT_ID = "1579479276078497886";
 const TEMP_DISABLE_LOGIN_GATE = true;
 /* Game version — bump this AND version.txt on every deploy so open games notice the update,
    show the top banner, refresh, and update automatically. */
-const GAME_VERSION = "1.120.0";
+const GAME_VERSION = "1.121.0";
 let updateCheckStarted=false, updateReloading=false;
 async function checkForGameUpdate(){
   if(updateReloading) return null;
@@ -3507,7 +3510,7 @@ function showSingleReveal(pulls){
     pulls.forEach((p,i)=>{
       const card=p.def;
       const el=document.createElement("div");
-      el.className="flip-card flipped r-"+card.rarity+variantClass(p.variant)+(i===bestIdx?" best-pull":"");
+      el.className="flip-card flipped r-"+card.rarity+variantClass(p.variant);
       el.innerHTML=
         '<div class="flip-inner">'+
           '<div class="face face-back">'+cardBackHTML()+'</div>'+
@@ -3520,8 +3523,15 @@ function showSingleReveal(pulls){
     });
     row.appendChild(sum);
     showBestPull();
-    const bestEl=sum.querySelector(".best-pull");
-    if(bestEl && bestPull){ const t=setTimeout(()=>{ if(bestEl.isConnected) spotlightCard(bestEl, bestPull); },350); singleTimers.push(t); }
+    /* first every other card darkens, then the best card lights up */
+    const ht=setTimeout(()=>{
+      sum.classList.add("highlighting");
+      const all=sum.querySelectorAll(".flip-card");
+      if(bestIdx>=0 && all[bestIdx]) all[bestIdx].classList.add("best-pull");
+      const bestEl=sum.querySelector(".best-pull");
+      if(bestEl && bestPull && bestEl.isConnected) spotlightCard(bestEl, bestPull);
+    },550);
+    singleTimers.push(ht);
     $("afterOpen").style.display="block";
     $("openAnotherBtn").style.display=canOpenPacks()?"":"none";
     $("openAnotherCount").textContent=(state.bonusPacks||0)>0?(state.bonusPacks||0):packsAffordable();
