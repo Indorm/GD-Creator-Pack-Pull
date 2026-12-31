@@ -884,6 +884,44 @@
   .quest-prog{font-size:12px;font-weight:800;color:#7d8aa5;margin-top:6px;font-variant-numeric:tabular-nums}
   .quest-weekbar{height:8px;background:#141b2b;border-radius:99px;overflow:hidden;margin-top:10px}
   .quest-weekbar>i{display:block;height:100%;background:linear-gradient(90deg,#a855f7,#22d3ee);border-radius:99px;transition:width .5s linear}
+  /* ---- Trade in page ---- */
+  .ti-controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:18px}
+  .ti-chipbtn{background:#1b2a44;border:1.5px solid #2b3a58;color:#e2e8f0;font-weight:800;font-size:12.5px;padding:8px 14px;border-radius:10px;cursor:pointer;font-family:inherit}
+  .ti-chipbtn:hover{filter:brightness(1.3)}
+  .ti-chipclear{background:transparent;border-color:transparent;color:#8492ad}
+  .ti-tabs{display:flex;gap:6px;background:#0b0f18;border:1.5px solid #263048;border-radius:10px;padding:3px}
+  .ti-tab{background:transparent;border:none;color:#8492ad;font-weight:800;font-size:12.5px;padding:6px 14px;border-radius:7px;cursor:pointer;font-family:inherit}
+  .ti-tab.on{background:#26365a;color:#e2e8f0}
+  .ti-row{display:grid;grid-template-columns:34px 56px minmax(130px,1.3fr) 120px 96px 56px 118px 76px 80px;align-items:center;gap:12px;padding:10px 14px}
+  .ti-head{font-size:10px;font-weight:900;letter-spacing:2px;color:#8492ad;background:#05070c;border:1.5px solid #1c2436;border-radius:12px;margin-top:14px;padding-top:12px;padding-bottom:12px}
+  .ti-item{background:#0b0f18cc;border:1.5px solid #1c2436;border-radius:12px;margin-top:8px}
+  .ti-item.picked{background:linear-gradient(90deg,#38300a,#171205);border-color:#f59e0b55}
+  .ti-check{width:18px;height:18px;accent-color:#f59e0b;cursor:pointer}
+  .ti-thumb{position:relative;width:56px;height:42px;border-radius:8px;overflow:hidden;border:1.5px solid var(--rc,#263048);background:#101010;display:grid;place-items:center;font-weight:900;font-size:13px;color:#ffffffcc}
+  .ti-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .ti-name{font-weight:900;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ti-ver{font-size:11.5px;color:#9aa3b5;font-weight:700;margin-top:1px}
+  .ti-rar{font-weight:900;font-size:13px}
+  .ti-owned{color:#8492ad;font-weight:800;font-size:13px}
+  .ti-step{display:flex;align-items:center;gap:4px;background:#05070c;border:1.5px solid #263048;border-radius:999px;padding:3px;justify-self:center}
+  .ti-step button{width:26px;height:26px;border-radius:50%;border:none;background:#1b2a44;color:#e2e8f0;font-weight:900;font-size:15px;cursor:pointer;line-height:1;font-family:inherit}
+  .ti-step button:disabled{opacity:.3;cursor:default}
+  .ti-step span{min-width:24px;text-align:center;font-weight:900;font-variant-numeric:tabular-nums}
+  .ti-pts{font-weight:800;color:#c7d0e4;font-variant-numeric:tabular-nums}
+  .ti-total{font-weight:900;text-align:right;font-variant-numeric:tabular-nums}
+  .ti-bottombar{position:sticky;bottom:0;margin-top:18px;background:#0a0f1aee;border:1.5px solid #263048;border-radius:16px;padding:14px 18px;display:flex;gap:22px;align-items:center;z-index:5;backdrop-filter:blur(8px)}
+  .ti-bb-main{flex:1;min-width:260px}
+  .ti-bb-top{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-weight:900;font-size:13.5px;margin-bottom:8px}
+  .ti-bar{height:16px;border-radius:6px;background:#141b2b;overflow:hidden;display:flex}
+  .ti-bar>i{display:block;height:100%;transition:width .35s ease}
+  .ti-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;font-weight:800;color:#8492ad;margin-top:7px}
+  .ti-legend .dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+  .ti-bb-side{text-align:right;flex:none}
+  .ti-pts-total{font-weight:900;font-size:19px;font-variant-numeric:tabular-nums}
+  .ti-trade-btn{margin-top:8px;background:#f59e0b;color:#1c1206;font-weight:900;font-size:15px;padding:12px 28px;border:none;border-radius:12px;cursor:pointer;font-family:inherit}
+  .ti-trade-btn:disabled{opacity:.35;cursor:default}
+  .ti-trade-btn:not(:disabled):hover{filter:brightness(1.12)}
+  @media(max-width:820px){ .ti-row{grid-template-columns:30px 48px minmax(110px,1fr) 90px 104px 70px 70px} .ti-ver,.ti-owned,.ti-head span:nth-child(4),.ti-head span:nth-child(6){display:none} }
   /* ---- Pull history feed + badges ---- */
   .history-columns{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:22px}
   @media(max-width:1000px){.history-columns{grid-template-columns:1fr}}
@@ -1235,6 +1273,7 @@
       <div style="display:flex;flex-direction:column;gap:10px;margin-top:18px">
         <div class="small" id="freePacksNotice" style="display:none;text-align:center;font-weight:900;color:#5eead4;font-size:13px">+0 packs available</div>
         <button class="side-pill-btn" id="sideQuestsBtn" type="button">Quests</button>
+        <button class="side-pill-btn" id="sideTradeInBtn" type="button">Trade in</button>
         <button class="side-pill-btn" id="copyInviteBtn" type="button" title="Copy invite link">Invite friends</button>
       </div>
       <input class="invite-input" id="inviteLink" type="text" readonly value="" style="display:none">
@@ -1555,6 +1594,46 @@
 
       <div class="quest-list" id="questList"></div>
       <div class="small" style="margin-top:14px">Completing a quest automatically adds <b style="color:#fbbf24">3–5 bonus packs</b> 🎁 to your stash.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ TRADE IN PAGE ============ -->
+<div class="overlay" id="tradeInOverlay">
+  <div class="modal" id="tradeInModal">
+    <div style="display:flex;justify-content:flex-end">
+      <button class="nav-pill" id="closeTradeInBtn">← Home</button>
+    </div>
+    <div class="lb-wrap">
+      <span class="lb-pill">♻️ TRADE IN</span>
+      <div class="lb-title">Trade in cards</div>
+      <p class="lb-sub">Pick up to <b>8 cards</b> from your collection to trade in for a pack of <b>3–4 cards</b>. Rarer cards and better versions improve the pack — Legendary and Rare pulls benefit the most, while Exotic and Apex barely move. The traded copies are consumed.</p>
+      <div class="ti-controls">
+        <button type="button" class="ti-chipbtn" id="tiSelectShown">Select all shown</button>
+        <button type="button" class="ti-chipbtn" id="tiSelectDupes">Select duplicates</button>
+        <button type="button" class="ti-chipbtn ti-chipclear" id="tiClear">Clear</button>
+        <input class="search-box" id="tiSearch" type="search" placeholder="🔎 Search your cards…" style="margin-left:auto">
+        <div class="ti-tabs">
+          <button type="button" class="ti-tab on" data-ti-tab="all">All</button>
+          <button type="button" class="ti-tab" data-ti-tab="dupes">Duplicates</button>
+          <button type="button" class="ti-tab" data-ti-tab="picked">Picked</button>
+        </div>
+      </div>
+      <div class="ti-row ti-head"><span></span><span></span><span>Card</span><span>Version</span><span>Rarity</span><span>Owned</span><span style="text-align:center">Trade-in</span><span>PTS</span><span>Total</span></div>
+      <div id="tiList"></div>
+      <div id="tiEmpty" class="empty-state" style="display:none">No cards match.</div>
+      <div class="ti-bottombar">
+        <div class="ti-bb-main">
+          <div class="ti-bb-top"><span id="tiCount">0/8 cards selected</span><span id="tiPackOdds" class="small">3 cards · ~5% chance of a 4th</span></div>
+          <div class="ti-bar" id="tiBar"></div>
+          <div class="ti-legend" id="tiLegend">No cards selected yet</div>
+        </div>
+        <div class="ti-bb-side">
+          <div class="ti-pts-total" id="tiPtsTotal">0 pts</div>
+          <div class="small">total trade-in value</div>
+          <button type="button" id="tiTradeBtn" class="ti-trade-btn" disabled>Trade in</button>
+        </div>
+      </div>
     </div>
   </div>
 </div>
@@ -2290,7 +2369,7 @@ const DISCORD_CLIENT_ID = "1579479276078497886";
 const TEMP_DISABLE_LOGIN_GATE = true;
 /* Game version — bump this AND version.txt on every deploy so open games notice the update,
    show the top banner, refresh, and update automatically. */
-const GAME_VERSION = "1.161.0";
+const GAME_VERSION = "1.162.0";
 let updateCheckStarted=false, updateReloading=false;
 async function checkForGameUpdate(){
   if(updateReloading) return null;
@@ -2843,8 +2922,8 @@ function firstEditionPullAllowed(cardId){
   if((state.firstEditionPulls||0)+batchFirstPulls >= 2) return false;
   return !firstEditionClaimed(cardId);
 }
-function rollVariant(openAll, def){
-  const adj=k=>Math.max(0, EFFECTS[k].chance-(openAll?1:0));
+function rollVariant(openAll, def, luckMult){
+  const adj=k=>Math.max(0, EFFECTS[k].chance*(luckMult||1)-(openAll?1:0));
   const order=[["Holo",adj("Holo")],["Jolly",adj("Jolly")],["Special",adj("Special")],["Prismatic",adj("Prismatic")],["Icon",adj("Icon")],["Signed",adj("Signed")],["1st Edition",adj("1st Edition")]];
   let r=Math.random()*100;
   let applied=null;
@@ -3086,8 +3165,20 @@ function rollRarity(openAll, mythicBonus, luckMult){
   for(const [name,ch] of entries){ acc += ch; if(r<acc) return name; }
   return "Common";
 }
-function pullOne(openAll, mythicBonus, luckMult){
-  const rarity = rollRarity(openAll, mythicBonus||0, luckMult||1);
+function pullOne(openAll, mythicBonus, luckMult, rarityMult){
+  let rarity;
+  if(rarityMult){
+    /* Trade-in pulls: per-rarity multipliers on the base chances, with Common paying for every boost */
+    const entries=Object.keys(RARITY_INFO).map(name=>[name, RARITY_INFO[name].chance*(rarityMult[name]||1)]);
+    const extra=entries.filter(e=>e[0]!=="Common").reduce((s,e)=>s+(e[1]-RARITY_INFO[e[0]].chance),0);
+    entries.forEach(e=>{ if(e[0]==="Common") e[1]=Math.max(1, RARITY_INFO.Common.chance-extra); });
+    const totalW=entries.reduce((s,e)=>s+e[1],0);
+    let r=Math.random()*totalW, acc=0;
+    rarity="Common";
+    for(const [name,ch] of entries){ acc+=ch; if(r<acc){ rarity=name; break; } }
+  } else {
+    rarity = rollRarity(openAll, mythicBonus||0, luckMult||1);
+  }
   const pool = CARDS.filter(c=>c.rarity===rarity);
   if(rarity==="Apex" && pool.length){
     /* weighted pick: Fnm04 1/2500, Para 1/3000, CuLuC 1/3500, Michigun 1/4250 */
@@ -4093,11 +4184,16 @@ function setNavActive(page){
     $("marketModal").classList.toggle("page-mode", on);
     const nb=$("navMarket"); if(nb) nb.classList.toggle("active", on);
   }
+  if($("tradeInOverlay")){
+    const on = page==="tradein";
+    $("tradeInOverlay").classList.toggle("open", on);
+    $("tradeInModal").classList.toggle("page-mode", on);
+  }
 }
 function showHomeView(){
   if(sellMode) setSellMode(false,true);
-  ["collectionOverlay","cardsOverlay","profileOverlay","leaderboardOverlay","questsOverlay","badgesOverlay","tradingOverlay","marketOverlay","duelOverlay"].forEach(id=>$(id).classList.remove("open","page-mode"));
-  ["collModal","cardsModal","profileModal","leaderboardModal","questsModal","badgesModal","tradingModal","marketModal","duelModal"].forEach(id=>$(id).classList.remove("page-mode"));
+  ["collectionOverlay","cardsOverlay","profileOverlay","leaderboardOverlay","questsOverlay","badgesOverlay","tradingOverlay","marketOverlay","duelOverlay","tradeInOverlay"].forEach(id=>$(id).classList.remove("open","page-mode"));
+  ["collModal","cardsModal","profileModal","leaderboardModal","questsModal","badgesModal","tradingModal","marketModal","duelModal","tradeInModal"].forEach(id=>$(id).classList.remove("page-mode"));
   $("homePage").style.display="";
   $("siteFooter").style.display="";
   document.body.style.overflow="";
@@ -5195,6 +5291,231 @@ function openQuests(){
 $("navQuests").addEventListener("click", openQuests);
 $("closeQuestsBtn").addEventListener("click", closeCollection);
 $("questCopyBtn").addEventListener("click", copyInviteLink);
+
+/* ================= TRADE IN ================= */
+const TI_MIN=3, TI_MAX=8;
+const TI_RARITY_ORDER=["Common","Uncommon","Rare","Legendary","Mythical","Apex","Secret","Exotic"];
+const TI_RARITY_POWER={Common:4,Uncommon:7,Rare:14,Legendary:22,Mythical:30,Apex:36,Secret:33,Exotic:42};
+/* Output caps: Rare/Legendary benefit the most, Mythical (and Secret) less, Apex/Exotic the least */
+const TI_TARGET_CAP={Common:0,Uncommon:0.08,Rare:1.8,Legendary:1.8,Mythical:0.55,Apex:0.18,Secret:0.35,Exotic:0.12};
+let tiPicked=new Set(), tiTab="all", tiRenderedGroups=[];
+function tiCleanVariant(inst){ return variantList(inst&&inst.variant).filter(v=>v!=="SpecialAlt"); }
+function tiStatsForCopies(list){
+  let score=0;
+  (list||[]).forEach(({card,inst})=>{
+    if(!card) return;
+    score += TI_RARITY_POWER[card.rarity]||4;
+    score += Math.min(18, variantBoostTotal(inst?inst.variant:null)*0.06);
+  });
+  const intensity = score>0 ? score/(score+120) : 0;
+  const mult={};
+  Object.keys(RARITY_INFO).forEach(r=>{ mult[r]=1+(TI_TARGET_CAP[r]||0)*intensity; });
+  return {score, intensity, mult, fourthChance:0.05+0.25*intensity, versionLuck:1+0.35*intensity, count:(list||[]).length};
+}
+function tiGroups(){
+  const byCard=new Map();
+  state.collection.forEach(inst=>{ if(!byCard.has(inst.cardId)) byCard.set(inst.cardId,[]); byCard.get(inst.cardId).push(inst); });
+  const dupeUids=new Set();
+  byCard.forEach((list,cardId)=>{
+    const card=CARD_BY_ID[cardId]; if(!card||list.length<2) return;
+    const sorted=list.slice().sort((a,b)=>(effectivePts(card,b.variant||null)-effectivePts(card,a.variant||null))||((b.pulledAt||0)-(a.pulledAt||0)));
+    sorted.slice(1).forEach(c=>dupeUids.add(c.uid));
+  });
+  const map=new Map();
+  state.collection.forEach(inst=>{
+    const card=CARD_BY_ID[inst.cardId]; if(!card) return;
+    const clean=tiCleanVariant(inst);
+    const key=card.id+"|"+clean.slice().sort().join(",");
+    if(!map.has(key)) map.set(key,{card, variant:clean, copies:[]});
+    map.get(key).copies.push(inst);
+  });
+  const groups=[...map.values()];
+  groups.forEach(g=>{
+    g.copies.sort((a,b)=>(effectivePts(g.card,a.variant||null)-effectivePts(g.card,b.variant||null))||((a.pulledAt||0)-(b.pulledAt||0)));
+    g.ptsEach=effectivePts(g.card, g.variant.length?g.variant:null);
+    g.pickedCount=g.copies.filter(c=>tiPicked.has(c.uid)).length;
+    g.dupeCopies=g.copies.filter(c=>dupeUids.has(c.uid));
+  });
+  groups.sort((a,b)=>(b.card.rank-a.card.rank)||(b.ptsEach-a.ptsEach)||a.card.name.localeCompare(b.card.name));
+  return {groups, dupeUids};
+}
+function tiPickedCopies(){
+  return state.collection.filter(c=>tiPicked.has(c.uid)).map(inst=>({card:CARD_BY_ID[inst.cardId], inst})).filter(x=>x.card);
+}
+function tiAddCopies(copies){
+  for(const c of (copies||[])){ if(tiPicked.size>=TI_MAX) break; tiPicked.add(c.uid); }
+}
+function tiRowSetCount(g,count){
+  const pickedNow=g.copies.filter(c=>tiPicked.has(c.uid)).length;
+  const others=tiPicked.size-pickedNow;
+  count=Math.max(0, Math.min(g.copies.length, TI_MAX-others, count));
+  if(count>pickedNow){
+    let need=count-pickedNow;
+    for(const c of g.copies){ if(need<=0) break; if(!tiPicked.has(c.uid)){ tiPicked.add(c.uid); need--; } }
+  } else if(count<pickedNow){
+    let need=pickedNow-count;
+    for(let i=g.copies.length-1;i>=0&&need>0;i--){ const c=g.copies[i]; if(tiPicked.has(c.uid)){ tiPicked.delete(c.uid); need--; } }
+  }
+}
+function renderTradeIn(){
+  const ownedUids=new Set(state.collection.map(c=>c.uid));
+  tiPicked.forEach(u=>{ if(!ownedUids.has(u)) tiPicked.delete(u); });
+  const {groups}=tiGroups();
+  const q=(($("tiSearch")||{}).value||"").trim().toLowerCase();
+  const filtered=groups.filter(g=>{
+    if(tiTab==="dupes" && !g.dupeCopies.length) return false;
+    if(tiTab==="picked" && !g.pickedCount) return false;
+    if(q && !(g.card.name.toLowerCase().includes(q)||(g.card.handle||"").toLowerCase().includes(q))) return false;
+    return true;
+  });
+  tiRenderedGroups=filtered;
+  const totalPicked=tiPicked.size;
+  $("tiList").innerHTML=filtered.map((g,idx)=>{
+    const card=g.card, picked=g.pickedCount;
+    const thumbImg = deadAvatars.has(card.avatar) ? "" : '<img src="'+esc(card.avatar)+'" alt="" loading="lazy" onerror="this.remove()">';
+    return '<div class="ti-row ti-item'+(picked?' picked':'')+'">'
+      +'<input type="checkbox" class="ti-check" data-ti-check="'+idx+'"'+(picked===g.copies.length?' checked':'')+'>'
+      +'<div class="ti-thumb" style="--rc:'+card.color+'"><span>'+esc(card.initials)+'</span>'+thumbImg+'</div>'
+      +'<div class="ti-name" title="'+esc(card.handle||"")+'">'+esc(card.name)+'</div>'
+      +'<div class="ti-ver">'+esc(g.variant.length?g.variant.join(" + "):"Standard")+'</div>'
+      +'<div class="ti-rar" style="color:'+esc(card.color)+'">'+esc(card.rarity)+'</div>'
+      +'<div class="ti-owned">×'+g.copies.length+'</div>'
+      +'<div class="ti-step"><button type="button" data-ti-dec="'+idx+'"'+(picked<=0?' disabled':'')+'>−</button><span>'+picked+'</span><button type="button" data-ti-inc="'+idx+'"'+((picked>=g.copies.length||totalPicked>=TI_MAX)?' disabled':'')+'>+</button></div>'
+      +'<div class="ti-pts">'+g.ptsEach.toLocaleString()+'</div>'
+      +'<div class="ti-total">'+(picked?(g.ptsEach*picked).toLocaleString():"—")+'</div>'
+      +'</div>';
+  }).join("");
+  document.querySelectorAll("[data-ti-check]").forEach(cb=>{
+    const g=tiRenderedGroups[Number(cb.getAttribute("data-ti-check"))];
+    if(g) cb.indeterminate = g.pickedCount>0 && g.pickedCount<g.copies.length;
+  });
+  const empty=$("tiEmpty");
+  if(!filtered.length){
+    empty.style.display="";
+    empty.textContent = state.collection.length ? "No cards match." : "You don't own any cards yet — open a pack first!";
+  } else empty.style.display="none";
+  const pickedCopies=tiPickedCopies();
+  const stats=tiStatsForCopies(pickedCopies);
+  $("tiCount").textContent=pickedCopies.length+"/"+TI_MAX+" cards selected"+((pickedCopies.length>0&&pickedCopies.length<TI_MIN)?" · pick at least "+TI_MIN:"");
+  $("tiPackOdds").textContent=pickedCopies.length ? ("3–4 cards · ~"+Math.round(stats.fourthChance*100)+"% chance of a 4th") : "3 cards · ~5% chance of a 4th";
+  const counts={};
+  pickedCopies.forEach(({card})=>{ counts[card.rarity]=(counts[card.rarity]||0)+1; });
+  const segBg=r=>r==="Exotic"?"linear-gradient(90deg,#ef4444,#facc15,#22c55e,#38bdf8,#a855f7)":RARITY_INFO[r].color;
+  $("tiBar").innerHTML=pickedCopies.length ? TI_RARITY_ORDER.filter(r=>counts[r]).map(r=>'<i style="width:'+(counts[r]/pickedCopies.length*100)+'%;background:'+segBg(r)+'"></i>').join("") : "";
+  $("tiLegend").innerHTML=pickedCopies.length ? TI_RARITY_ORDER.filter(r=>counts[r]).map(r=>'<span><span class="dot" style="background:'+segBg(r)+'"></span>'+r+' ×'+counts[r]+'</span>').join("") : "No cards selected yet";
+  $("tiPtsTotal").textContent=pickedCopies.reduce((s,{card,inst})=>s+effectivePts(card,inst.variant||null),0).toLocaleString()+" pts";
+  $("tiTradeBtn").disabled = pickedCopies.length<TI_MIN || pickedCopies.length>TI_MAX;
+}
+function openTradeIn(){
+  showHomeView();
+  const ov=$("tradeInOverlay");
+  ov.classList.add("open","page-mode");
+  $("tradeInModal").classList.add("page-mode");
+  $("homePage").style.display="none";
+  $("siteFooter").style.display="none";
+  document.body.style.overflow="";
+  setNavActive("tradein");
+  window.scrollTo(0,0);
+  renderTradeIn();
+}
+function executeTradeIn(){
+  const picked=tiPickedCopies();
+  if(picked.length<TI_MIN||picked.length>TI_MAX){ toast("Pick at least "+TI_MIN+" cards to trade in (max "+TI_MAX+")."); return; }
+  const stats=tiStatsForCopies(picked);
+  const pickedUids=new Set(picked.map(p=>p.inst.uid));
+  state.collection=state.collection.filter(c=>!pickedUids.has(c.uid));
+  tiPicked.clear();
+  const cardCount = Math.random()<stats.fourthChance ? 4 : 3;
+  pendingFirstEditions=new Set(); batchSignedPulls=0; batchFirstPulls=0;
+  const seen=new Set(state.collection.map(c=>c.cardId));
+  const seenHolo=new Set(state.collection.filter(c=>variantList(c.variant).includes("Holo")).map(c=>c.cardId));
+  const seenFx=new Set(state.collection.flatMap(c=>variantList(c.variant).map(v=>c.cardId+"|"+v)));
+  const pulls=[];
+  for(let i=0;i<cardCount;i++){
+    const def=pullOne(false, 0, 1, stats.mult);
+    const isNew=!seen.has(def.id); seen.add(def.id);
+    let variant=rollVariant(false, def, stats.versionLuck);
+    if(Array.isArray(SPECIAL_ART[def.name]) && variantList(variant).includes("Special") && Math.random()<0.5) variant=[...variantList(variant),"SpecialAlt"];
+    const vList=variantList(variant).filter(v=>v!=="SpecialAlt");
+    const isNewHolo=vList.includes("Holo") && !seenHolo.has(def.id);
+    if(vList.includes("Holo")) seenHolo.add(def.id);
+    const newFxName=vList.find(v=>!seenFx.has(def.id+"|"+v))||null;
+    vList.forEach(v=>seenFx.add(def.id+"|"+v));
+    pulls.push({def, isNew, isNewHolo, isNewFx:!!newFxName, newFxName, uid:uid(), variant});
+  }
+  state.packsOpened=(state.packsOpened||0)+1;
+  pulls.forEach(p=>state.collection.push({uid:p.uid, cardId:p.def.id, pulledAt:Date.now(), variant:p.variant}));
+  ensureBadgeData();
+  pulls.forEach(p=>{
+    if(p.def.rarity==="Rare") state.badgeStats.everRare=true;
+    if(p.def.rarity==="Legendary") state.badgeStats.everLegendary=true;
+    if(p.def.rarity==="Mythical") state.badgeStats.everMythical=true;
+    if(p.def.rarity==="Secret") state.badgeStats.everSecret=true;
+    if(p.def.rarity==="Apex") state.badgeStats.everApex=true;
+    if(p.def.rarity==="Exotic") state.badgeStats.everExotic=true;
+    if(variantList(p.variant).includes("Signed")) state.signedPulls=(state.signedPulls||0)+1;
+    if(variantList(p.variant).includes("1st Edition")) state.firstEditionPulls=(state.firstEditionPulls||0)+1;
+    if(variantList(p.variant).includes("Holo")){
+      state.badgeStats.everHolo=true;
+      state.badgeStats.holoPulls=(state.badgeStats.holoPulls||0)+1;
+      if(!state.badgeStats.holoUniqueIds.includes(p.def.id)) state.badgeStats.holoUniqueIds.push(p.def.id);
+    }
+    if(p.def.rank>=4){
+      state.pullHistory=state.pullHistory||[];
+      state.pullHistory.push({cardId:p.def.id, variant:p.variant||null, pulledAt:Date.now()});
+    }
+  });
+  state.pullHistory=(state.pullHistory||[]).slice(-30);
+  checkBadges(false);
+  bumpQuestStats(s=>{
+    s.packsOpened=(s.packsOpened||0)+1;
+    pulls.forEach(p=>{
+      s.pullsTotal=(s.pullsTotal||0)+1;
+      if(p.def.rank>=5) s.mythicOrRarerPulled=(s.mythicOrRarerPulled||0)+1;
+      if(p.def.rarity==="Legendary") s.legendaryPulled=(s.legendaryPulled||0)+1;
+      if(p.def.rarity==="Secret") s.secretPulled=(s.secretPulled||0)+1;
+      if(variantList(p.variant).includes("Holo")) s.holoPulled=(s.holoPulled||0)+1;
+      if(variantList(p.variant).includes("Jolly")) s.jollyPulled=(s.jollyPulled||0)+1;
+    });
+  }, true);
+  save();
+  revealedCount=0;
+  showHomeView();
+  resetPackUI();
+  $("foilPack").style.display="none";
+  $("tearHint").style.display="none";
+  showReveal(pulls, "multi");
+}
+$("sideTradeInBtn").addEventListener("click", openTradeIn);
+$("closeTradeInBtn").addEventListener("click", closeCollection);
+$("tiList").addEventListener("click", e=>{
+  const inc=e.target.closest("[data-ti-inc]"), dec=e.target.closest("[data-ti-dec]");
+  if(inc){ const g=tiRenderedGroups[Number(inc.getAttribute("data-ti-inc"))]; if(g) tiRowSetCount(g, g.copies.filter(c=>tiPicked.has(c.uid)).length+1); renderTradeIn(); return; }
+  if(dec){ const g=tiRenderedGroups[Number(dec.getAttribute("data-ti-dec"))]; if(g) tiRowSetCount(g, g.copies.filter(c=>tiPicked.has(c.uid)).length-1); renderTradeIn(); return; }
+});
+$("tiList").addEventListener("change", e=>{
+  const cb=e.target.closest("[data-ti-check]"); if(!cb) return;
+  const g=tiRenderedGroups[Number(cb.getAttribute("data-ti-check"))]; if(!g) return;
+  tiRowSetCount(g, cb.checked?g.copies.length:0);
+  renderTradeIn();
+});
+$("tiSelectShown").addEventListener("click", ()=>{ tiRenderedGroups.forEach(g=>tiAddCopies(g.copies)); renderTradeIn(); });
+$("tiSelectDupes").addEventListener("click", ()=>{
+  const {dupeUids}=tiGroups();
+  const cands=state.collection.filter(c=>dupeUids.has(c.uid)&&!tiPicked.has(c.uid))
+    .map(inst=>({card:CARD_BY_ID[inst.cardId], inst})).filter(x=>x.card)
+    .sort((a,b)=>(effectivePts(a.card,a.inst.variant||null)-effectivePts(b.card,b.inst.variant||null))||(a.card.rank-b.card.rank));
+  tiAddCopies(cands.map(x=>x.inst));
+  renderTradeIn();
+});
+$("tiClear").addEventListener("click", ()=>{ tiPicked.clear(); renderTradeIn(); });
+document.querySelectorAll("[data-ti-tab]").forEach(btn=>btn.addEventListener("click", ()=>{
+  tiTab=btn.getAttribute("data-ti-tab");
+  document.querySelectorAll("[data-ti-tab]").forEach(b=>b.classList.toggle("on", b===btn));
+  renderTradeIn();
+}));
+$("tiSearch").addEventListener("input", renderTradeIn);
+$("tiTradeBtn").addEventListener("click", executeTradeIn);
 
 /* ================= DISCORD LOGIN (OAuth2 implicit, no secret needed) ================= */
 function discordAvatarUrl(u){
