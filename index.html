@@ -1162,7 +1162,7 @@
     <span class="nav-pill" id="orbPill" style="cursor:pointer" title="Your orbs — click to open the orb tab. Packs cost 150 orbs."><span class="orb-cluster" aria-hidden="true"><span class="orb-dot"></span><span class="orb-dot"></span><span class="orb-dot"></span></span><span id="orbCount">500</span></span>
     <div class="daily-orb-bubble" id="dailyOrbBubble" style="display:none">
       <div class="daily-orb-row"><span class="orb-cluster xs" aria-hidden="true"><span class="orb-dot"></span><span class="orb-dot"></span><span class="orb-dot"></span></span><span class="daily-orb-title">Daily 500 orbs</span><button type="button" class="daily-orb-x" id="dailyOrbCloseBtn" aria-label="Dismiss daily orbs">✕</button></div>
-      <button type="button" class="daily-orb-btn" id="dailyOrbClaimBtn">Obtain</button>
+      <button type="button" class="daily-orb-btn" id="dailyOrbClaimBtn">Claim</button>
     </div>
   </span>
   <span id="discordArea"></span>
@@ -2290,7 +2290,7 @@ const DISCORD_CLIENT_ID = "1579479276078497886";
 const TEMP_DISABLE_LOGIN_GATE = true;
 /* Game version — bump this AND version.txt on every deploy so open games notice the update,
    show the top banner, refresh, and update automatically. */
-const GAME_VERSION = "1.157.0";
+const GAME_VERSION = "1.158.0";
 let updateCheckStarted=false, updateReloading=false;
 async function checkForGameUpdate(){
   if(updateReloading) return null;
