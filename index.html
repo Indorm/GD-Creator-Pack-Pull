@@ -2290,7 +2290,7 @@ const DISCORD_CLIENT_ID = "1579479276078497886";
 const TEMP_DISABLE_LOGIN_GATE = true;
 /* Game version — bump this AND version.txt on every deploy so open games notice the update,
    show the top banner, refresh, and update automatically. */
-const GAME_VERSION = "1.160.0";
+const GAME_VERSION = "1.161.0";
 let updateCheckStarted=false, updateReloading=false;
 async function checkForGameUpdate(){
   if(updateReloading) return null;
@@ -2662,7 +2662,7 @@ function pullRate(card){
 }
 function fmtRate(card){
   const r = pullRate(card);
-  return fmtPct(r) + " pull rate";
+  return fmtPct(r, card.rarity==="Exotic") + " pull rate";
 }
 function tierChancePct(card){
   /* natural (whole-tier) chance; Apex is shown at its natural 1 in 2500, as in the chances popup */
@@ -4537,7 +4537,7 @@ function openCardChances(){
     const dispChance=r==="Apex"?100/2500:info.chance;
     const oneIn=100/dispChance;
     const oneInTxt="1 in "+(oneIn>=100?Math.round(oneIn).toLocaleString():Math.round(oneIn*10)/10);
-    const pctTxt=fmtPct(dispChance);
+    const pctTxt=fmtPct(dispChance, r==="Exotic");
     const rowStyle=r==="Exotic"
       ? 'cursor:default;margin-bottom:8px'
       : 'border-color:#263048;cursor:default;margin-bottom:8px';
@@ -4555,7 +4555,7 @@ function openCardChances(){
     +["Secret"].map(rowFor).join("")
     +'<div style="font-weight:900;font-size:13px;letter-spacing:1.5px;color:#8b98b5;margin:14px 2px 8px">Versions:</div>'
     +["Jolly","Holo","Special","Signed","Prismatic","Icon","1st Edition"].map(effectRowFor).join("")
-    +'<div class="small" style="margin-top:2px;line-height:1.6">Rolled per card, on top of its rarity — any effect: <b>'+fmtPct(totalEffectChance)+'</b> total (Normal '+fmtPct(100-totalEffectChance)+'). With <b>Open All</b>, each effect drops by 1% (min 0%): '+["Jolly","Holo","Special","Signed","Prismatic","Icon","1st Edition"].map(n=>n+" "+(Math.round(Math.max(0,EFFECTS[n].chance-1)*10)/10)+"%").join(" · ")+'.</div>';
+    +'<div class="small" style="margin-top:2px;line-height:1.6">Rolled per card, on top of its rarity — any effect: <b>'+fmtPct(totalEffectChance,true)+'</b> total (Normal '+fmtPct(100-totalEffectChance,true)+'). With <b>Open All</b>, each effect drops by 1% (min 0%): '+["Jolly","Holo","Special","Signed","Prismatic","Icon","1st Edition"].map(n=>n+" "+(Math.round(Math.max(0,EFFECTS[n].chance-1)*10)/10)+"%").join(" · ")+'.</div>';
   $("chancesOverlay").classList.add("open");
 }
 $("viewChancesBtn").addEventListener("click", openCardChances);
@@ -4729,13 +4729,13 @@ $("closeLeaderboardBtn").addEventListener("click", closeCollection);
 /* ================= CARD DETAIL VIEW (click any card) ================= */
 let currentDetailId=null, detailReturn="home", currentDetailVariant=null;
 let detailTilt={x:0,y:0}, detailFlipped=false;
-function fmtPct(v){ return v.toFixed(7).replace(/\.?0+$/,"") + "%"; }
-function chanceTextFromPct(pctPerCard){
+function fmtPct(v, extra){ return extra ? v.toFixed(7).replace(/\.?0+$/,"") + "%" : (Math.round(v*100)/100) + "%"; }
+function chanceTextFromPct(pctPerCard, extra){
   const p=pctPerCard/100;
   const packPct=(1-Math.pow(1-p,3))*100;
   const oneIn=Math.max(1,Math.round(100/pctPerCard));
   const packOneIn=Math.max(1,Math.round(100/packPct));
-  return fmtPct(pctPerCard)+" per card (1 in "+oneIn.toLocaleString()+") · "+fmtPct(packPct)+" per pack (1 in "+packOneIn.toLocaleString()+")";
+  return fmtPct(pctPerCard,extra)+" per card (1 in "+oneIn.toLocaleString()+") · "+fmtPct(packPct,extra)+" per pack (1 in "+packOneIn.toLocaleString()+")";
 }
 function applyDetailTransform(instant){
   const el=$("detailCard3d");
@@ -4811,7 +4811,7 @@ function renderDetail(cardId, variantHint){
   rarEl.style.color = card.rarity==="Exotic" ? "" : card.color;
   const firstPulled = n>0 ? new Date(Math.min(...mine.map(c=>c.pulledAt))).toLocaleDateString() : "—";
   const ownText = n>0 ? countParts : "None yet";
-  const dropText=(vList.length?'<span class="muted">Natural:</span> ':"")+chanceTextFromPct(rate)+(vList.length?'<br><span class="muted">With '+vList.map(esc).join(", ")+':</span> '+vList.map(v=>chanceTextFromPct(rate*EFFECTS[v].chance/100)).join("<br>"):"");
+  const dropText=(vList.length?'<span class="muted">Natural:</span> ':"")+chanceTextFromPct(rate, card.rarity==="Exotic")+(vList.length?'<br><span class="muted">With '+vList.map(esc).join(", ")+':</span> '+vList.map(v=>chanceTextFromPct(rate*EFFECTS[v].chance/100,true)).join("<br>"):"");
   const rows=[
     ["Creator", esc(card.name)],
     ["YouTube", card.yt ? '<a class="art-handle" style="font-size:13px;margin:0" href="'+esc(card.yt)+'" target="_blank" rel="noopener">▶ @'+esc(handleFor(card.name, card.rarity))+'</a>' : '<span class="muted">No YouTube profile</span>'],
