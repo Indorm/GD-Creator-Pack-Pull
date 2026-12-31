@@ -182,6 +182,12 @@
   .flip-card.single-stage-card.single-dismissed{transform:translateX(-125%) rotate(-6deg);opacity:0;transition:transform .45s ease-in,opacity .45s ease-in}
   .single-counter{text-align:center;color:#8492ad;font-weight:900;letter-spacing:2.5px;margin-top:20px;font-size:13px}
   .single-hint{text-align:center;color:#c7d0e4;font-weight:800;margin-top:7px;font-size:14.5px}
+  /* after the last flip: all pulled cards shown, best one highlighted */
+  .single-summary{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:6px;padding-top:38px}
+  .single-summary .flip-card{flex:0 0 auto;margin:0 0 42px}
+  .flip-card.best-pull{transform:scale(1.08);z-index:3}
+  .flip-card.best-pull .face-front{box-shadow:inset 0 0 0 3px #fbbf24,0 0 38px #f59e0baa}
+  .best-pull-label{position:absolute;left:50%;top:-38px;transform:translateX(-50%);background:linear-gradient(180deg,#fde68a,#f59e0b);color:#451a03;font-weight:900;font-size:12px;letter-spacing:1.4px;text-transform:uppercase;padding:6px 14px;border-radius:999px;white-space:nowrap;box-shadow:0 4px 14px #000a;z-index:9}
   @media(max-width:760px){.pack-overlay .reveal-row.grid6{grid-template-columns:repeat(6,156px)}}
   .pack-overlay-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
   #afterOpen.sticky-bar{position:sticky;bottom:12px;z-index:20;background:rgba(4,6,12,.82);backdrop-filter:blur(6px);border:1.5px solid #263048;border-radius:16px;padding:12px 14px;box-shadow:0 12px 30px #000a}
@@ -2260,7 +2266,7 @@ const DISCORD_CLIENT_ID = "1579479276078497886";
 const TEMP_DISABLE_LOGIN_GATE = true;
 /* Game version — bump this AND version.txt on every deploy so open games notice the update,
    show the top banner, refresh, and update automatically. */
-const GAME_VERSION = "1.119.0";
+const GAME_VERSION = "1.120.0";
 let updateCheckStarted=false, updateReloading=false;
 async function checkForGameUpdate(){
   if(updateReloading) return null;
@@ -3492,8 +3498,30 @@ function showSingleReveal(pulls){
   row.appendChild(stage); row.appendChild(counter); row.appendChild(hint);
   function finishSingleReveal(){
     singleTimers.forEach(clearTimeout); singleTimers=[]; singleLocked=false;
-    stage.innerHTML=""; counter.textContent=""; hint.textContent="";
+    stage.style.display="none"; stage.innerHTML="";
+    counter.remove(); hint.remove();
+    /* show all pulled cards face-up, with the best one highlighted */
+    const bestIdx=bestEntry?pulls.indexOf(bestEntry):-1;
+    const sum=document.createElement("div");
+    sum.className="single-summary"; sum.id="singleSummary";
+    pulls.forEach((p,i)=>{
+      const card=p.def;
+      const el=document.createElement("div");
+      el.className="flip-card flipped r-"+card.rarity+variantClass(p.variant)+(i===bestIdx?" best-pull":"");
+      el.innerHTML=
+        '<div class="flip-inner">'+
+          '<div class="face face-back">'+cardBackHTML()+'</div>'+
+          '<div class="face face-front" style="--rc:'+card.color+'">'+artMediaHTML(card,"",p.variant)+artFootHTML(card,{variant:p.variant})+'</div>'+
+        '</div>'+
+        ((p.isNew||p.isNewHolo||p.isNewFx)?'<span class="new-below-label '+(p.isNew?"below-new":"below-holo")+'">'+(p.isNew?"New":variantList(p.variant).includes("Holo")&&p.isNewHolo?"New holo":esc(p.newFxName||""))+'</span>':'')+
+        (card.rank>=4?'<span class="odds-above-label">'+cardOddsText(card)+'</span>':'')+
+        (i===bestIdx?'<span class="best-pull-label">★ Best pull</span>':'');
+      sum.appendChild(el);
+    });
+    row.appendChild(sum);
     showBestPull();
+    const bestEl=sum.querySelector(".best-pull");
+    if(bestEl && bestPull){ const t=setTimeout(()=>{ if(bestEl.isConnected) spotlightCard(bestEl, bestPull); },350); singleTimers.push(t); }
     $("afterOpen").style.display="block";
     $("openAnotherBtn").style.display=canOpenPacks()?"":"none";
     $("openAnotherCount").textContent=(state.bonusPacks||0)>0?(state.bonusPacks||0):packsAffordable();
