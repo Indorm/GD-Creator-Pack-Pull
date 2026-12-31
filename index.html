@@ -426,6 +426,8 @@
   .copy-badge{display:inline-block;background:#f59e0b;color:#1c1206;font-size:10px;font-weight:900;border-radius:6px;padding:2px 7px;margin-left:7px;vertical-align:2px;box-shadow:0 1px 4px #0008}
   .art-handle{display:inline-block;font-size:11.5px;color:#9aa3b5;text-decoration:none;font-weight:700;margin-top:3px}
   .art-handle:hover{color:#5eead4}
+  .art-version-text{font-size:11.5px;color:#9aa3b5;font-weight:700;line-height:1.25;margin-top:1px}
+  .v-1st-edition .art-version-text{color:#5a3e12}
   .art-note{display:block;font-size:9.5px;color:#fcd34d;font-weight:700;margin-top:1px}
   .art-pts{margin-left:auto;text-align:right;flex:none}
   .art-pts .pts{font-size:12.5px;font-weight:900;color:var(--rc);white-space:nowrap}
@@ -2286,7 +2288,7 @@ const DISCORD_CLIENT_ID = "1579479276078497886";
 const TEMP_DISABLE_LOGIN_GATE = true;
 /* Game version — bump this AND version.txt on every deploy so open games notice the update,
    show the top banner, refresh, and update automatically. */
-const GAME_VERSION = "1.130.0";
+const GAME_VERSION = "1.131.0";
 let updateCheckStarted=false, updateReloading=false;
 async function checkForGameUpdate(){
   if(updateReloading) return null;
@@ -3079,18 +3081,16 @@ function artFootHTML(card, opts={}){
     '<a class="art-handle" href="'+esc(card.yt)+'" target="_blank" rel="noopener" title="Open '+esc(card.name)+' on YouTube">@'+esc(handleFor(card.name, card.rarity))+'</a>';
   const copies = opts.copiesText ? '<span class="art-handle" style="cursor:default">'+esc(opts.copiesText)+'</span>' : "";
   const vListB=variantList(opts.variant);
-  /* only the percentage points modifier at the bottom-right (the version name is already in the bubble below the name) */
+  /* only the percentage points modifier at the bottom-right (the version name is in the small grey text below the name) */
   const vBoostTotal=variantBoostTotal(vListB);
   const vBoost = (vListB.length && vBoostTotal) ? '<span class="rate" style="color:'+(EFFECTS[vListB[0]]?EFFECTS[vListB[0]].color||"#fbbf24":"#fbbf24")+'">+'+vBoostTotal+'%</span>' : "";
-  const vBubble = vListB.length===1
-    ? '<span class="art-variant-below vtag-'+slug(vListB[0])+'">'+esc(vListB[0])+'</span>'
-    : vListB.length ? '<div class="version-bubbles"><span class="version-bubble" style="background:linear-gradient(90deg,'+vListB.map(v=>EFFECTS[v]?EFFECTS[v].color:"#fbbf24").join(",")+')">'+vListB.map(v=>'<span>'+esc(v)+'</span>').join(" + ")+'</span></div>' : "";
+  const vText = vListB.length ? '<div class="art-version-text">'+vListB.map(v=>esc(v)).join(" + ")+'</div>' : "";
   const rate = opts.rate ? '<span class="rate">'+fmtRate(card)+'</span>' : "";
   const copyBadge = opts.copies>1 ? '<span class="copy-badge">×'+opts.copies+'</span>' : "";
   const ptsShown = (opts.ptsOverride!=null) ? opts.ptsOverride : effectivePts(card, opts.variant||null);
   const thanksLine = (card.name==="Wooting") ? '<div class="art-thanks">Thank you Wooting</div>' : "";
   return '<div class="art-foot">'+
-    '<div class="art-name" title="'+esc(card.name)+'">'+esc(card.name)+copyBadge+'</div>'+vBubble+thanksLine+
+    '<div class="art-name" title="'+esc(card.name)+'">'+esc(card.name)+copyBadge+'</div>'+vText+thanksLine+
     '<div class="art-subrow"><div style="min-width:0">'+yt+copies+'</div><div class="art-pts"><span class="pts">'+ptsShown+' pts</span>'+vBoost+rate+'</div></div></div>';
 }
 function rarityPill(card){
