@@ -2288,7 +2288,7 @@ const DISCORD_CLIENT_ID = "1579479276078497886";
 const TEMP_DISABLE_LOGIN_GATE = true;
 /* Game version — bump this AND version.txt on every deploy so open games notice the update,
    show the top banner, refresh, and update automatically. */
-const GAME_VERSION = "1.132.0";
+const GAME_VERSION = "1.133.0";
 let updateCheckStarted=false, updateReloading=false;
 async function checkForGameUpdate(){
   if(updateReloading) return null;
@@ -2700,6 +2700,80 @@ const VERSION_PAIRS = {
   "1st Edition": ["Holo"],
 };
 const VERSION_ORDER = ["Holo","Jolly","Prismatic","Signed","Special","Icon","1st Edition"];
+/* Fonts for hand-authored Signed signatures */
+const SIG_FONTS = [
+  "'Segoe Script','Brush Script MT','Palatino Linotype',cursive",
+  "'Bradley Hand','Segoe Print','Comic Sans MS',cursive",
+  "'Lucida Handwriting','Apple Chancery','Brush Script MT',cursive",
+  "'Mistral','Brush Script MT','Segoe Script',cursive",
+  "'Papyrus','Segoe Print','Comic Sans MS',fantasy",
+  "'Comic Sans MS','Comic Neue','Chalkboard SE',cursive",
+  "Georgia,'Palatino Linotype',serif",
+  "'Palatino Linotype','Book Antiqua',Georgia,serif"
+];
+/* The 50 Signed cards (10 Common / 10 Uncommon / 10 Rare / 20 others). Only these cards can roll Signed.
+   Keys: name -> {f font index, s size, i ink, l underline ink, u underline style (0 none), a angle, p placement, t style, w weight, ls letter-spacing, sk skew} */
+const SIGNED_SIGS = {
+  /* Common */
+  "Riot": {"f":0,"s":48,"i":"#fbbf24","u":0,"a":-15,"p":2,"t":"italic","ls":1,"sk":-6},
+  "Viprin": {"f":3,"s":54,"i":"#fde68a","u":0,"a":2,"p":2,"t":"italic","w":600,"ls":1.5,"sk":5},
+  "Krmal": {"f":1,"s":40,"i":"#fde68a","u":5,"a":3,"p":0,"t":"italic","l":"#f59e0b","ls":2,"sk":-6},
+  "Zobros": {"f":6,"s":42,"i":"#f59e0b","u":0,"a":4,"p":0,"t":"italic","w":400,"ls":0.5,"sk":5},
+  "Tride": {"f":2,"s":40,"i":"#fbbf24","u":0,"a":-9,"p":0,"t":"italic"},
+  "Mulpan": {"f":7,"s":44,"i":"#ffffff","u":1,"a":-2,"p":3,"t":"italic","l":"#e2e8f0","w":600},
+  "Lemon": {"f":4,"s":42,"i":"#fde68a","u":0,"a":-3,"p":4,"t":"normal","sk":-3},
+  "Juniper": {"f":5,"s":46,"i":"#fbbf24","u":0,"a":6,"p":3,"t":"normal","w":700,"ls":1,"sk":-3},
+  "NexusGD": {"f":3,"s":43,"i":"#fbbf24","u":0,"a":1,"p":3,"t":"italic","w":600,"ls":1.5},
+  "TrusTa": {"f":1,"s":44,"i":"#f59e0b","u":3,"a":-1,"p":0,"t":"normal","l":"#b45309","sk":-3},
+  /* Uncommon */
+  "Doggie": {"f":6,"s":51,"i":"#f8fafc","u":0,"a":2,"p":0,"t":"italic","w":600,"ls":0.5,"sk":3},
+  "Etzer": {"f":2,"s":44,"i":"#fef3c7","u":0,"a":-17,"p":0,"t":"italic","w":600,"ls":1},
+  "Wulzy": {"f":7,"s":54,"i":"#fde68a","u":0,"a":7,"p":2,"t":"italic","w":400,"ls":0.5,"sk":3},
+  "MindCap": {"f":4,"s":38,"i":"#ffffff","u":2,"a":8,"p":0,"t":"italic","l":"#e2e8f0","w":600,"sk":-3},
+  "iMist": {"f":5,"s":42,"i":"#f59e0b","u":0,"a":7,"p":0,"t":"normal","w":700,"ls":1,"sk":-6},
+  "GrenadeOfTacos": {"f":0,"s":28,"i":"#f8fafc","u":0,"a":-7,"p":4,"t":"italic","ls":2,"sk":-3},
+  "Chill Guy": {"f":1,"s":33,"i":"#fbbf24","u":0,"a":7,"p":0,"t":"italic","w":600,"ls":1,"sk":-3},
+  "Hover": {"f":6,"s":54,"i":"#f8fafc","u":7,"a":4,"p":0,"t":"italic","l":"#cbd5e1","w":400,"ls":1},
+  "RippyDoggy": {"f":2,"s":33,"i":"#fde68a","u":0,"a":-9,"p":0,"t":"italic","ls":2,"sk":5},
+  "Jynxi": {"f":7,"s":54,"i":"#fde68a","u":0,"a":-12,"p":0,"t":"italic","w":400,"sk":3},
+  /* Rare */
+  "Npesta": {"f":4,"s":40,"i":"#fde68a","u":0,"a":2,"p":3,"t":"normal","ls":2,"sk":5},
+  "EVW": {"f":5,"s":48,"i":"#ffffff","u":4,"a":5,"p":1,"t":"normal","l":"#e2e8f0","w":700,"ls":2,"sk":5},
+  "Dorami": {"f":0,"s":44,"i":"#fef3c7","u":0,"a":-17,"p":0,"t":"normal","ls":0.5},
+  "EndLevel": {"f":3,"s":37,"i":"#fef3c7","u":0,"a":3,"p":2,"t":"italic","ls":1,"sk":-3},
+  "ItsHybrid": {"f":6,"s":36,"i":"#fbbf24","u":0,"a":-1,"p":2,"t":"italic","w":400},
+  "Dj Nate": {"f":2,"s":43,"i":"#ffffff","u":0,"a":-18,"p":0,"t":"normal","w":600,"sk":-3},
+  "ZoinkLive": {"f":7,"s":36,"i":"#ffffff","u":6,"a":2,"p":0,"t":"italic","l":"#e2e8f0","w":600,"ls":2,"sk":-3},
+  "KingSammeLive": {"f":4,"s":29,"i":"#ffffff","u":0,"a":3,"p":2,"t":"italic","ls":1,"sk":3},
+  "Iris": {"f":5,"s":59,"i":"#f59e0b","u":0,"a":1,"p":0,"t":"normal","w":700,"ls":0.5,"sk":-3},
+  "Nacho21": {"f":0,"s":43,"i":"#f59e0b","u":0,"a":3,"p":3,"t":"italic","w":600,"ls":0.5,"sk":3},
+  /* Legendary */
+  "Zoink": {"f":3,"s":48,"i":"#fbbf24","u":1,"a":-6,"p":0,"t":"italic","l":"#d97706","w":600},
+  "Serponge": {"f":1,"s":49,"i":"#fef3c7","u":0,"a":-12,"p":0,"t":"italic","w":600,"ls":2},
+  "Knobbelboy": {"f":2,"s":35,"i":"#fde68a","u":0,"a":3,"p":0,"t":"italic","ls":2,"sk":-6},
+  "AirBound": {"f":7,"s":49,"i":"#f59e0b","u":0,"a":-16,"p":0,"t":"italic","w":600,"sk":3},
+  "Cursed": {"f":4,"s":48,"i":"#fbbf24","u":5,"a":3,"p":2,"t":"italic","l":"#d97706","w":600,"sk":-6},
+  "OniLink": {"f":5,"s":38,"i":"#fbbf24","u":0,"a":-13,"p":1,"t":"normal","w":700,"ls":2},
+  "AbstractDark": {"f":0,"s":32,"i":"#f8fafc","u":0,"a":4,"p":3,"t":"italic","sk":5},
+  "Apunch": {"f":3,"s":48,"i":"#f8fafc","u":0,"a":-18,"p":1,"t":"italic","ls":1,"sk":-6},
+  /* Mythical */
+  "Amplitron": {"f":1,"s":35,"i":"#fbbf24","u":3,"a":-12,"p":0,"t":"normal","l":"#d97706","ls":1.5,"sk":5},
+  "SyQual": {"f":6,"s":42,"i":"#fbbf24","u":0,"a":-11,"p":4,"t":"italic","w":400,"ls":0.5,"sk":5},
+  "Robtop": {"f":7,"s":54,"i":"#f59e0b","u":0,"a":2,"p":0,"t":"italic","w":400,"ls":0.5},
+  "SrGuillester": {"f":4,"s":35,"i":"#ffffff","u":0,"a":-13,"p":2,"t":"italic","ls":1.5,"sk":-6},
+  "CairoX": {"f":5,"s":44,"i":"#f8fafc","u":2,"a":0,"p":0,"t":"normal","l":"#cbd5e1","w":700,"sk":5},
+  "CDmusic": {"f":0,"s":37,"i":"#fbbf24","u":0,"a":2,"p":2,"t":"italic","ls":0.5,"sk":5},
+  /* Apex */
+  "Michigun": {"f":3,"s":46,"i":"#fef3c7","u":0,"a":-15,"p":4,"t":"italic","ls":0.5},
+  "CuLuC": {"f":1,"s":48,"i":"#f8fafc","u":0,"a":-5,"p":3,"t":"italic","ls":0.5},
+  /* Secret */
+  "Dweller": {"f":6,"s":46,"i":"#fbbf24","u":0,"a":-2,"p":3,"t":"italic","w":400,"ls":2},
+  "Wooting": {"f":2,"s":43,"i":"#fbbf24","u":7,"a":5,"p":4,"t":"italic","l":"#d97706","w":600,"ls":1.5,"sk":3},
+  "Hybrid": {"f":4,"s":54,"i":"#fbbf24","u":0,"a":3,"p":0,"t":"italic","w":600,"ls":0.5,"sk":-6},
+  /* Exotic */
+  "The purgatori": {"f":5,"s":29,"i":"#f59e0b","u":0,"a":-11,"p":4,"t":"normal","w":700,"ls":1,"sk":-3}
+};
+function signedAllowedFor(def){ return !def || !!(typeof SIGNED_SIGS!=="undefined" && SIGNED_SIGS[def.name]); }
 function variantList(v){
   if(!v) return [];
   if(Array.isArray(v)) return v.filter(Boolean);
@@ -2732,7 +2806,7 @@ function rollVariant(openAll, def){
   for(const [k,ch] of order){
     if(r<ch){
       if(k==="Signed"){
-        if(!signedPullAllowed()) return null;
+        if(!signedPullAllowed() || !signedAllowedFor(def)) return null;
         batchSignedPulls++;
       }
       if(k==="1st Edition"){
@@ -2757,7 +2831,7 @@ function rollVariant(openAll, def){
       const ch=adj(cand);
       if(!ch || Math.random()*100>=ch) continue;
       if(cand==="Signed"){
-        if(!signedPullAllowed()) continue;
+        if(!signedPullAllowed() || !signedAllowedFor(def)) continue;
         batchSignedPulls++;
       }
       if(cand==="1st Edition"){
@@ -3033,14 +3107,15 @@ function artMediaHTML(card, extraBadge="", variant=null){
     '<path d="M20 44 C28 30 38 16 52 10" stroke="#ffffff40" stroke-width="3" fill="none"/>'+
     '<circle cx="66" cy="28" r="3.4" fill="#fbbf24"/><circle cx="66" cy="28" r="1.4" fill="#92400e"/>'+
     '</svg></span>' : "";
+  const sigSpec=(typeof SIGNED_SIGS!=="undefined" && SIGNED_SIGS[card.name]) || null;
   const sigHash=[...card.id].reduce((a,ch)=>(((a*31)+ch.charCodeAt(0))>>>0),7);
   const sigUlHash=[...(card.id+"::ul")].reduce((a,ch)=>(((a*31)+ch.charCodeAt(0))>>>0),23);
-  const sigStyle=sigUlHash%8;
-  /* ink colour varies per card: mostly gold, some white */
+  const sigStyle=sigSpec ? (sigSpec.u||0) : sigUlHash%8;
+  /* ink colour: authored gold/white for the 50 signed cards; otherwise varies per card (mostly gold, some white) */
   const sigWhite=((sigHash>>7)%3===0);
-  const sigInk=sigWhite ? "#f8fafc" : "#f59e0b";
-  const sigTextFill=sigWhite ? "#ffffff" : "#fbbf24";
-  const sigDotFill=sigWhite ? "#ffffff" : "#fde68a";
+  const sigInk=sigSpec ? (sigSpec.l||sigSpec.i||"#f59e0b") : (sigWhite ? "#f8fafc" : "#f59e0b");
+  const sigTextFill=sigSpec ? (sigSpec.i||"#fbbf24") : (sigWhite ? "#ffffff" : "#fbbf24");
+  const sigDotFill=sigSpec ? (sigSpec.i||"#fde68a") : (sigWhite ? "#ffffff" : "#fde68a");
   /* underline style varies per card: none / short sweep / full flourish / loop / double / wavy / dotted end / end flick */
   const sigUnderline = sigStyle===1
     ? '<path d="M22 35 C55 40, 95 40, 122 32" stroke="'+sigInk+'" stroke-width="3" fill="none" stroke-linecap="round"/>'
@@ -3051,21 +3126,26 @@ function artMediaHTML(card, extraBadge="", variant=null){
     : sigStyle===6 ? '<path d="M14 36 C50 43, 110 43, 138 32" stroke="'+sigInk+'" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="148" cy="29" r="3.2" fill="'+sigInk+'"/>'
     : sigStyle===7 ? '<path d="M14 36 C60 43, 112 39, 138 30 C147 27, 153 21, 155 12" stroke="'+sigInk+'" stroke-width="3" fill="none" stroke-linecap="round"/>'
     : "";
-  const sigFont = card.name.length<=6 ? 40 : card.name.length<=10 ? 34 : 28;
-  const sigFit = card.name.length>12 ? ' textLength="148" lengthAdjust="spacingAndGlyphs"' : "";
+  const sigFont = sigSpec ? sigSpec.s : (card.name.length<=6 ? 40 : card.name.length<=10 ? 34 : 28);
+  const sigFit = sigSpec ? ' textLength="138" lengthAdjust="spacingAndGlyphs"' : (card.name.length>12 ? ' textLength="148" lengthAdjust="spacingAndGlyphs"' : "");
   /* placement varies per card: bottom-right, big centre diagonal, bottom-left, top-right, right-middle */
-  const sigAngle=-14+(sigHash%15);
+  const sigAngle=(sigSpec && sigSpec.a!=null) ? sigSpec.a : -14+(sigHash%15);
   const sigPosHash=[...(card.id+"::pos")].reduce((a,ch)=>(((a*31)+ch.charCodeAt(0))>>>0),11);
-  const sigPos=sigPosHash%5;
+  const sigPos=(sigSpec && sigSpec.p!=null) ? sigSpec.p : sigPosHash%5;
   let sigPosStyle;
   if(sigPos===1) sigPosStyle='left:50%;right:auto;top:44%;bottom:auto;width:100%;transform:translate(-50%,-50%) rotate('+sigAngle+'deg)';
   else if(sigPos===2) sigPosStyle='left:8px;right:auto;top:auto;bottom:10px;width:74%;transform:rotate('+sigAngle+'deg)';
   else if(sigPos===3) sigPosStyle='left:auto;right:8px;top:38px;bottom:auto;width:68%;transform:rotate('+sigAngle+'deg)';
   else if(sigPos===4) sigPosStyle='left:auto;right:6px;top:54%;bottom:auto;width:86%;transform:rotate('+sigAngle+'deg)';
   else sigPosStyle='left:auto;right:10px;top:auto;bottom:8px;width:80%;transform:rotate('+sigAngle+'deg)';
+  const sigFontFam=sigSpec ? (SIG_FONTS[sigSpec.f]||SIG_FONTS[0]) : "'Segoe Script','Brush Script MT','Palatino Linotype',cursive";
+  const sigWriting=sigSpec ? (sigSpec.t||"italic") : "italic";
+  const sigWeightStyle=sigSpec&&sigSpec.w ? ";font-weight:"+sigSpec.w : "";
+  const sigLsStyle=sigSpec&&sigSpec.ls ? ";letter-spacing:"+sigSpec.ls+"px" : "";
+  const sigSkewAttr=sigSpec&&sigSpec.sk ? ' transform="skewX('+sigSpec.sk+')"' : "";
   const sig = variantList(variant).includes("Signed") ?
     '<span class="signature-overlay" aria-hidden="true" style="'+sigPosStyle+'"><svg viewBox="0 0 160 46" xmlns="http://www.w3.org/2000/svg">'
-    +'<text x="80" y="29" text-anchor="middle" '+sigFit+' font-size="'+sigFont+'" fill="'+sigTextFill+'" stroke="#000000a6" stroke-width="0.7" paint-order="stroke" style="font-family:\'Segoe Script\',\'Brush Script MT\',\'Palatino Linotype\',cursive;font-style:italic">'+esc(card.name)+'</text>'
+    +'<text x="80" y="29" text-anchor="middle" '+sigFit+sigSkewAttr+' font-size="'+sigFont+'" fill="'+sigTextFill+'" stroke="#000000a6" stroke-width="0.7" paint-order="stroke" style="font-family:'+sigFontFam+';font-style:'+sigWriting+sigWeightStyle+sigLsStyle+'">'+esc(card.name)+'</text>'
     +sigUnderline+
     +'<circle cx="146" cy="30" r="2" fill="'+sigDotFill+'"/>'
     +'</svg></span>' : "";
@@ -5599,10 +5679,11 @@ function seededRng(str){
     return ((t^t>>>14)>>>0)/4294967296;
   };
 }
-function rollVariantSeeded(rng){
+function rollVariantSeeded(rng, def){
   let r=rng()*100;
-  /* trader decks never roll 1st Edition: it is globally unique to the player's own pulls */
-  for(const k of ["Holo","Jolly","Special","Prismatic","Icon","Signed"]){ const ch=EFFECTS[k].chance; if(r<ch) return [k]; r-=ch; }
+  /* trader decks never roll 1st Edition: it is globally unique to the player's own pulls.
+     Signed only rolls on the 50 signed cards. */
+  for(const k of ["Holo","Jolly","Special","Prismatic","Icon","Signed"]){ const ch=EFFECTS[k].chance; if(r<ch){ if(k==="Signed" && !signedAllowedFor(def)) return null; return [k]; } r-=ch; }
   return null;
 }
 function generateTraderDeck(name){
@@ -5614,14 +5695,14 @@ function generateTraderDeck(name){
       let copies=1+(rng()<.3?1:0)+(rng()<.12?1:0);
       if(card.rank>=6) copies=1;
       for(let i=0;i<copies;i++){
-        instances.push({uid:"sim-"+name+"-"+card.id+"-"+instances.length, cardId:card.id, variant:rollVariantSeeded(rng), pulledAt:Date.now()-Math.floor(rng()*2592000000)});
+        instances.push({uid:"sim-"+name+"-"+card.id+"-"+instances.length, cardId:card.id, variant:rollVariantSeeded(rng, card), pulledAt:Date.now()-Math.floor(rng()*2592000000)});
       }
     }
   });
   while(instances.length<24){
     const pool=CARDS.filter(c=>c.rank<=2);
     const card=pool[Math.floor(rng()*pool.length)];
-    instances.push({uid:"sim-"+name+"-fill-"+instances.length, cardId:card.id, variant:rollVariantSeeded(rng), pulledAt:Date.now()-Math.floor(rng()*2592000000)});
+    instances.push({uid:"sim-"+name+"-fill-"+instances.length, cardId:card.id, variant:rollVariantSeeded(rng, card), pulledAt:Date.now()-Math.floor(rng()*2592000000)});
   }
   return instances;
 }
