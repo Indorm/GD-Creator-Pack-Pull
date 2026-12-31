@@ -468,6 +468,10 @@
   .v-prismatic{box-shadow:0 0 20px #22d3ee99}
   .art-card.v-prismatic,.flip-card.v-prismatic .face-front,.detail-face.v-prismatic{border:7px solid transparent;background:linear-gradient(#101010,#101010) padding-box,linear-gradient(90deg,#ef4444,#f97316,#facc15,#22c55e,#38bdf8,#a855f7,#ef4444) border-box;background-size:auto,300% 100%;animation:prismBorderSlide 6s linear infinite}
   @keyframes prismBorderSlide{0%{background-position:0 0,0% 0}100%{background-position:0 0,300% 0}}
+  /* Icon: diagonal rainbow stripes around the outline (slowly sliding) */
+  .v-icon{box-shadow:0 0 16px #38bdf866}
+  .art-card.v-icon,.flip-card.v-icon .face-front,.detail-face.v-icon{border:7px solid transparent;background:linear-gradient(#101010,#101010) padding-box,repeating-linear-gradient(45deg,#ef4444 0 9px,#f97316 9px 18px,#facc15 18px 27px,#22c55e 27px 36px,#38bdf8 36px 45px,#a855f7 45px 54px) border-box;animation:iconStripeSlide 1.4s linear infinite}
+  @keyframes iconStripeSlide{from{background-position:0 0,0 0}to{background-position:0 0,38.18px 38.18px}}
   .v-1st-edition{box-shadow:0 0 22px #f5c542aa}
   .v-1st-edition .art-media{border-color:#6b4a12}
   /* 1st Edition gold look: metallic gold gradient body + gold outline, dark brown ink (fonts unchanged) */
@@ -2282,7 +2286,7 @@ const DISCORD_CLIENT_ID = "1579479276078497886";
 const TEMP_DISABLE_LOGIN_GATE = true;
 /* Game version — bump this AND version.txt on every deploy so open games notice the update,
    show the top banner, refresh, and update automatically. */
-const GAME_VERSION = "1.126.0";
+const GAME_VERSION = "1.127.0";
 let updateCheckStarted=false, updateReloading=false;
 async function checkForGameUpdate(){
   if(updateReloading) return null;
