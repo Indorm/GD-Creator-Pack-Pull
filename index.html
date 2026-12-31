@@ -896,7 +896,14 @@
   .ti-head{font-size:10px;font-weight:900;letter-spacing:2px;color:#8492ad;background:#05070c;border:1.5px solid #1c2436;border-radius:12px;margin-top:14px;padding-top:12px;padding-bottom:12px}
   .ti-item{background:#0b0f18cc;border:1.5px solid #1c2436;border-radius:12px;margin-top:8px}
   .ti-item.picked{background:linear-gradient(90deg,#38300a,#171205);border-color:#f59e0b55}
-  .ti-check{width:18px;height:18px;accent-color:#f59e0b;cursor:pointer}
+  .ti-check{width:18px;height:18px;accent-color:#8b98b5;cursor:pointer}
+  /* Trade in as a modal subpage over the dimmed game */
+  #tradeInModal{max-width:940px;display:flex;flex-direction:column;max-height:calc(100vh - 36px);overflow:hidden}
+  #tradeInModal .lb-wrap{display:flex;flex-direction:column;min-height:0;flex:1}
+  #tradeInModal .lb-pill,#tradeInModal .lb-title,#tradeInModal .lb-sub,#tradeInModal .ti-controls,#tradeInModal .ti-head{flex:none}
+  #tradeInModal .lb-pill{align-self:center}
+  #tiList{overflow-y:auto;min-height:90px;padding-right:4px}
+  #tradeInModal .ti-bottombar{position:static;flex:none}
   .ti-thumb{position:relative;width:56px;height:42px;border-radius:8px;overflow:hidden;border:1.5px solid var(--rc,#263048);background:#101010;display:grid;place-items:center;font-weight:900;font-size:13px;color:#ffffffcc}
   .ti-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   .ti-name{font-weight:900;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1602,12 +1609,12 @@
 <div class="overlay" id="tradeInOverlay">
   <div class="modal" id="tradeInModal">
     <div style="display:flex;justify-content:flex-end">
-      <button class="nav-pill" id="closeTradeInBtn">← Home</button>
+      <button class="nav-pill" id="closeTradeInBtn">Close</button>
     </div>
     <div class="lb-wrap">
       <span class="lb-pill">♻️ TRADE IN</span>
       <div class="lb-title">Trade in cards</div>
-      <p class="lb-sub">Pick up to <b>8 cards</b> from your collection to trade in for a pack of <b>3–4 cards</b>. Rarer cards and better versions improve the pack — Legendary and Rare pulls benefit the most, while Exotic and Apex barely move. The traded copies are consumed.</p>
+      <p class="lb-sub">Pick up to <b>8 cards</b> from your collection to trade in for a pack of <b>3–4 cards</b>. Rarer cards and better versions improve the pack — Legendary and Rare pulls benefit the most, while Exotic and Apex barely move. The traded copies are consumed, then tear open your trade-in pack to reveal the new cards.</p>
       <div class="ti-controls">
         <button type="button" class="ti-chipbtn" id="tiSelectShown">Select all shown</button>
         <button type="button" class="ti-chipbtn" id="tiSelectDupes">Select duplicates</button>
@@ -1625,6 +1632,7 @@
       <div class="ti-bottombar">
         <div class="ti-bb-main">
           <div class="ti-bb-top"><span id="tiCount">0/8 cards selected</span><span id="tiPackOdds" class="small">3 cards · ~5% chance of a 4th</span></div>
+          <div class="small" style="font-weight:900;letter-spacing:1.5px;color:#8492ad;margin-bottom:5px">PACK PULL CHANCES</div>
           <div class="ti-bar" id="tiBar"></div>
           <div class="ti-legend" id="tiLegend">No cards selected yet</div>
         </div>
@@ -2369,7 +2377,7 @@ const DISCORD_CLIENT_ID = "1579479276078497886";
 const TEMP_DISABLE_LOGIN_GATE = true;
 /* Game version — bump this AND version.txt on every deploy so open games notice the update,
    show the top banner, refresh, and update automatically. */
-const GAME_VERSION = "1.162.0";
+const GAME_VERSION = "1.163.0";
 let updateCheckStarted=false, updateReloading=false;
 async function checkForGameUpdate(){
   if(updateReloading) return null;
@@ -3434,6 +3442,7 @@ setInterval(()=>{ tickRestock(); updateTimerUI(); ensureWeek(); updateQuestTimer
 
 /* ================= PACK OPENING ================= */
 let tearInProgress=false, revealedCount=0;
+let pendingTradeInPulls=null; /* pulls waiting to be revealed by tearing the trade-in pack on the home page */
 let pendingBoughtPacks=0, pendingFreePacks=0;
 function clearPendingPackOpen(){ pendingBoughtPacks=0; pendingFreePacks=0; pendingPackOpenAll=false; }
 function canOpenPacks(){ normalizeOrbState(state); return (state.bonusPacks||0)>0 || packsAffordable()>0; }
@@ -3459,6 +3468,12 @@ function renderPackState(){
   const omb=$("openMultipleBtn"); if(omb) omb.style.display = pack.style.display==="none" ? "none" : "";
   if(ob) ob.innerHTML = free>0 ? "Open pack (free)" : 'Open pack · 150 orbs <span class="orb-cluster sm" aria-hidden="true"><span class="orb-dot"></span><span class="orb-dot"></span><span class="orb-dot"></span></span>';
   updateOpenAllBtn();
+  if(pendingTradeInPulls){
+    if(ob) ob.style.display="none";
+    if(omb) omb.style.display="none";
+    const oa=$("openAllBtn"); if(oa) oa.style.display="none";
+    $("packMsg").textContent="Tear the trade-in pack to reveal your "+pendingTradeInPulls.length+" cards!";
+  }
 }
 function updateOpenAllBtn(){
   const btn=$("openAllBtn"); if(!btn) return;
@@ -3602,6 +3617,7 @@ $("redeemCodeBtn").addEventListener("click", ()=>{
 $("codeInput").addEventListener("keydown", e=>{ if(e.key==="Enter") $("redeemCodeBtn").click(); });
 function tearOpenPack(openAll, packElOverride){
   if(tearInProgress) return;
+  if(!packElOverride && pendingTradeInPulls){ completeTradeInPack(); return; }
   normalizeOrbState(state);
   let boughtPlan=pendingBoughtPacks||0, freePlan=pendingFreePacks||0;
   const hasPlan = !!packElOverride || boughtPlan>0 || freePlan>0 || pendingPackOpenAll;
@@ -4022,6 +4038,8 @@ function resetPackUI(){
   pack.style.display=""; pack.classList.remove("torn","opening","shake");
   const strip=$("tearStrip"); strip.style.transform=""; strip.style.transition="";
   $("tearProgress").style.width="0%";
+  const foilTitle=pack.querySelector(".foil-title"); if(foilTitle) foilTitle.textContent="GD CREATORS";
+  const foilRibbon=pack.querySelector(".foil-ribbon"); if(foilRibbon) foilRibbon.textContent="3 CARDS";
   clearSpotlight(null);
   popupQueue.length=0; popupBusy=false;
   badgeToastQueue.length=0; questToastQueue.length=0;
@@ -4187,7 +4205,7 @@ function setNavActive(page){
   if($("tradeInOverlay")){
     const on = page==="tradein";
     $("tradeInOverlay").classList.toggle("open", on);
-    $("tradeInModal").classList.toggle("page-mode", on);
+    $("tradeInModal").classList.remove("page-mode");
   }
 }
 function showHomeView(){
@@ -5310,7 +5328,15 @@ function tiStatsForCopies(list){
   const intensity = score>0 ? score/(score+120) : 0;
   const mult={};
   Object.keys(RARITY_INFO).forEach(r=>{ mult[r]=1+(TI_TARGET_CAP[r]||0)*intensity; });
-  return {score, intensity, mult, fourthChance:0.05+0.25*intensity, versionLuck:1+0.35*intensity, count:(list||[]).length};
+  /* Effective per-rarity pull chances (%), same weighting pullOne applies: boosts funded by Common */
+  const weights={};
+  Object.keys(RARITY_INFO).forEach(r=>{ weights[r]=RARITY_INFO[r].chance*mult[r]; });
+  const extraW=Object.keys(RARITY_INFO).filter(r=>r!=="Common").reduce((s,r)=>s+(weights[r]-RARITY_INFO[r].chance),0);
+  weights.Common=Math.max(1, RARITY_INFO.Common.chance-extraW);
+  const totalW=Object.values(weights).reduce((s,v)=>s+v,0);
+  const probs={};
+  Object.keys(RARITY_INFO).forEach(r=>{ probs[r]=totalW>0 ? weights[r]/totalW*100 : 0; });
+  return {score, intensity, mult, probs, fourthChance:0.05+0.25*intensity, versionLuck:1+0.35*intensity, count:(list||[]).length};
 }
 function tiGroups(){
   const byCard=new Map();
@@ -5398,25 +5424,40 @@ function renderTradeIn(){
   const stats=tiStatsForCopies(pickedCopies);
   $("tiCount").textContent=pickedCopies.length+"/"+TI_MAX+" cards selected"+((pickedCopies.length>0&&pickedCopies.length<TI_MIN)?" · pick at least "+TI_MIN:"");
   $("tiPackOdds").textContent=pickedCopies.length ? ("3–4 cards · ~"+Math.round(stats.fourthChance*100)+"% chance of a 4th") : "3 cards · ~5% chance of a 4th";
-  const counts={};
-  pickedCopies.forEach(({card})=>{ counts[card.rarity]=(counts[card.rarity]||0)+1; });
   const segBg=r=>r==="Exotic"?"linear-gradient(90deg,#ef4444,#facc15,#22c55e,#38bdf8,#a855f7)":RARITY_INFO[r].color;
-  $("tiBar").innerHTML=pickedCopies.length ? TI_RARITY_ORDER.filter(r=>counts[r]).map(r=>'<i style="width:'+(counts[r]/pickedCopies.length*100)+'%;background:'+segBg(r)+'"></i>').join("") : "";
-  $("tiLegend").innerHTML=pickedCopies.length ? TI_RARITY_ORDER.filter(r=>counts[r]).map(r=>'<span><span class="dot" style="background:'+segBg(r)+'"></span>'+r+' ×'+counts[r]+'</span>').join("") : "No cards selected yet";
+  $("tiBar").innerHTML=TI_RARITY_ORDER.map(r=>'<i style="width:'+stats.probs[r]+'%;background:'+segBg(r)+'" title="'+r+': '+fmtPct(stats.probs[r], r==="Exotic")+' per card"></i>').join("");
+  $("tiLegend").innerHTML=TI_RARITY_ORDER.map(r=>'<span><span class="dot" style="background:'+segBg(r)+'"></span>'+r+' '+fmtPct(stats.probs[r], r==="Exotic")+'</span>').join("");
   $("tiPtsTotal").textContent=pickedCopies.reduce((s,{card,inst})=>s+effectivePts(card,inst.variant||null),0).toLocaleString()+" pts";
   $("tiTradeBtn").disabled = pickedCopies.length<TI_MIN || pickedCopies.length>TI_MAX;
 }
 function openTradeIn(){
-  showHomeView();
-  const ov=$("tradeInOverlay");
-  ov.classList.add("open","page-mode");
-  $("tradeInModal").classList.add("page-mode");
-  $("homePage").style.display="none";
-  $("siteFooter").style.display="none";
-  document.body.style.overflow="";
-  setNavActive("tradein");
-  window.scrollTo(0,0);
+  /* Modal subpage over the (dimmed) home page, like the other overlay popups */
+  $("tradeInOverlay").classList.add("open");
+  $("tradeInModal").classList.remove("page-mode");
   renderTradeIn();
+}
+function completeTradeInPack(){
+  if(!pendingTradeInPulls) return;
+  const pulls=pendingTradeInPulls;
+  pendingTradeInPulls=null;
+  tearInProgress=true;
+  revealedCount=0;
+  const pack=$("foilPack");
+  ["openPackBtn","openAllBtn","openMultipleBtn"].forEach(id=>{ const b=$(id); if(b) b.style.display="none"; });
+  pack.classList.add("shake");
+  setTimeout(()=>{ pack.classList.remove("shake"); pack.classList.add("torn"); },380);
+  setTimeout(()=>{
+    pack.classList.add("opening");
+    setTimeout(()=>{
+      pack.style.display="none";
+      $("tearHint").style.display="none";
+      $("packPopOverlay").classList.remove("show");
+      const foilTitle=pack.querySelector(".foil-title"); if(foilTitle) foilTitle.textContent="GD CREATORS";
+      const foilRibbon=pack.querySelector(".foil-ribbon"); if(foilRibbon) foilRibbon.textContent="3 CARDS";
+      showReveal(pulls, "multi");
+      tearInProgress=false;
+    },520);
+  },450);
 }
 function executeTradeIn(){
   const picked=tiPickedCopies();
@@ -5479,15 +5520,22 @@ function executeTradeIn(){
     });
   }, true);
   save();
-  revealedCount=0;
+  /* Present the trade-in pack on the home page: the player tears it to reveal the cards */
+  pendingTradeInPulls=pulls;
+  $("tradeInOverlay").classList.remove("open");
+  document.body.style.overflow="";
   showHomeView();
   resetPackUI();
-  $("foilPack").style.display="none";
-  $("tearHint").style.display="none";
-  showReveal(pulls, "multi");
+  const pack=$("foilPack");
+  const foilTitle=pack.querySelector(".foil-title"); if(foilTitle) foilTitle.textContent="Trade in pack";
+  const foilRibbon=pack.querySelector(".foil-ribbon"); if(foilRibbon) foilRibbon.textContent=pulls.length+" CARDS";
+  ["openPackBtn","openAllBtn","openMultipleBtn"].forEach(id=>{ const b=$(id); if(b) b.style.display="none"; });
+  const packMsgEl=$("packMsg"); if(packMsgEl) packMsgEl.textContent="Tear the trade-in pack to reveal your "+pulls.length+" cards!";
+  window.scrollTo(0,0);
 }
 $("sideTradeInBtn").addEventListener("click", openTradeIn);
-$("closeTradeInBtn").addEventListener("click", closeCollection);
+$("closeTradeInBtn").addEventListener("click", ()=>{ $("tradeInOverlay").classList.remove("open"); });
+$("tradeInOverlay").addEventListener("click", e=>{ if(e.target===$("tradeInOverlay")) $("tradeInOverlay").classList.remove("open"); });
 $("tiList").addEventListener("click", e=>{
   const inc=e.target.closest("[data-ti-inc]"), dec=e.target.closest("[data-ti-dec]");
   if(inc){ const g=tiRenderedGroups[Number(inc.getAttribute("data-ti-inc"))]; if(g) tiRowSetCount(g, g.copies.filter(c=>tiPicked.has(c.uid)).length+1); renderTradeIn(); return; }
