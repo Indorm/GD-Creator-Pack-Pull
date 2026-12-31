@@ -2288,7 +2288,7 @@ const DISCORD_CLIENT_ID = "1579479276078497886";
 const TEMP_DISABLE_LOGIN_GATE = true;
 /* Game version — bump this AND version.txt on every deploy so open games notice the update,
    show the top banner, refresh, and update automatically. */
-const GAME_VERSION = "1.135.0";
+const GAME_VERSION = "1.136.0";
 let updateCheckStarted=false, updateReloading=false;
 async function checkForGameUpdate(){
   if(updateReloading) return null;
@@ -2859,7 +2859,7 @@ function sellValue(card, variant){
 function variantClass(variant){ return variantList(variant).map(v=>" v-"+slug(v)).join(""); }
 
 /* ================= STATE ================= */
-const PACK_ORB_COST = 150, ORB_START = 500, ORB_PER_MS = 2750, ORB_OFFLINE_CAP_GAIN = 800, ORB_ONLINE_CAP = 1500, DAILY_ORB_AMOUNT = 500, DAILY_ORB_MS = 86400000;
+const PACK_ORB_COST = 150, ORB_START = 500, ORB_PER_MS = 2750, ORB_OFFLINE_CAP_GAIN = 1250, ORB_ONLINE_CAP = 1250, DAILY_ORB_AMOUNT = 500, DAILY_ORB_MS = 86400000;
 const SAVE_KEY = "gd-creator-packs-v1";
 function freshMarket(){ return {listings:[], auctions:[], orders:[], incoming:null, consumedSimUids:[], seededSellerIds:[], recentSales:{}, lastIncomingAt:0, lastIncomingCheck:0, lastSimBidAt:0, lastShopSaleAt:0, seeded:false}; }
 function normalizeOrbState(st){
@@ -2894,7 +2894,7 @@ function tickOrbs(offlineGainCap){
   if(typeof offlineGainCap==="number") gained = Math.min(gained, offlineGainCap);
   if(gained<=0) return false;
   const before = state.orbs||0;
-  state.orbs = Math.min(ORB_ONLINE_CAP, before + gained);
+  state.orbs = Math.max(before, Math.min(ORB_ONLINE_CAP, before + gained));
   state.orbLastTickAt += gained*ORB_PER_MS;
   if(typeof offlineGainCap==="number" && elapsed > gained*ORB_PER_MS){
     /* time beyond the offline cap is discarded, keeping only fractional progress */
@@ -2910,7 +2910,7 @@ function tickOrbsOffline(st){
   let elapsed = now - st.orbLastTickAt;
   if(elapsed < 0){ st.orbLastTickAt = now; return; }
   let gained = Math.min(Math.floor(elapsed/ORB_PER_MS), ORB_OFFLINE_CAP_GAIN);
-  if(gained>0) st.orbs = Math.min(ORB_ONLINE_CAP, (st.orbs||0)+gained);
+  if(gained>0) st.orbs = Math.max(st.orbs||0, Math.min(ORB_ONLINE_CAP, (st.orbs||0)+gained));
   st.orbLastTickAt = (elapsed > gained*ORB_PER_MS) ? (now - (elapsed % ORB_PER_MS)) : (st.orbLastTickAt + gained*ORB_PER_MS);
 }
 function addOrbs(amount){
