@@ -2290,7 +2290,7 @@ const DISCORD_CLIENT_ID = "1579479276078497886";
 const TEMP_DISABLE_LOGIN_GATE = true;
 /* Game version — bump this AND version.txt on every deploy so open games notice the update,
    show the top banner, refresh, and update automatically. */
-const GAME_VERSION = "1.159.0";
+const GAME_VERSION = "1.160.0";
 let updateCheckStarted=false, updateReloading=false;
 async function checkForGameUpdate(){
   if(updateReloading) return null;
@@ -2662,7 +2662,7 @@ function pullRate(card){
 }
 function fmtRate(card){
   const r = pullRate(card);
-  return (r<0.1 ? r.toFixed(3) : r<1 ? r.toFixed(2) : r.toFixed(1)) + "% pull rate";
+  return fmtPct(r) + " pull rate";
 }
 function tierChancePct(card){
   /* natural (whole-tier) chance; Apex is shown at its natural 1 in 2500, as in the chances popup */
@@ -4537,7 +4537,7 @@ function openCardChances(){
     const dispChance=r==="Apex"?100/2500:info.chance;
     const oneIn=100/dispChance;
     const oneInTxt="1 in "+(oneIn>=100?Math.round(oneIn).toLocaleString():Math.round(oneIn*10)/10);
-    const pctTxt=(Math.round(dispChance*100)/100)+"%";
+    const pctTxt=fmtPct(dispChance);
     const rowStyle=r==="Exotic"
       ? 'cursor:default;margin-bottom:8px'
       : 'border-color:#263048;cursor:default;margin-bottom:8px';
@@ -4549,13 +4549,13 @@ function openCardChances(){
     const oneInTxt="1 in "+(oneIn>=100?Math.round(oneIn).toLocaleString():Math.round(oneIn*10)/10);
     return '<div class="history-line" style="border-color:#263048;cursor:default;margin-bottom:8px"><span style="width:10px;height:10px;border-radius:50%;flex:none;background:'+e.color+'"></span><span class="history-text"><b>'+name+'</b> <span class="small">(+'+e.boost+'% points)</span></span><span class="history-when">'+e.chance+'% · '+oneInTxt+'</span></div>';
   };
-  const totalEffectChance=Math.round(Object.values(EFFECTS).reduce((s,e)=>s+e.chance,0)*10)/10;
+  const totalEffectChance=Object.values(EFFECTS).reduce((s,e)=>s+e.chance,0);
   $("chancesBody").innerHTML=["Common","Uncommon","Rare","Legendary","Mythical","Apex","Exotic"].map(rowFor).join("")
     +'<div style="font-weight:900;font-size:13px;letter-spacing:1.5px;color:#8b98b5;margin:14px 2px 8px">Extra:</div>'
     +["Secret"].map(rowFor).join("")
     +'<div style="font-weight:900;font-size:13px;letter-spacing:1.5px;color:#8b98b5;margin:14px 2px 8px">Versions:</div>'
     +["Jolly","Holo","Special","Signed","Prismatic","Icon","1st Edition"].map(effectRowFor).join("")
-    +'<div class="small" style="margin-top:2px;line-height:1.6">Rolled per card, on top of its rarity — any effect: <b>'+totalEffectChance+'%</b> total (Normal '+(100-totalEffectChance)+'%). With <b>Open All</b>, each effect drops by 1% (min 0%): '+["Jolly","Holo","Special","Signed","Prismatic","Icon","1st Edition"].map(n=>n+" "+(Math.round(Math.max(0,EFFECTS[n].chance-1)*10)/10)+"%").join(" · ")+'.</div>';
+    +'<div class="small" style="margin-top:2px;line-height:1.6">Rolled per card, on top of its rarity — any effect: <b>'+fmtPct(totalEffectChance)+'</b> total (Normal '+fmtPct(100-totalEffectChance)+'). With <b>Open All</b>, each effect drops by 1% (min 0%): '+["Jolly","Holo","Special","Signed","Prismatic","Icon","1st Edition"].map(n=>n+" "+(Math.round(Math.max(0,EFFECTS[n].chance-1)*10)/10)+"%").join(" · ")+'.</div>';
   $("chancesOverlay").classList.add("open");
 }
 $("viewChancesBtn").addEventListener("click", openCardChances);
@@ -4729,7 +4729,7 @@ $("closeLeaderboardBtn").addEventListener("click", closeCollection);
 /* ================= CARD DETAIL VIEW (click any card) ================= */
 let currentDetailId=null, detailReturn="home", currentDetailVariant=null;
 let detailTilt={x:0,y:0}, detailFlipped=false;
-function fmtPct(v){ return (v<0.1 ? v.toFixed(3) : v<1 ? v.toFixed(2) : v.toFixed(1)) + "%"; }
+function fmtPct(v){ return v.toFixed(7).replace(/\.?0+$/,"") + "%"; }
 function chanceTextFromPct(pctPerCard){
   const p=pctPerCard/100;
   const packPct=(1-Math.pow(1-p,3))*100;
