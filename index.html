@@ -1346,20 +1346,6 @@
     </div>
   </section>
 
-  <!-- RECENT PULLS -->
-  <section class="block" id="recentPullsSection">
-    <h2>Recent pulls</h2>
-    <p class="lead">Your newest pulls, most recent first. Click a card to view it.</p>
-    <div class="top10" id="recentPulls"></div>
-  </section>
-
-  <!-- TOP 10 RAREST -->
-  <section class="block" id="top10Section">
-    <h2>Your 10 Rarest Cards</h2>
-    <p class="lead">Your rarest pulls, ranked #1–#10 (Apex at the top). Updates instantly when you open packs.</p>
-    <div class="top10" id="top10"></div>
-  </section>
-
   <!-- RECENT TRADES + COMMUNITY RARE PULLS (your pulls included) -->
   <section class="block" id="historySection">
     <div class="history-columns">
@@ -2416,7 +2402,7 @@ const DISCORD_CLIENT_ID = "1579479276078497886";
 const TEMP_DISABLE_LOGIN_GATE = true;
 /* Game version — bump this AND version.txt on every deploy so open games notice the update,
    show the top banner, refresh, and update automatically. */
-const GAME_VERSION = "1.182.0";
+const GAME_VERSION = "1.183.0";
 let updateCheckStarted=false, updateReloading=false;
 async function checkForGameUpdate(){
   if(updateReloading) return null;
@@ -4211,7 +4197,7 @@ function renderRecentPulls(){
   });
 }
 function renderTop10(){
-  const wrap=$("top10");
+  const wrap=$("top10"); if(!wrap) return;
   /* one entry per unique card (duplicates grouped with an ×N badge), rarest first.
      */
   const top10Priority=card=>card.rank;
