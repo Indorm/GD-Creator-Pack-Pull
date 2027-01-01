@@ -105,7 +105,7 @@
     radial-gradient(420px 180px at 12% 8%,#ffffff08,transparent 70%),
     radial-gradient(380px 200px at 88% 85%,#ffffff06,transparent 70%)}
   /* The pack itself */
-  .foil-pack{width:min(227px,84vw);margin:6px auto 4px;border-radius:8px;position:relative;overflow:hidden;display:flex;flex-direction:column;height:354px;cursor:grab;touch-action:none;
+  .foil-pack{width:min(237px,84vw);margin:6px auto 4px;border-radius:8px;position:relative;overflow:hidden;display:flex;flex-direction:column;height:354px;cursor:grab;touch-action:none;
     background:
       radial-gradient(300px 200px at 28% 18%,#ffffff26,transparent 60%),
       repeating-linear-gradient(115deg,#ffffff10 0 1px,transparent 1px 7px),
@@ -1191,11 +1191,11 @@
   .duel-searching{animation:duelPulse 1.2s infinite}
   /* duel opening pack */
   #duelPackStage{position:fixed;inset:0;z-index:390;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:rgba(2,6,17,.74);backdrop-filter:blur(3px);padding:20px}
-  .duel-pack{width:190px;height:290px;margin:0 auto;cursor:pointer;position:relative;background:radial-gradient(160px 120px at 30% 20%,#ffffff26,transparent 60%),linear-gradient(170deg,#0b2a6b,#1d4ed8 40%,#3b82f6 72%,#dbeafe 125%);border:1.5px solid #93c5fd66;border-radius:8px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 16px 34px #000b,0 0 30px #2563eb33;transition:transform .15s}
+  .duel-pack{width:237px;height:354px;margin:0 auto;cursor:pointer;position:relative;background:radial-gradient(160px 120px at 30% 20%,#ffffff26,transparent 60%),linear-gradient(170deg,#0b2a6b,#1d4ed8 40%,#3b82f6 72%,#dbeafe 125%);border:1.5px solid #93c5fd66;border-radius:8px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 16px 34px #000b,0 0 30px #2563eb33;transition:transform .15s}
   .duel-pack:hover{transform:scale(1.03) rotate(-1deg)}
   .duel-pack .foil-seal{margin:0}
   .duel-pack-face{flex:1;display:flex;align-items:center;justify-content:center}
-  .duel-pack-face img{width:132px;height:auto;display:block}
+  .duel-pack-face img{width:160px;height:auto;display:block}
   .duel-pack-title{color:#fff;font-weight:900;letter-spacing:2px;font-size:18px;text-align:center;padding:5px 0 16px;text-shadow:0 2px 0 #0007}
   .duel-pack.open{animation:duelPackPop .65s forwards}
   @keyframes duelPackPop{0%{transform:scale(1)}35%{transform:scale(1.08) rotate(-1deg)}100%{transform:scale(.88);opacity:0}}
@@ -2416,7 +2416,7 @@ const DISCORD_CLIENT_ID = "1579479276078497886";
 const TEMP_DISABLE_LOGIN_GATE = true;
 /* Game version — bump this AND version.txt on every deploy so open games notice the update,
    show the top banner, refresh, and update automatically. */
-const GAME_VERSION = "1.179.0";
+const GAME_VERSION = "1.180.0";
 let updateCheckStarted=false, updateReloading=false;
 async function checkForGameUpdate(){
   if(updateReloading) return null;
