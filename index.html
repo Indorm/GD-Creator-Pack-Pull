@@ -168,14 +168,14 @@
   .pack-overlay .reveal-row{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;padding:24px 8px 18px;scrollbar-width:thin;scrollbar-color:#2b3b5e transparent;margin-top:4px}
   .pack-overlay .flip-card{flex:0 0 auto}
   /* pack-opening cards are always the normal card size (227x333) */
-  .pack-overlay .reveal-row:not(.grid6) .flip-card{width:min(227px,85vw)}
+  .pack-overlay .reveal-row:not(.grid6) .flip-card{width:227px}
   .pack-overlay .flip-card:first-child{margin-left:auto}
   .pack-overlay .flip-card:last-child{margin-right:auto}
   .pack-overlay .reveal-row.grid6{display:grid;grid-template-columns:repeat(auto-fill,227px);gap:48px 16px;justify-content:center;overflow:visible;padding:24px 8px 18px}
   .pack-overlay .reveal-row.grid6 .flip-card{margin:0;width:100%}
   /* single-pack reveal: one face-down card at a time from a stack (click to flip, click again for the next) */
   .pack-overlay .reveal-row.single-mode{flex-direction:column;align-items:center;flex-wrap:nowrap;overflow:visible;justify-content:flex-start}
-  .single-reveal-stage{position:relative;width:min(227px,85vw);aspect-ratio:227/333;margin:14px auto 0}
+  .single-reveal-stage{position:relative;width:227px;aspect-ratio:227/333;margin:14px auto 0}
   .single-stack-card{position:absolute;inset:0;border-radius:16px;overflow:hidden;border:7px solid #2b3a58;background:#101a44;display:flex;align-items:center;justify-content:center;padding:14px 12px}
   .single-stack-card .card-back-smiley{width:62%}
   .single-stack-card.b1{transform:translate(11px,-11px) rotate(2deg);opacity:.85}
@@ -2377,7 +2377,7 @@ const DISCORD_CLIENT_ID = "1579479276078497886";
 const TEMP_DISABLE_LOGIN_GATE = true;
 /* Game version — bump this AND version.txt on every deploy so open games notice the update,
    show the top banner, refresh, and update automatically. */
-const GAME_VERSION = "1.165.0";
+const GAME_VERSION = "1.166.0";
 let updateCheckStarted=false, updateReloading=false;
 async function checkForGameUpdate(){
   if(updateReloading) return null;
