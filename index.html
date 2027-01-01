@@ -2402,7 +2402,7 @@ const DISCORD_CLIENT_ID = "1579479276078497886";
 const TEMP_DISABLE_LOGIN_GATE = true;
 /* Game version — bump this AND version.txt on every deploy so open games notice the update,
    show the top banner, refresh, and update automatically. */
-const GAME_VERSION = "1.183.0";
+const GAME_VERSION = "1.184.0";
 let updateCheckStarted=false, updateReloading=false;
 async function checkForGameUpdate(){
   if(updateReloading) return null;
@@ -3042,7 +3042,7 @@ function effectivePts(card, variant){
   return boost ? Math.round(card.pts*(1+boost/100)) : card.pts;
 }
 /* Suggested sell value (orbs): a rarity multiplier of the card's base points; version boosts add on to the modifier. */
-const SELL_MOD = {Common:110, Uncommon:95, Rare:80, Legendary:65, Secret:70, Mythical:65, Apex:65, Exotic:95};
+const SELL_MOD = {Common:130, Uncommon:130, Rare:130, Legendary:130, Secret:130, Mythical:130, Apex:130, Exotic:130}; /* selling pays 130% of points (+ version boost) */
 function sellValue(card, variant){
   if(!card) return 0;
   const mod=(SELL_MOD[card.rarity]!=null?SELL_MOD[card.rarity]:100)+variantBoostTotal(variant||null);
@@ -6625,9 +6625,9 @@ function renderMarketSell(){
     if(note) note.textContent="Pick a card above, then quick sell it at its current value, list it in the Shop, or (Mythical/Apex/Exotic only) auction it.";
     return;
   }
-  const card=CARD_BY_ID[copy.cardId], val=effectivePts(card, copy.variant||null);
+  const card=CARD_BY_ID[copy.cardId], val=sellValue(card, copy.variant||null);
   if(copiesEl) copiesEl.innerHTML=copies.map(c=>{
-    const v=effectivePts(card,c.variant||null);
+    const v=sellValue(card,c.variant||null);
     return '<label class="market-copy-row"><input type="radio" name="marketSellCopy" value="'+esc(c.uid)+'"'+(c.uid===copy.uid?" checked":"")+'> '+esc(card.name)+' · '+esc(variantLabel(c.variant||null))+' — worth <b style="color:#7dd3fc">'+fmtOrbs(v)+' orbs</b></label>';
   }).join("");
   if(quickBtn){ quickBtn.disabled=false; quickBtn.textContent="Quick sell for "+fmtOrbs(val)+" orbs"; }
@@ -6660,7 +6660,7 @@ function afterCopyLeavesCollection(cardId){
 }
 function quickSellSelectedCopy(){
   const copy=marketSelectedCopy(); if(!copy){ toast("Pick one of your cards first."); return; }
-  const card=CARD_BY_ID[copy.cardId], val=effectivePts(card, copy.variant||null);
+  const card=CARD_BY_ID[copy.cardId], val=sellValue(card, copy.variant||null);
   /* A quick-sell instantly fulfils a standing incoming order that covers the price */
   const inc=ensureMarket().incoming;
   if(inc && inc.cardId===card.id && sameVariantList(inc.variant||null, copy.variant||null) && (inc.price||0)>=val){
