@@ -2376,7 +2376,7 @@ const DISCORD_CLIENT_ID = "1579479276078497886";
 const TEMP_DISABLE_LOGIN_GATE = true;
 /* Game version — bump this AND version.txt on every deploy so open games notice the update,
    show the top banner, refresh, and update automatically. */
-const GAME_VERSION = "1.167.0";
+const GAME_VERSION = "1.168.0";
 let updateCheckStarted=false, updateReloading=false;
 async function checkForGameUpdate(){
   if(updateReloading) return null;
@@ -6409,7 +6409,7 @@ let marketOrderCardId=null, marketOrderVersion="Standard", marketOrderQty=1, mar
 let shopRaritySet=new Set(), shopVersionFilter="Any", shopForSaleOnly=true, shopSort="most", shopView="grid";
 let shopItemCardId=null, shopItemVersion="Standard", shopItemQty=1;
 let orderPageOpen=false, orderPageFromItem=null, orderPageFromItemVersion="Standard";
-let pendingOrderTarget=null, shopOrderPlayer=null, shopOrderCardQ="";
+let pendingOrderTarget=null;
 let aucRaritySet=new Set(), aucVersionFilter="Any", aucWithBids=false, aucFavOnly=false, aucSort="ending", currentAuctionId=null;
 const EXCHANGE_RARITIES=["Common","Uncommon","Rare","Legendary","Mythical","Apex","Secret","Exotic"];
 const ORB_STACK_XS='<span class="orb-cluster xs" aria-hidden="true"><span class="orb-dot"></span><span class="orb-dot"></span><span class="orb-dot"></span></span>';
@@ -6820,7 +6820,7 @@ function buyShopItem(){
   const variant=shopItemVariant();
   const available=shopNonMineListings(card.id, variant);
   const qty=Math.max(1, Math.floor(Number(shopItemQty)||1));
-  if(!available.length){ toast("Nothing for sale in that version right now - use Order from a player instead."); return; }
+  if(!available.length){ toast("Nothing for sale in that version right now - use Buy order instead."); return; }
   if(qty>available.length){ toast("Only "+available.length+" copy"+(available.length!==1?"ies are":" is")+" for sale in that version."); return; }
   const picks=available.slice(0,qty);
   const total=picks.reduce((s,l)=>s+l.price,0);
@@ -6884,83 +6884,12 @@ function renderShopItem(){
           '<button type="button" class="shop-item-buybtn" id="shopItemBuyBtn"'+(canBuy?"":" disabled")+'>'+buyLabel+'</button>'+
         '</div>'+
         (stock>0 && (state.orbs||0)<total ? '<div class="small" style="color:#fca5a5;margin-top:8px;font-weight:800">Not enough orbs — you have '+fmtOrbs(state.orbs||0)+'.</div>' : '')+
-        '<div><button type="button" class="shop-item-orderbtn" id="shopItemOrderBtn">Order from a player</button><button type="button" class="shop-item-fav'+(isFav?" on":"")+'" id="shopItemFavBtn">'+(isFav?"★ Favorite":"☆ Favorite")+'</button></div>'+
+        '<div><button type="button" class="shop-item-orderbtn" id="shopItemOrderBtn">Buy order</button><button type="button" class="shop-item-fav'+(isFav?" on":"")+'" id="shopItemFavBtn">'+(isFav?"★ Favorite":"☆ Favorite")+'</button></div>'+
         '<div class="shop-item-versions">'+chips+'</div>'+
       '</div>'+
     '</div>';
 }
 function picksTotal(priceEach, qty){ return (priceEach==null) ? 0 : priceEach*qty; }
-function renderShopOrderPlayers(){
-  const inp=$("shopOrderPlayerSearch"), res=$("shopOrderPlayerResults");
-  if(!inp||!res) return;
-  const q=inp.value.trim();
-  if(!q){ res.innerHTML=""; return; }
-  const list=matchingKnownPlayers(q).slice(0,8);
-  res.innerHTML=list.length?playerResultButtonsHTML(list):'<span class="small">No players match “'+esc(q)+'”.</span>';
-}
-function renderShopOrderCardResults(){
-  const res=$("shopOrderCardResults");
-  if(!res||!shopOrderPlayer) return;
-  const q=(shopOrderCardQ||"").trim().toLowerCase();
-  if(!q){ res.innerHTML='<div class="small">Type a card name above — if @'+esc(shopOrderPlayer.name)+' has it for sale you can buy it, otherwise you can order it from them.</div>'; return; }
-  const m=ensureMarket();
-  const matches=CARDS.filter(c=>c.name.toLowerCase().includes(q)).slice(0,6);
-  if(!matches.length){ res.innerHTML='<div class="small">No card matches “'+esc(q)+'”.</div>'; return; }
-  res.innerHTML=matches.map(card=>{
-    const mine=m.listings.filter(l=>!l.mine && String(l.sellerId)===String(shopOrderPlayer.id) && l.cardId===card.id).sort((a,b)=>a.price-b.price);
-    if(mine.length){
-      const l=mine[0], vl=variantList(l.variant||null), ver=vl.length?vl[0]:"Standard";
-      return '<div class="market-row"><div class="sp"><b style="color:#fff">'+esc(card.name)+'</b> <span style="color:'+card.color+';font-weight:900;font-size:12px">'+card.rarity.toUpperCase()+'</span><div class="small">'+esc(variantLabel(l.variant||null))+' — for sale from @'+esc(shopOrderPlayer.name)+' for '+fmtOrbs(l.price)+' orbs</div></div><button type="button" class="btn-openall" data-shop-order-buy="'+card.id+'" data-shop-order-buy-version="'+esc(ver)+'">Buy</button></div>';
-    }
-    return marketOrderRowHTML(card, shopOrderPlayer);
-  }).join("");
-}
-function renderShopOrderTargetBody(){
-  const lab=$("shopOrderTargetLab"), body=$("shopOrderTargetBody");
-  if(!body) return;
-  if(!shopOrderPlayer){
-    if(lab) lab.textContent="No player selected";
-    body.innerHTML='<div class="small">Pick a player above to see what they have for sale, or order a card from them.</div>';
-    return;
-  }
-  if(lab) lab.textContent="Ordering from @"+shopOrderPlayer.name;
-  const m=ensureMarket();
-  const mine=m.listings.filter(l=>!l.mine && String(l.sellerId)===String(shopOrderPlayer.id)).sort((a,b)=>a.price-b.price);
-  const forSaleHTML=mine.length
-    ? '<div class="small" style="font-weight:900;margin-bottom:6px">@'+esc(shopOrderPlayer.name)+' has for sale:</div>'+mine.slice(0,12).map(l=>{
-        const card=CARD_BY_ID[l.cardId]; if(!card) return "";
-        const vl=variantList(l.variant||null), ver=vl.length?vl[0]:"Standard";
-        return '<div class="market-row"><div class="sp"><b style="color:#fff">'+esc(card.name)+'</b> <span style="color:'+card.color+';font-weight:900;font-size:12px">'+card.rarity.toUpperCase()+'</span><div class="small">'+esc(variantLabel(l.variant||null))+' · '+fmtOrbs(l.price)+' orbs</div></div><button type="button" class="btn-openall" data-shop-order-buy="'+card.id+'" data-shop-order-buy-version="'+esc(ver)+'">Buy</button></div>';
-      }).join("")
-    : '<div class="small">@'+esc(shopOrderPlayer.name)+' has no cards for sale right now — search a card below to order it from them.</div>';
-  body.innerHTML=forSaleHTML+'<div style="margin-top:12px"><input class="search-box" id="shopOrderCardSearch" type="search" placeholder="Search a card to order from @'+esc(shopOrderPlayer.name)+'" value="'+esc(shopOrderCardQ||"")+'" autocomplete="off" style="max-width:380px"></div><div id="shopOrderCardResults" style="margin-top:8px"></div>';
-  renderShopOrderCardResults();
-}
-function renderShopOrderPanel(box){
-  if(!box.querySelector("#shopOrderPlayerSearch")){
-    box.innerHTML='<div class="market-panel" id="shopOrderPanel"><h3>Order from a player</h3>'
-      +'<div class="small">Search a specific player. If they have the card for sale, buy it — if not, place an order targeted at them. You are only charged when they accept (orders expire after 5 days).</div>'
-      +'<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px"><input class="search-box" id="shopOrderPlayerSearch" type="search" placeholder="Search a player…" autocomplete="off" style="max-width:340px;flex:1"><span class="small" id="shopOrderTargetLab" style="font-weight:900;color:#7dd3fc">No player selected</span></div>'
-      +'<div id="shopOrderPlayerResults" style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;align-items:center"></div>'
-      +'<div id="shopOrderTargetBody" style="margin-top:10px"></div></div>';
-    box.querySelector("#shopOrderPlayerSearch").addEventListener("input", renderShopOrderPlayers);
-    box.addEventListener("click", e=>{
-      const pb=e.target.closest("#shopOrderPlayerResults [data-player-id]");
-      if(pb){
-        const p=searchableKnownPlayers().find(x=>String(x.id)===String(pb.dataset.playerId));
-        shopOrderPlayer=p?{id:String(p.id), name:discordDisplayName(p)}:null;
-        renderShopOrderTargetBody();
-        return;
-      }
-      const buy=e.target.closest("[data-shop-order-buy]");
-      if(buy){ openShopItem(buy.dataset.shopOrderBuy, buy.dataset.shopOrderBuyVersion||"Standard"); }
-    });
-    box.addEventListener("input", e=>{
-      if(e.target.id==="shopOrderCardSearch"){ shopOrderCardQ=e.target.value; renderShopOrderCardResults(); }
-    });
-  }
-  renderShopOrderTargetBody();
-}
 function renderShop(){
   const grid=$("marketShopGrid"), orderBox=$("marketShopOrderBox"), countEl=$("marketShopCount");
   if(!grid) return;
@@ -6982,7 +6911,16 @@ function renderShop(){
     const c=CARD_BY_ID[l.cardId];
     if(c && baseFilter(c) && exchangeVersionMatches(l.variant||null, shopVersionFilter)) addGroup(c, l.variant||null, l);
   });
-  /* Only cards actually for sale from real players are displayed (no not-for-sale catalog entries) */
+  /* Browsing (no search) shows only real for-sale listings. While searching, matching cards
+     with nothing listed are added as grey out-of-stock entries (clickable to order). */
+  if(q){
+    const groupedCardIds=new Set([...groups.values()].map(g=>g.card.id));
+    CARDS.forEach(card=>{
+      if(!baseFilter(card) || groupedCardIds.has(card.id)) return;
+      if(shopVersionFilter==="Any" || shopVersionFilter==="Standard") addGroup(card,null,null);
+      else addGroup(card,[shopVersionFilter],null);
+    });
+  }
   const groupList=[...groups.values()];
   groupList.forEach(g=>{
     g.listings.sort((a,b)=>a.price-b.price);
@@ -6995,12 +6933,24 @@ function renderShop(){
   else if(shopSort==="rarity") groupList.sort((a,b)=>(b.card.rank-a.card.rank)||(b.listings.length-a.listings.length)||a.card.name.localeCompare(b.card.name));
   else if(shopSort==="name") groupList.sort((a,b)=>a.card.name.localeCompare(b.card.name));
   else groupList.sort((a,b)=>(b.listings.length-a.listings.length)||(((a.lowest?a.lowest.price:Infinity))-((b.lowest?b.lowest.price:Infinity)))||a.card.name.localeCompare(b.card.name));
-  if(countEl) countEl.textContent = shopForSaleOnly ? (groupList.length+" cards for sale") : (groupList.length+" cards");
+  const forSaleCount=groupList.filter(g=>g.listings.length).length;
+  const greyCount=groupList.length-forSaleCount;
+  if(countEl) countEl.textContent = greyCount ? (forSaleCount+" for sale · "+greyCount+" not in stock") : (forSaleCount+" cards for sale");
   grid.classList.toggle("list", shopView==="list");
   grid.innerHTML = groupList.length ? groupList.map(g=>{
     const card=g.card, val=sellValue(card,g.variant||null);
     const sellerLine=g.lowestNonMine?('<div class="exchange-sub">from @'+esc(g.lowestNonMine.sellerName)+'</div>'):(g.myListing?'<div class="exchange-sub">your listing</div>':'');
     const verLabel=(g.variant && variantList(g.variant).length) ? variantList(g.variant)[0] : "Standard";
+    if(!g.listings.length){
+      return '<div class="exchange-item" data-shop-open="'+card.id+'" data-shop-open-version="'+esc(verLabel)+'" style="cursor:pointer" title="Not in stock - click to order">'+
+        '<div style="filter:grayscale(1);opacity:.45">'+marketCardHTML(card,g.variant||null)+'</div>'+
+        '<div class="exchange-info"><div class="exchange-title">'+esc(card.name)+'</div>'+
+        '<div class="exchange-sub">'+esc(variantLabel(g.variant||null))+' · '+esc(card.rarity)+'</div>'+
+        '<div class="exchange-fromrow">'+
+          '<span class="exchange-lab">Not in stock</span><span class="exchange-lab right">Sold</span>'+
+          '<span class="exchange-price">—</span><span class="exchange-price right">'+ORB_STACK_XS+' '+fmtOrbs(val)+'</span>'+
+        '</div><div class="exchange-sub" style="margin-top:4px;font-weight:800;color:#7dd3fc">Click to order</div></div></div>';
+    }
     return '<div class="exchange-item" data-shop-open="'+card.id+'" data-shop-open-version="'+esc(verLabel)+'" style="cursor:pointer" title="Click to buy">'+
       '<div>'+marketCardHTML(card,g.variant||null)+'</div>'+
       '<div class="exchange-info"><div class="exchange-title">'+esc(card.name)+'</div>'+
@@ -7009,8 +6959,8 @@ function renderShop(){
         '<span class="exchange-lab">From · '+g.listings.length+' for sale</span><span class="exchange-lab right">Sold</span>'+
         '<span class="exchange-price">'+ORB_STACK_XS+' '+(g.lowest?fmtOrbs(g.lowest.price):"—")+'</span><span class="exchange-price right">'+ORB_STACK_XS+' '+fmtOrbs(val)+'</span>'+
       '</div></div></div>';
-  }).join("") : '<div class="empty-state">No cards match'+(q?(' “'+esc(q)+'”'):'')+'. '+(shopForSaleOnly?'No real players have cards listed right now — order one from a specific player below.':'')+'</div>';
-  if(orderBox) renderShopOrderPanel(orderBox);
+  }).join("") : '<div class="empty-state">No cards match'+(q?(' “'+esc(q)+'”'):'')+'. '+(shopForSaleOnly?'No real players have cards listed right now — try a different search.':'')+'</div>';
+  if(orderBox) orderBox.innerHTML="";
 }
 function renderAuctions(){
   const grid=$("marketAuctionGrid"); if(!grid) return;
@@ -7366,16 +7316,7 @@ $("marketShopItemView").addEventListener("click", e=>{
   const chip=e.target.closest("[data-shop-item-version]");
   if(chip){ shopItemVersion=chip.dataset.shopItemVersion; shopItemQty=1; renderShopItem(); return; }
   if(e.target.closest("#shopItemBuyBtn")){ buyShopItem(); return; }
-  if(e.target.closest("#shopItemOrderBtn")){
-    const card=CARD_BY_ID[shopItemCardId]; if(!card) return;
-    shopOrderCardQ=card.name;
-    shopItemCardId=null; shopItemVersion="Standard"; shopItemQty=1;
-    renderMarket();
-    const panel=$("shopOrderPanel"); if(panel) panel.scrollIntoView({behavior:"smooth",block:"center"});
-    const pin=$("shopOrderPlayerSearch"); if(pin) pin.focus();
-    toast("Search a player above to order "+card.name+" from them (or buy it if they have it for sale).");
-    return;
-  }
+  if(e.target.closest("#shopItemOrderBtn")){ openOrderPage(shopItemCardId, shopItemVersion); return; }
   if(e.target.closest("#shopItemFavBtn")){
     state.favorites=state.favorites||[];
     const i=state.favorites.indexOf(shopItemCardId);
