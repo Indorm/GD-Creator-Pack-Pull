@@ -2376,7 +2376,7 @@ const DISCORD_CLIENT_ID = "1579479276078497886";
 const TEMP_DISABLE_LOGIN_GATE = true;
 /* Game version — bump this AND version.txt on every deploy so open games notice the update,
    show the top banner, refresh, and update automatically. */
-const GAME_VERSION = "1.169.0";
+const GAME_VERSION = "1.170.0";
 let updateCheckStarted=false, updateReloading=false;
 async function checkForGameUpdate(){
   if(updateReloading) return null;
@@ -5325,19 +5325,23 @@ const TI_MIN=3, TI_MAX=8;
 const TI_RARITY_ORDER=["Common","Uncommon","Rare","Legendary","Mythical","Apex","Secret","Exotic"];
 const TI_RARITY_POWER={Common:4,Uncommon:7,Rare:14,Legendary:22,Mythical:30,Apex:36,Secret:33,Exotic:42};
 /* Output caps: Rare/Legendary benefit the most, Mythical (and Secret) less, Apex/Exotic the least */
-const TI_TARGET_CAP={Common:0,Uncommon:0.08,Rare:1.8,Legendary:1.8,Mythical:0.55,Apex:0.18,Secret:0.35,Exotic:0.12};
+const TI_TARGET_CAP={Common:0,Uncommon:0.08,Rare:1.8,Legendary:1.8,Mythical:0.55,Apex:0.24,Secret:0.45,Exotic:0.17};
 let tiPicked=new Set(), tiTab="all", tiRenderedGroups=[];
 function tiCleanVariant(inst){ return variantList(inst&&inst.variant).filter(v=>v!=="SpecialAlt"); }
 function tiStatsForCopies(list){
-  let score=0;
+  let score=0, rarePlusScore=0;
   (list||[]).forEach(({card,inst})=>{
     if(!card) return;
-    score += TI_RARITY_POWER[card.rarity]||4;
-    score += Math.min(18, variantBoostTotal(inst?inst.variant:null)*0.06);
+    const p=(TI_RARITY_POWER[card.rarity]||4) + Math.min(18, variantBoostTotal(inst?inst.variant:null)*0.06);
+    score += p;
+    if(card.rank>=3) rarePlusScore += p; /* Rare-or-rarer inputs push Rare/Legendary outputs extra */
   });
   const intensity = score>0 ? score/(score+120) : 0;
+  const rarePlusIntensity = rarePlusScore>0 ? rarePlusScore/(rarePlusScore+80) : 0;
   const mult={};
-  Object.keys(RARITY_INFO).forEach(r=>{ mult[r]=1+(TI_TARGET_CAP[r]||0)*intensity; });
+  Object.keys(RARITY_INFO).forEach(r=>{
+    mult[r]=1+(TI_TARGET_CAP[r]||0)*intensity + ((r==="Rare"||r==="Legendary") ? rarePlusIntensity : 0);
+  });
   /* Effective per-rarity pull chances (%), same weighting pullOne applies: boosts funded by Common */
   const weights={};
   Object.keys(RARITY_INFO).forEach(r=>{ weights[r]=RARITY_INFO[r].chance*mult[r]; });
@@ -5346,7 +5350,7 @@ function tiStatsForCopies(list){
   const totalW=Object.values(weights).reduce((s,v)=>s+v,0);
   const probs={};
   Object.keys(RARITY_INFO).forEach(r=>{ probs[r]=totalW>0 ? weights[r]/totalW*100 : 0; });
-  return {score, intensity, mult, probs, fourthChance:0.05+0.25*intensity, versionLuck:1+0.35*intensity, count:(list||[]).length};
+  return {score, rarePlusScore, intensity, rarePlusIntensity, mult, probs, fourthChance:0.05+0.25*intensity, versionLuck:1+0.35*intensity, count:(list||[]).length};
 }
 function tiGroups(){
   const byCard=new Map();
