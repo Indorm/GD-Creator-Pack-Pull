@@ -449,8 +449,8 @@
   .vtag-special{background:linear-gradient(180deg,#e2e8f0,#64748b);color:#0f172a;border:1px solid #e2e8f0}
   .vtag-icon{background:linear-gradient(180deg,#38bdf8,#0369a1);color:#fff;text-shadow:0 1px 2px #000a;border:1px solid #bae6fd}
   /* Special cards mimic the reference level card: full-bleed artwork on top, dark info panel below with a big gold name, thin gold surround. Game info (rarity pill straddling the divider, @handle, pts, version bubble) stays in the panel. */
-  .art-card.r-Secret,.r-Secret .face-front,.r-Secret.detail-face{border:7px solid transparent;background:linear-gradient(#101010,#101010) padding-box,var(--gradbg,linear-gradient(135deg,#fde047,#ffffff,#9aa3b5,#d7e9ff)) border-box}
-  .art-card.v-special,.flip-card.v-special .face-front,.detail-face.v-special{border:5px solid transparent;border-radius:14px;background:linear-gradient(#171717,#171717) padding-box,var(--gradbg,linear-gradient(160deg,#e2e8f0,#64748b 45%,#475569 72%,#0b0f16)) border-box;box-shadow:0 8px 22px #000a,0 0 16px #94a3b844}
+  /* Secret frames keep the solid rarity border; the pale gradient applies to the card text (see .grad-text below) */
+  .art-card.v-special,.flip-card.v-special .face-front,.detail-face.v-special{border:5px solid transparent;border-radius:14px;background:linear-gradient(#171717,#171717) padding-box,linear-gradient(160deg,#e2e8f0,#64748b 45%,#475569 72%,#0b0f16) border-box;box-shadow:0 8px 22px #000a,0 0 16px #94a3b844}
   .art-card.v-special .art-media,.flip-card.v-special .face-front .art-media,.detail-face.v-special .art-media{position:relative;margin:0;border:none;border-radius:0;flex:none;width:100%;height:calc(44% + 20px);aspect-ratio:auto;overflow:visible;z-index:3}
   .art-card.v-special .art-foot,.flip-card.v-special .face-front .art-foot,.detail-face.v-special .art-foot{flex:1;display:flex;flex-direction:column;justify-content:flex-start;background:linear-gradient(180deg,#242424,#131313);padding:16px 16px 15px;border-top:3px solid #000}
   .v-special .art-pill{top:auto;bottom:-13px;right:12px;z-index:6;box-shadow:0 3px 8px #000a}
@@ -459,6 +459,8 @@
   .v-special .art-subrow{margin-top:auto}
   .v-special .art-pts .pts{color:#f8fafc}
   .v-special .art-pts .rate{color:#eab308}
+  /* Secret / Special card text uses the card's pale randomized gradient */
+  .art-foot.grad-text .art-name,.art-foot.grad-text .art-handle,.art-foot.grad-text .art-pts .pts,.art-foot.grad-text .art-pts .rate,.art-foot.grad-text .art-version-text,.art-foot.grad-text .art-thanks{background:var(--gradbg);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;text-shadow:none}
   /* creator's GD cube as a plain icon (no tile), top-right of the artwork (Icon cards, creators we found cubes for) */
   .cube-badge{position:absolute;top:4%;right:4%;width:27%;z-index:6;transform:rotate(-4deg);filter:drop-shadow(0 3px 4px #000a)}
   .cube-badge img{display:block;width:100%;height:auto;pointer-events:none}
@@ -2414,7 +2416,7 @@ const DISCORD_CLIENT_ID = "1579479276078497886";
 const TEMP_DISABLE_LOGIN_GATE = true;
 /* Game version — bump this AND version.txt on every deploy so open games notice the update,
    show the top banner, refresh, and update automatically. */
-const GAME_VERSION = "1.174.0";
+const GAME_VERSION = "1.175.0";
 let updateCheckStarted=false, updateReloading=false;
 async function checkForGameUpdate(){
   if(updateReloading) return null;
@@ -3397,7 +3399,8 @@ function artFootHTML(card, opts={}){
   const copyBadge = opts.copies>1 ? '<span class="copy-badge">×'+opts.copies+'</span>' : "";
   const ptsShown = (opts.ptsOverride!=null) ? opts.ptsOverride : effectivePts(card, opts.variant||null);
   const thanksLine = (card.name==="Wooting") ? '<div class="art-thanks">Thank you Wooting</div>' : "";
-  return '<div class="art-foot">'+
+  const gv=gradValueForCard(card, opts.variant);
+  return '<div class="art-foot'+(gv?" grad-text":"")+'"'+(gv?(' style="--gradbg:'+gv+'"'):"")+'>'+
     '<div class="art-name" title="'+esc(card.name)+'">'+esc(card.name)+copyBadge+'</div>'+thanksLine+
     '<div class="art-subrow"><div style="min-width:0">'+yt+copies+'</div><div class="art-pts"><span class="pts">'+ptsShown+' pts</span>'+vText+vBoost+rate+'</div></div></div>';
 }
