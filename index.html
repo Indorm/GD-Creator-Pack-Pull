@@ -355,11 +355,11 @@
   .profile-drop-item:hover{background:#ffffff0d;color:#fff}
   .profile-wrap{max-width:1120px;margin:0 auto}
   .profile-card{background:#0d1526;border:1.5px solid #1e3a5f;border-radius:14px;overflow:hidden}
-  .profile-banner{position:relative;height:190px;background:linear-gradient(135deg,#1e293b,#0b1226)}
-  .profile-banner img{width:100%;height:100%;object-fit:cover;object-position:center 35%;display:block}
+  .profile-banner{position:relative;height:320px;background:linear-gradient(135deg,#1e293b,#0b1226)}
+  .profile-banner img{width:100%;height:100%;object-fit:cover;object-position:center center;display:block}
   .profile-joined{position:absolute;top:10px;left:10px;background:#000000b3;color:#e2e8f0;font-size:11px;font-weight:800;padding:4px 9px;border-radius:7px}
   .profile-banner-label{position:absolute;right:10px;bottom:10px;background:#000000b3;color:#e2e8f0;font-size:11px;font-weight:800;padding:4px 9px;border-radius:7px}
-  .profile-head{display:flex;gap:16px;align-items:flex-start;padding:0 18px 16px;flex-wrap:wrap}
+  .profile-head{position:relative;z-index:1;display:flex;gap:16px;align-items:flex-start;padding:0 18px 16px;flex-wrap:wrap}
   .profile-id{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:-44px}
   .profile-avatar{width:88px;height:88px;border-radius:14px;border:2px solid #00000088;object-fit:cover;background:#1e293b}
   .profile-rank{background:#0b1226;border:1.5px solid #263048;border-radius:8px;color:#fff;font-weight:900;font-size:15px;padding:5px 10px;text-align:center;line-height:1.1}
@@ -399,7 +399,7 @@
   .profile-input,.profile-textarea,.profile-select{width:100%;background:#05070c;border:1.5px solid #263048;border-radius:10px;color:#fff;padding:11px 13px;font-weight:700;font-size:14px;font-family:inherit}
   .profile-textarea{min-height:84px;resize:vertical}
   .profile-input:focus,.profile-textarea:focus,.profile-select:focus{outline:none;border-color:#38bdf8}
-  @media(max-width:820px){.profile-stats{grid-template-columns:repeat(2,1fr)}.profile-banner{height:140px}.profile-avatar{width:68px;height:68px}}
+  @media(max-width:820px){.profile-stats{grid-template-columns:repeat(2,1fr)}.profile-banner{height:210px}.profile-avatar{width:68px;height:68px}}
   @media(max-width:820px){.cards-row{grid-template-columns:44px minmax(110px,1fr) 64px 84px 112px 64px}.cards-row .hide-sm{display:none}}
   /* ---- Full-bleed artwork card (collection / top10 / pack pulls) ---- */
   .art-card{position:relative;border:7px solid var(--rc,#334155);border-radius:16px;overflow:hidden;background:#101010;display:flex;flex-direction:column;box-shadow:0 8px 22px #000a;aspect-ratio:227/333}
@@ -519,6 +519,20 @@
   .mini-card:hover{transform:translateY(-3px)}
   .mini-card,.coll-card{transition:.15s}
   .coll-card{cursor:pointer}
+  /* Collection sidebar filters (Rarity / Version lists with owned counts) */
+  .coll-layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:18px;align-items:start;margin-top:14px}
+  .coll-side{display:flex;flex-direction:column;gap:14px;position:sticky;top:14px}
+  .coll-panel{background:#0b0f18;border:1.5px solid #1c2436;border-radius:14px;padding:14px 12px}
+  .coll-panel-title{font-weight:900;font-size:15px;color:#fff;margin-bottom:10px}
+  .coll-row{position:relative;display:flex;align-items:center;gap:10px;padding:7px 9px;border-radius:9px;cursor:pointer;font-size:14px;font-weight:700;color:#c7d0e4}
+  .coll-row:hover{background:#ffffff08}
+  .coll-row:has(input:checked){background:#1b2a44;color:#fff}
+  .coll-row input{position:absolute;opacity:0;pointer-events:none}
+  .coll-dot{width:11px;height:11px;border-radius:50%;flex:none}
+  .coll-row-name{flex:1}
+  .coll-row .fcount{margin-left:auto;color:#8492ad;font-weight:800;font-variant-numeric:tabular-nums}
+  .coll-main{min-width:0}
+  @media(max-width:900px){.coll-layout{grid-template-columns:1fr}.coll-side{position:static;flex-direction:row;flex-wrap:wrap}.coll-side .coll-panel{flex:1;min-width:200px}.coll-side .search-box{flex:1;min-width:200px}}
   .coll-card.dimmed{cursor:default}
   /* ---- Card detail view (click a card) ---- */
   .detail-wrap{display:grid;grid-template-columns:320px minmax(0,1fr);gap:38px;max-width:1040px;margin:14px auto 0;align-items:start}
@@ -904,6 +918,8 @@
   #tradeInModal .lb-pill{align-self:center}
   #tiList{overflow-y:auto;min-height:90px;padding-right:4px}
   #tradeInModal .ti-bottombar{position:static;flex:none}
+  /* Incoming orders are silent standing orders now - no popup requests */
+  #orderOfferPop{display:none!important}
   .ti-thumb{position:relative;width:56px;height:42px;border-radius:8px;overflow:hidden;border:1.5px solid var(--rc,#263048);background:#101010;display:grid;place-items:center;font-weight:900;font-size:13px;color:#ffffffcc}
   .ti-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   .ti-name{font-weight:900;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -978,6 +994,21 @@
   .badge-bar>i{display:block;height:100%;background:linear-gradient(90deg,#f59e0b,#fbbf24)}
   .badge-prog{font-size:12px;font-weight:900;color:#fbbf24;font-variant-numeric:tabular-nums}
   .badge-item.locked .badge-prog{color:#7d8aa5}
+  /* Fully-maxed badges get the rainbow tile treatment */
+  .badge-item.badge-maxed-tile{background:linear-gradient(#0b0f18,#0b0f18) padding-box,linear-gradient(135deg,#f472b6,#a855f7,#38bdf8,#2dd4bf) border-box;border:2px solid transparent;border-radius:18px;box-shadow:0 0 22px #a855f733;padding:22px 12px 16px}
+  .bmt-diamond{width:76px;height:76px;margin:2px auto 0;transform:rotate(45deg);border-radius:17px;border:3px solid transparent;background:linear-gradient(#0f172a,#0f172a) padding-box,linear-gradient(135deg,#22c55e,#facc15,#ec4899) border-box;display:grid;place-items:center;box-shadow:0 8px 18px #000a}
+  .bmt-diamond .badge-icon{transform:rotate(-45deg)}
+  .bmt-diamond .badge-icon svg{width:46px;height:46px}
+  .bmt-pill{display:inline-block;margin-top:16px;background:#111827;border:1.5px solid #334155;color:#fff;font-weight:900;font-size:13px;border-radius:8px;padding:3px 14px;font-variant-numeric:tabular-nums}
+  .bmt-name{font-size:19px;font-weight:900;color:#fff;margin-top:9px;line-height:1.2}
+  .bmt-dots{margin-top:9px}
+  .bmt-dots span.on{background:#fbbf24;box-shadow:0 0 6px #fbbf2488}
+  .profile-badge.badge-maxed-tile{background:linear-gradient(#0b0f18,#0b0f18) padding-box,linear-gradient(135deg,#f472b6,#a855f7,#38bdf8,#2dd4bf) border-box;border:2px solid transparent;border-radius:14px;padding:14px 6px 10px}
+  .profile-badge.badge-maxed-tile .bmt-diamond{width:54px;height:54px;border-radius:12px}
+  .profile-badge.badge-maxed-tile .bmt-diamond .badge-icon svg{width:32px;height:32px}
+  .profile-badge.badge-maxed-tile .bmt-pill{font-size:11px;padding:2px 9px;margin-top:12px}
+  .profile-badge.badge-maxed-tile .bmt-name{font-size:13px;margin-top:6px}
+  .profile-badge.badge-maxed-tile .bmt-dots{margin-top:6px}
   .rainbow-cycle-row{border:2px solid transparent;background:linear-gradient(#0b0f18,#0b0f18) padding-box,linear-gradient(90deg,#ef4444,#facc15,#22c55e,#38bdf8,#a855f7,#ef4444) border-box;background-size:auto,200% 100%;animation:rainbowCycle 3.5s linear infinite}
   @keyframes rainbowCycle{0%{background-position:0 0,0% 0}100%{background-position:0 0,200% 0}}
   /* ---- Trading page (demo traders until a backend exists) ---- */
@@ -1383,31 +1414,37 @@
       <button class="btn btn-sell" id="sellBtn" disabled>🗑️ Sell Selected (0)</button>
     </div>
 
-    <div class="filters">
-      <label class="fcheck"><input type="checkbox" id="cfAll" checked> All <span class="fcount" data-count-for="All">0</span></label>
-      <label class="fcheck"><input type="checkbox" class="cf-rarity" value="Common"> <span style="color:#94a3b8">Common</span> <span class="fcount" data-count-for="Common">0</span></label>
-      <label class="fcheck"><input type="checkbox" class="cf-rarity" value="Uncommon"> <span style="color:#22c55e">Uncommon</span> <span class="fcount" data-count-for="Uncommon">0</span></label>
-      <label class="fcheck"><input type="checkbox" class="cf-rarity" value="Rare"> <span style="color:#60a5fa">Rare</span> <span class="fcount" data-count-for="Rare">0</span></label>
-      <label class="fcheck"><input type="checkbox" class="cf-rarity" value="Legendary"> <span style="color:#f59e0b">Legendary</span> <span class="fcount" data-count-for="Legendary">0</span></label>
-      <label class="fcheck"><input type="checkbox" class="cf-rarity" value="Mythical"> <span style="color:#e879f9">Mythical</span> <span class="fcount" data-count-for="Mythical">0</span></label>
-      <label class="fcheck"><input type="checkbox" class="cf-rarity" value="Apex"> <span style="color:#ef4444">Apex</span> <span class="fcount" data-count-for="Apex">0</span></label>
-      <label class="fcheck"><input type="checkbox" class="cf-rarity" value="Exotic"> <span class="rainbow-text">Exotic</span> <span class="fcount" data-count-for="Exotic">0</span></label>
-      <span class="extra-lab">Extra:</span>
-      <label class="fcheck"><input type="checkbox" class="cf-rarity" value="Secret"> Secret <span class="fcount" data-count-for="Secret">0</span></label>
-      <span style="flex-basis:100%;height:0"></span>
-      <span class="extra-lab">Versions:</span>
-      <label class="fcheck"><input type="checkbox" class="cf-effect" value="Holo"> <span class="fx-holo">Holo</span> <span class="fcount" id="holoCount">0</span></label>
-      <label class="fcheck"><input type="checkbox" class="cf-effect" value="Jolly"> <span class="fx-jolly">Jolly</span> <span class="fcount" id="jollyCount">0</span></label>
-      <label class="fcheck"><input type="checkbox" class="cf-effect" value="Signed"> <span class="fx-signed">Signed</span> <span class="fcount" id="signedCount">0</span></label>
-      <label class="fcheck"><input type="checkbox" class="cf-effect" value="Special"> <span class="fx-special">Special</span> <span class="fcount" id="specialVersionCount">0</span></label>
-      <label class="fcheck"><input type="checkbox" class="cf-effect" value="Prismatic"> <span class="fx-prismatic">Prismatic</span> <span class="fcount" id="prismaticCount">0</span></label>
-      <label class="fcheck"><input type="checkbox" class="cf-effect" value="Icon"> <span class="fx-icon">Icon</span> <span class="fcount" id="iconCount">0</span></label>
-      <label class="fcheck"><input type="checkbox" class="cf-effect" value="1st Edition"> <span class="fx-first">1st Edition</span> <span class="fcount" id="firstEditionCount">0</span></label>
-      <span style="flex:1"></span>
-      <input class="search-box" id="collSearch" type="search" placeholder="🔎 Search your cards…">
+    <div class="coll-layout">
+      <aside class="coll-side">
+        <div class="coll-panel">
+          <div class="coll-panel-title">Rarity</div>
+          <label class="coll-row"><input type="checkbox" id="cfAll" checked><span class="coll-dot" style="background:#e2e8f0"></span><span class="coll-row-name">All</span><span class="fcount" data-count-for="All">0</span></label>
+          <label class="coll-row"><input type="checkbox" class="cf-rarity" value="Common"><span class="coll-dot" style="background:#94a3b8"></span><span class="coll-row-name">Common</span><span class="fcount" data-count-for="Common">0</span></label>
+          <label class="coll-row"><input type="checkbox" class="cf-rarity" value="Uncommon"><span class="coll-dot" style="background:#22c55e"></span><span class="coll-row-name">Uncommon</span><span class="fcount" data-count-for="Uncommon">0</span></label>
+          <label class="coll-row"><input type="checkbox" class="cf-rarity" value="Rare"><span class="coll-dot" style="background:#3b82f6"></span><span class="coll-row-name">Rare</span><span class="fcount" data-count-for="Rare">0</span></label>
+          <label class="coll-row"><input type="checkbox" class="cf-rarity" value="Legendary"><span class="coll-dot" style="background:#f59e0b"></span><span class="coll-row-name">Legendary</span><span class="fcount" data-count-for="Legendary">0</span></label>
+          <label class="coll-row"><input type="checkbox" class="cf-rarity" value="Mythical"><span class="coll-dot" style="background:#c026d3"></span><span class="coll-row-name">Mythical</span><span class="fcount" data-count-for="Mythical">0</span></label>
+          <label class="coll-row"><input type="checkbox" class="cf-rarity" value="Apex"><span class="coll-dot" style="background:#ef4444"></span><span class="coll-row-name">Apex</span><span class="fcount" data-count-for="Apex">0</span></label>
+          <label class="coll-row"><input type="checkbox" class="cf-rarity" value="Secret"><span class="coll-dot" style="background:#fde047"></span><span class="coll-row-name">Secret</span><span class="fcount" data-count-for="Secret">0</span></label>
+          <label class="coll-row"><input type="checkbox" class="cf-rarity" value="Exotic"><span class="coll-dot" style="background:linear-gradient(90deg,#ef4444,#facc15,#22c55e,#38bdf8,#a855f7)"></span><span class="coll-row-name rainbow-text">Exotic</span><span class="fcount" data-count-for="Exotic">0</span></label>
+        </div>
+        <div class="coll-panel">
+          <div class="coll-panel-title">Version</div>
+          <label class="coll-row"><input type="checkbox" class="cf-effect" value="Holo"><span class="coll-dot" style="background:#22d3ee"></span><span class="coll-row-name fx-holo">Holo</span><span class="fcount" id="holoCount">0</span></label>
+          <label class="coll-row"><input type="checkbox" class="cf-effect" value="Jolly"><span class="coll-dot" style="background:#f87171"></span><span class="coll-row-name fx-jolly">Jolly</span><span class="fcount" id="jollyCount">0</span></label>
+          <label class="coll-row"><input type="checkbox" class="cf-effect" value="Prismatic"><span class="coll-dot" style="background:#e879f9"></span><span class="coll-row-name fx-prismatic">Prismatic</span><span class="fcount" id="prismaticCount">0</span></label>
+          <label class="coll-row"><input type="checkbox" class="cf-effect" value="Icon"><span class="coll-dot" style="background:#38bdf8"></span><span class="coll-row-name fx-icon">Icon</span><span class="fcount" id="iconCount">0</span></label>
+          <label class="coll-row"><input type="checkbox" class="cf-effect" value="Special"><span class="coll-dot" style="background:#cbd5e1"></span><span class="coll-row-name fx-special">Special</span><span class="fcount" id="specialVersionCount">0</span></label>
+          <label class="coll-row"><input type="checkbox" class="cf-effect" value="Signed"><span class="coll-dot" style="background:#fbbf24"></span><span class="coll-row-name fx-signed">Signed</span><span class="fcount" id="signedCount">0</span></label>
+          <label class="coll-row"><input type="checkbox" class="cf-effect" value="1st Edition"><span class="coll-dot" style="background:#f59e0b"></span><span class="coll-row-name fx-first">1st Edition</span><span class="fcount" id="firstEditionCount">0</span></label>
+        </div>
+        <input class="search-box" id="collSearch" type="search" placeholder="🔎 Search your cards…" style="width:100%">
+      </aside>
+      <div class="coll-main">
+        <div class="small" id="collCount"></div>
+        <div class="coll-grid" id="collGrid"></div>
+      </div>
     </div>
-    <div class="small" id="collCount"></div>
-    <div class="coll-grid" id="collGrid"></div>
   </div>
 </div>
 
@@ -2376,7 +2413,7 @@ const DISCORD_CLIENT_ID = "1579479276078497886";
 const TEMP_DISABLE_LOGIN_GATE = true;
 /* Game version — bump this AND version.txt on every deploy so open games notice the update,
    show the top banner, refresh, and update automatically. */
-const GAME_VERSION = "1.172.0";
+const GAME_VERSION = "1.173.0";
 let updateCheckStarted=false, updateReloading=false;
 async function checkForGameUpdate(){
   if(updateReloading) return null;
@@ -4467,6 +4504,13 @@ function renderProfile(){
     const done=def.stages.filter(s=>prog>=s.target).length;
     const iconId=def.stages[Math.max(0,done-1)].icon||def.id;
     const dots='<div class="stage-dots">'+def.stages.map((s,i)=>'<span class="'+(i<done?"on":"")+'"></span>').join("")+'</div>';
+    if(done>=def.stages.length){
+      const finalTarget=def.stages[def.stages.length-1].target;
+      return '<div class="profile-badge badge-maxed-tile" data-profile-badge="'+def.id+'" title="'+esc(currentStageDesc(def))+'" style="cursor:pointer">'+
+        '<div class="bmt-diamond"><span class="badge-icon">'+badgeIconSVG(iconId)+'</span></div>'+
+        '<div><span class="bmt-pill">'+esc(finalTarget.toLocaleString())+'</span></div>'+
+        '<div class="bmt-name">'+esc(def.name)+'</div>'+dots.replace('class="stage-dots"','class="stage-dots bmt-dots"')+'</div>';
+    }
     return '<div class="profile-badge'+(done?"":" locked")+'" data-profile-badge="'+def.id+'" title="'+esc(currentStageDesc(def))+'"><span class="badge-icon">'+(done?badgeIconSVG(iconId):lockBadgeSVG())+'</span><div class="bn">'+esc(def.name)+'</div>'+dots+'</div>';
   }).join("");
   $("profileBadges").querySelectorAll("[data-profile-badge]").forEach(el=>el.addEventListener("click",()=>openBadgeDetail(el.dataset.profileBadge)));
@@ -6050,6 +6094,14 @@ function renderBadges(){
     const pct=Math.round(progShown/curTarget*100);
     const iconId=(def.stages[Math.max(0,stageCount-1)].icon||def.id);
     const dots='<div class="stage-dots">'+def.stages.map((s,i)=>'<span class="'+(i<stageCount?"on":"")+'"></span>').join("")+'</div>';
+    if(stageCount>=def.stages.length){
+      const finalTarget=def.stages[def.stages.length-1].target;
+      return '<div class="badge-item complete badge-maxed-tile" data-badge-id="'+def.id+'" title="Click to view stages" style="cursor:pointer">'+
+        '<div class="bmt-diamond"><span class="badge-icon">'+badgeIconSVG(iconId)+'</span></div>'+
+        '<div><span class="bmt-pill">'+esc(finalTarget.toLocaleString())+'</span></div>'+
+        '<div class="bmt-name">'+esc(def.name)+'</div>'+
+        '<div class="stage-dots bmt-dots">'+def.stages.map((s,i)=>'<span class="on"></span>').join("")+'</div></div>';
+    }
     return '<div class="badge-item '+(done?"earned":"locked")+(stageCount>=def.stages.length?" complete":"")+'" data-badge-id="'+def.id+'" title="Click to view stages" style="cursor:pointer">'+
       '<div class="badge-medal"><span class="badge-icon">'+(iconId?badgeIconSVG(iconId):lockBadgeSVG())+'</span>'+(iconId?"":'<span class="badge-pill">'+esc(BADGE_PILLS[def.id]||"")+'</span>')+'</div>'+
       '<div class="badge-name">'+esc(def.name)+'</div>'+
@@ -6592,6 +6644,19 @@ function afterCopyLeavesCollection(cardId){
 function quickSellSelectedCopy(){
   const copy=marketSelectedCopy(); if(!copy){ toast("Pick one of your cards first."); return; }
   const card=CARD_BY_ID[copy.cardId], val=effectivePts(card, copy.variant||null);
+  /* A quick-sell instantly fulfils a standing incoming order that covers the price */
+  const inc=ensureMarket().incoming;
+  if(inc && inc.cardId===card.id && sameVariantList(inc.variant||null, copy.variant||null) && (inc.price||0)>=val){
+    removeOwnedCopy(copy.uid); afterCopyLeavesCollection(card.id);
+    addOrbs(val); state.totalSold=(state.totalSold||0)+1;
+    bumpQuestStats(s=>{ s.sold++; });
+    recordRecentSale(card.id, copy.variant||null, val);
+    closeIncomingOffer("accepted");
+    save(); playSound("quest");
+    toast("@"+(inc.buyerName||"A player")+" instantly bought your "+card.name+" for "+fmtOrbs(val)+" orbs!");
+    renderMarket(); renderHUD(); renderCollection(); renderTop10(); renderRecentPulls();
+    return;
+  }
   removeOwnedCopy(copy.uid); afterCopyLeavesCollection(card.id);
   addOrbs(val); state.totalSold=(state.totalSold||0)+1;
   bumpQuestStats(s=>{ s.sold++; });
@@ -7423,7 +7488,7 @@ function closeIncomingOffer(reason){
   const pop=$("orderOfferPop"); if(pop) pop.classList.remove("show");
   save();
   if(reason==="rejected") toast("Offer rejected — it moves on to the next seller.");
-  else if(reason==="expired") toast("That order offer timed out and moved on to the next seller.");
+  else if(reason==="expired"){}
   if($("marketOverlay") && $("marketOverlay").classList.contains("open")) renderMarket();
 }
 function expireIncomingOffer(){ closeIncomingOffer("expired"); }
@@ -7460,7 +7525,7 @@ function spawnIncomingOffer(force){
   if(!buyers.length) return false;
   const buyer=buyers[Math.floor(Math.random()*buyers.length)];
   const price=Math.max(1, Math.ceil(val*1.15));
-  m.incoming={id:uid(), buyerId:String(buyer.id), buyerName:discordDisplayName(buyer), cardId:card.id, copyUid:copy.uid, variant:copy.variant||null, value:val, price:price, profit:price-val, createdAt:now, expiresAt:now+35000};
+  m.incoming={id:uid(), buyerId:String(buyer.id), buyerName:discordDisplayName(buyer), cardId:card.id, copyUid:copy.uid, variant:copy.variant||null, value:val, price:price, profit:price-val, createdAt:now, expiresAt:now+86400000};
   save();
   showOrderOffer(false);
   return true;
@@ -7544,66 +7609,12 @@ function processMarketOrders(now){
     if((o.expiresAt||0)<=now){
       o.status="expired"; o.completedAt=now; o.currentTarget=null; changed=true;
       const c=CARD_BY_ID[o.cardId];
-      toast("Your order for "+(c?c.name:"a card")+" expired after 5 days — you were never charged.");
+      toast("Your order for "+(c?c.name:"a card")+" expired after 5 days - you were never charged.");
       continue;
     }
-    if(o.status==="awaiting" && o.currentTarget){
-      if(now<(o.responseAt||0)) continue;
-      const card=CARD_BY_ID[o.cardId];
-      const rng=seededRng(o.id+"|"+o.currentTarget.sellerId+"|"+(o.attempts||0));
-      const copies=o.currentTarget.copiesCount||1;
-      let chance=0.72-((card?card.rank:3)*0.055)+(copies>1?0.12:0);
-      chance=Math.max(0.18, Math.min(0.82, chance));
-      const valueNow=card?sellValue(card,o.variant||null):o.price;
-      if(valueNow>0){ const ratio=o.price/valueNow; chance*=Math.max(0.12, Math.min(1.25, ratio/1.15)); chance=Math.max(0.05, Math.min(0.9, chance)); }
-      if(rng()<chance){
-        if((state.orbs||0)<o.price){
-          const accSeller=o.currentTarget.sellerName;
-          o.status="cancelled"; o.completedAt=now; o.currentTarget=null; changed=true;
-          toast("@"+accSeller+" accepted your order for "+(card?card.name:"a card")+", but you no longer have "+fmtOrbs(o.price)+" orbs — the order was cancelled.");
-          continue;
-        }
-        state.orbs=Math.max(0,(state.orbs||0)-o.price);
-        state.collection.push({uid:uid(), cardId:o.cardId, pulledAt:now, variant:o.variant||null});
-        if(o.currentTarget.simUid && String(o.currentTarget.simUid).indexOf("sim-")===0 && !(m.consumedSimUids||[]).includes(o.currentTarget.simUid)) m.consumedSimUids.push(o.currentTarget.simUid);
-        changed=true;
-        playSound("quest");
-        const sellerName=o.currentTarget.sellerName;
-        o.bought=(Math.floor(Number(o.bought)||0))+1;
-        const remainingQty=Math.max(1, Math.floor(Number(o.qty)||1));
-        if(remainingQty>1){
-          o.qty=remainingQty-1;
-          o.tried=(o.tried||[]).concat([o.currentTarget.sellerId]);
-          o.attempts=(o.attempts||0)+1;
-          o.currentTarget=null; o.status="open"; o.responseAt=0; o.nextAttemptAt=now+800;
-          toast("@"+sellerName+" accepted — "+(card?card.name:"your card")+" is yours for "+fmtOrbs(o.price)+" orbs! "+(remainingQty-1)+" still to find.");
-        } else {
-          o.status="done"; o.completedAt=now; o.currentTarget=null;
-          toast("@"+sellerName+" accepted your order — "+(card?card.name:"your card")+" is yours for "+fmtOrbs(o.price)+" orbs!");
-        }
-        renderTop10(); renderRecentPulls();
-      } else {
-        o.tried=(o.tried||[]).concat([o.currentTarget.sellerId]);
-        o.attempts=(o.attempts||0)+1;
-        o.currentTarget=null; o.status="open"; o.responseAt=0; o.nextAttemptAt=now+1200;
-        changed=true;
-      }
-      continue;
-    }
-    if(o.status==="open" && now>=(o.nextAttemptAt||0)){
-      const owners=marketOwnersFor(o.cardId, o.variant||null).filter(own=>o.targetPlayerId ? String(own.sellerId)===String(o.targetPlayerId) : !(o.tried||[]).includes(own.sellerId));
-      if(!owners.length){
-        /* everyone who owns it has been asked (or nobody owns it yet): wait for a new owner, rechecking periodically */
-        o.nextAttemptAt=now+30000;
-        continue;
-      }
-      owners.sort((a,b)=>b.copies.length-a.copies.length);
-      const targetSeller=owners[0], copy=targetSeller.copies[0];
-      o.currentTarget={sellerId:targetSeller.sellerId, sellerName:targetSeller.sellerName, simUid:copy.uid, copiesCount:targetSeller.copies.length};
-      o.status="awaiting";
-      o.responseAt=now+2000+Math.random()*4000;
-      changed=true;
-    }
+    /* Orders no longer send requests to sellers: they only fill when a matching card is
+       actually put on sale (see processInstantOrderMatches). Clear any legacy target. */
+    if(o.status==="awaiting"){ o.status="open"; o.currentTarget=null; changed=true; }
   }
   return changed;
 }
