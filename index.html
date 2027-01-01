@@ -167,12 +167,12 @@
   .pack-overlay-sub2{color:#8492ad;font-size:13px;margin-top:4px}
   .pack-overlay .reveal-row{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;padding:24px 8px 18px;scrollbar-width:thin;scrollbar-color:#2b3b5e transparent;margin-top:4px}
   .pack-overlay .flip-card{flex:0 0 auto}
-  /* opening 1 pack: actual card size (227x333); multi-pack grids keep the scaled-down size */
+  /* pack-opening cards are always the normal card size (227x333) */
   .pack-overlay .reveal-row:not(.grid6) .flip-card{width:min(227px,85vw)}
   .pack-overlay .flip-card:first-child{margin-left:auto}
   .pack-overlay .flip-card:last-child{margin-right:auto}
-  .pack-overlay .reveal-row.grid6{display:grid;grid-template-columns:repeat(6,180px);gap:48px 16px;justify-content:center;overflow:visible;padding:24px 8px 18px}
-  .pack-overlay .reveal-row.grid6 .flip-card{margin:0}
+  .pack-overlay .reveal-row.grid6{display:grid;grid-template-columns:repeat(auto-fill,227px);gap:48px 16px;justify-content:center;overflow:visible;padding:24px 8px 18px}
+  .pack-overlay .reveal-row.grid6 .flip-card{margin:0;width:100%}
   /* single-pack reveal: one face-down card at a time from a stack (click to flip, click again for the next) */
   .pack-overlay .reveal-row.single-mode{flex-direction:column;align-items:center;flex-wrap:nowrap;overflow:visible;justify-content:flex-start}
   .single-reveal-stage{position:relative;width:min(227px,85vw);aspect-ratio:227/333;margin:14px auto 0}
@@ -192,7 +192,7 @@
   .flip-card.best-pull .face-front{box-shadow:inset 0 0 0 3px #fbbf24,0 0 38px #f59e0baa}
   .best-pull-label{position:absolute;left:50%;top:-38px;transform:translateX(-50%);background:linear-gradient(180deg,#fde68a,#f59e0b);color:#451a03;font-weight:900;font-size:12px;letter-spacing:1.4px;text-transform:uppercase;padding:6px 14px;border-radius:999px;white-space:nowrap;box-shadow:0 4px 14px #000a;z-index:9;opacity:0;transition:opacity .35s ease;pointer-events:none}
   .flip-card.best-pull .best-pull-label{opacity:1}
-  @media(max-width:760px){.pack-overlay .reveal-row.grid6{grid-template-columns:repeat(6,156px)}}
+  @media(max-width:760px){.pack-overlay .reveal-row.grid6{grid-template-columns:repeat(auto-fill,min(227px,85vw))}}
   .pack-overlay-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
   #afterOpen{margin-top:22px}
   #afterOpen.sticky-bar{position:sticky;bottom:12px;z-index:20;background:rgba(4,6,12,.82);backdrop-filter:blur(6px);border:1.5px solid #263048;border-radius:16px;padding:12px 14px;box-shadow:0 12px 30px #000a}
@@ -2377,7 +2377,7 @@ const DISCORD_CLIENT_ID = "1579479276078497886";
 const TEMP_DISABLE_LOGIN_GATE = true;
 /* Game version — bump this AND version.txt on every deploy so open games notice the update,
    show the top banner, refresh, and update automatically. */
-const GAME_VERSION = "1.164.0";
+const GAME_VERSION = "1.165.0";
 let updateCheckStarted=false, updateReloading=false;
 async function checkForGameUpdate(){
   if(updateReloading) return null;
