@@ -1600,7 +1600,7 @@
       </div>
 
       <div class="quest-list" id="questList"></div>
-      <div class="small" style="margin-top:14px">Completing a quest automatically adds <b style="color:#fbbf24">3–5 bonus packs</b> 🎁 to your stash.</div>
+      <div class="small" style="margin-top:14px">Completing a quest automatically adds <b style="color:#fbbf24">1 bonus pack</b> 🎁 to your stash.</div>
     </div>
   </div>
 </div>
@@ -2376,7 +2376,7 @@ const DISCORD_CLIENT_ID = "1579479276078497886";
 const TEMP_DISABLE_LOGIN_GATE = true;
 /* Game version — bump this AND version.txt on every deploy so open games notice the update,
    show the top banner, refresh, and update automatically. */
-const GAME_VERSION = "1.170.0";
+const GAME_VERSION = "1.171.0";
 let updateCheckStarted=false, updateReloading=false;
 async function checkForGameUpdate(){
   if(updateReloading) return null;
@@ -3606,9 +3606,10 @@ function showPackPopup(openAll, boughtCount, freeCount){
   $("packPopTitle").textContent = count>1 ? ("Opening "+count+" packs!") : "Open your pack";
   $("packPopSub").textContent = (count>1 ? "Tear the front pack to open them all!" : "Tear along the top of the pack to open it!")+(bought>0 ? " ("+fmtOrbs(bought*PACK_ORB_COST)+" orbs on tear)":"");
   attachPackTear(front, ()=>tearOpenPack(pendingPackOpenAll, front));
+  const pc=$("packPopCancel"); if(pc) pc.style.display="";
   $("packPopOverlay").classList.add("show");
 }
-$("packPopCancel").addEventListener("click", ()=>{ $("packPopOverlay").classList.remove("show"); clearPendingPackOpen(); });
+$("packPopCancel").addEventListener("click", ()=>{ if(pendingTradeInPulls) return; $("packPopOverlay").classList.remove("show"); clearPendingPackOpen(); });
 $("redeemCodeBtn").addEventListener("click", ()=>{
   const code=($("codeInput").value||"").trim();
   if(!code){ toast("Enter a code first."); return; }
@@ -3626,7 +3627,7 @@ $("redeemCodeBtn").addEventListener("click", ()=>{
 $("codeInput").addEventListener("keydown", e=>{ if(e.key==="Enter") $("redeemCodeBtn").click(); });
 function tearOpenPack(openAll, packElOverride){
   if(tearInProgress) return;
-  if(!packElOverride && pendingTradeInPulls){ completeTradeInPack(); return; }
+  if(packElOverride && pendingTradeInPulls){ completeTradeInPack(packElOverride); return; }
   normalizeOrbState(state);
   let boughtPlan=pendingBoughtPacks||0, freePlan=pendingFreePacks||0;
   const hasPlan = !!packElOverride || boughtPlan>0 || freePlan>0 || pendingPackOpenAll;
@@ -5171,7 +5172,7 @@ function freshQuestWeek(startTs){
   const ids=QUEST_DEFS.map(q=>q.id);
   for(let i=ids.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); const t=ids[i]; ids[i]=ids[j]; ids[j]=t; }
   const chosen=ids.slice(0,5);
-  const rewards={}; chosen.forEach(id=>{ rewards[id]=3; }); /* every weekly quest grants exactly 3 packs */
+  const rewards={}; chosen.forEach(id=>{ rewards[id]=1; }); /* every weekly quest grants exactly 1 pack */
   return {weekStart:startTs, questIds:chosen, rewards, completed:{},
     stats:{holoPulled:0, mythicOrRarerPulled:0, packsOpened:0, friendsJoined:0, spiritPulled:0, jollyPulled:0, pullsTotal:0, sold:0, daysStreak:0, lastOpenDay:"", legendaryPulled:0, secretPulled:0, wowieStreak:0}};
 }
@@ -5232,9 +5233,9 @@ function checkQuests(deferToast){
     const def=QUEST_DEFS.find(q=>q.id===id);
     if(def && !state.quests.completed[id] && questProgress(id)>=def.target){
       state.quests.completed[id]=true;
-      const r=3;
+      const r=1;
       state.bonusPacks+=r; state.bonusEarned+=r;
-      newly.push({id:id, label:def.name+" (+"+r+" packs)"});
+      newly.push({id:id, label:def.name+" (+"+r+" pack)"});
     }
   });
   if(newly.length){
@@ -5290,7 +5291,7 @@ function renderQuests(){
     return '<div class="quest-card'+(done?" done":"")+'">'+
       '<div class="quest-icon" style="--qc:'+(QUEST_FRAME_COLORS[def.id]||"#38bdf8")+'"><span class="quest-diamond"></span><span class="quest-glyph">'+questIconSVG(def.id)+'</span></div>'+
       '<div class="quest-main">'+
-        '<div class="quest-top"><span class="quest-name">'+esc(def.name)+'</span><span class="quest-reward">+'+q.rewards[id]+' 🎁 packs</span></div>'+
+        '<div class="quest-top"><span class="quest-name">'+esc(def.name)+'</span><span class="quest-reward">+'+q.rewards[id]+' 🎁 pack</span></div>'+
         '<div class="quest-desc">'+esc(def.desc)+'</div>'+
         '<div class="quest-bar"><i style="width:'+pct+'%"></i></div>'+
         '<div class="quest-prog">'+prog+" / "+def.target+(done?" · Completed ✓":"")+'</div>'+
@@ -5326,6 +5327,8 @@ const TI_RARITY_ORDER=["Common","Uncommon","Rare","Legendary","Mythical","Apex",
 const TI_RARITY_POWER={Common:4,Uncommon:7,Rare:14,Legendary:22,Mythical:30,Apex:36,Secret:33,Exotic:42};
 /* Output caps: Rare/Legendary benefit the most, Mythical (and Secret) less, Apex/Exotic the least */
 const TI_TARGET_CAP={Common:0,Uncommon:0.08,Rare:1.8,Legendary:1.8,Mythical:0.55,Apex:0.24,Secret:0.45,Exotic:0.17};
+/* Rare-or-rarer trade-in cards add this much extra pressure on Rare/Legendary pulls */
+const TI_RAREPLUS_BONUS=1.3;
 let tiPicked=new Set(), tiTab="all", tiRenderedGroups=[];
 function tiCleanVariant(inst){ return variantList(inst&&inst.variant).filter(v=>v!=="SpecialAlt"); }
 function tiStatsForCopies(list){
@@ -5340,7 +5343,7 @@ function tiStatsForCopies(list){
   const rarePlusIntensity = rarePlusScore>0 ? rarePlusScore/(rarePlusScore+80) : 0;
   const mult={};
   Object.keys(RARITY_INFO).forEach(r=>{
-    mult[r]=1+(TI_TARGET_CAP[r]||0)*intensity + ((r==="Rare"||r==="Legendary") ? rarePlusIntensity : 0);
+    mult[r]=1+(TI_TARGET_CAP[r]||0)*intensity + ((r==="Rare"||r==="Legendary") ? rarePlusIntensity*TI_RAREPLUS_BONUS : 0);
   });
   /* Effective per-rarity pull chances (%), same weighting pullOne applies: boosts funded by Common */
   const weights={};
@@ -5450,14 +5453,13 @@ function openTradeIn(){
   $("tradeInModal").classList.remove("page-mode");
   renderTradeIn();
 }
-function completeTradeInPack(){
+function completeTradeInPack(packEl){
   if(!pendingTradeInPulls) return;
   const pulls=pendingTradeInPulls;
   pendingTradeInPulls=null;
   tearInProgress=true;
   revealedCount=0;
-  const pack=$("foilPack");
-  ["openPackBtn","openAllBtn","openMultipleBtn"].forEach(id=>{ const b=$(id); if(b) b.style.display="none"; });
+  const pack=packEl || $("foilPack");
   pack.classList.add("shake");
   setTimeout(()=>{ pack.classList.remove("shake"); pack.classList.add("torn"); },380);
   setTimeout(()=>{
@@ -5466,8 +5468,7 @@ function completeTradeInPack(){
       pack.style.display="none";
       $("tearHint").style.display="none";
       $("packPopOverlay").classList.remove("show");
-      const foilTitle=pack.querySelector(".foil-title"); if(foilTitle) foilTitle.textContent="GD CREATORS";
-      const foilRibbon=pack.querySelector(".foil-ribbon"); if(foilRibbon) foilRibbon.textContent="3 CARDS";
+      const cancelBtn=$("packPopCancel"); if(cancelBtn) cancelBtn.style.display="";
       showReveal(pulls, "multi");
       tearInProgress=false;
     },520);
@@ -5534,18 +5535,23 @@ function executeTradeIn(){
     });
   }, true);
   save();
-  /* Present the trade-in pack on the home page: the player tears it to reveal the cards */
+  /* Pop the trade-in pack up in the foreground: tear it to reveal the cards */
   pendingTradeInPulls=pulls;
   $("tradeInOverlay").classList.remove("open");
   document.body.style.overflow="";
-  showHomeView();
-  resetPackUI();
-  const pack=$("foilPack");
-  const foilTitle=pack.querySelector(".foil-title"); if(foilTitle) foilTitle.textContent="Trade in pack";
-  const foilRibbon=pack.querySelector(".foil-ribbon"); if(foilRibbon) foilRibbon.textContent=pulls.length+" CARDS";
-  ["openPackBtn","openAllBtn","openMultipleBtn"].forEach(id=>{ const b=$(id); if(b) b.style.display="none"; });
-  const packMsgEl=$("packMsg"); if(packMsgEl) packMsgEl.textContent="Tear the trade-in pack to reveal your "+pulls.length+" cards!";
-  window.scrollTo(0,0);
+  const stack=$("packPopStack"); stack.innerHTML="";
+  stack.style.paddingLeft="8px";
+  const front=clonePackEl();
+  front.classList.add("pack-pop-front");
+  front.style.zIndex="10";
+  const foilTitle=front.querySelector(".foil-title"); if(foilTitle) foilTitle.textContent="Trade in pack";
+  const foilRibbon=front.querySelector(".foil-ribbon"); if(foilRibbon) foilRibbon.textContent=pulls.length+" CARDS";
+  stack.appendChild(front);
+  $("packPopTitle").textContent="Trade in pack";
+  $("packPopSub").textContent="Tear the pack to reveal your "+pulls.length+" cards!";
+  const cancelBtn=$("packPopCancel"); if(cancelBtn) cancelBtn.style.display="none";
+  attachPackTear(front, ()=>tearOpenPack(false, front));
+  $("packPopOverlay").classList.add("show");
 }
 $("sideTradeInBtn").addEventListener("click", openTradeIn);
 $("closeTradeInBtn").addEventListener("click", ()=>{ $("tradeInOverlay").classList.remove("open"); });
@@ -6001,7 +6007,7 @@ function checkBadges(showToast){
       const key=def.id+":"+i;
       if(!state.badgeStats.stageDates[key]){
         state.badgeStats.stageDates[key]=Date.now();
-        const grant=i+1; /* stage 1 grants 1 pack, stage 2 grants 2, and so on */
+        const grant=1; /* every badge stage grants exactly 1 pack */
         state.bonusPacks+=grant; state.bonusEarned+=grant;
         newly.push({id:def.id, stageIdx:i, stageName:def.stages[i].name, icon:def.stages[i].icon||def.id});
       }
