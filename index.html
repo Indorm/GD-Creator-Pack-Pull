@@ -2376,7 +2376,7 @@ const DISCORD_CLIENT_ID = "1579479276078497886";
 const TEMP_DISABLE_LOGIN_GATE = true;
 /* Game version — bump this AND version.txt on every deploy so open games notice the update,
    show the top banner, refresh, and update automatically. */
-const GAME_VERSION = "1.171.0";
+const GAME_VERSION = "1.172.0";
 let updateCheckStarted=false, updateReloading=false;
 async function checkForGameUpdate(){
   if(updateReloading) return null;
@@ -5195,7 +5195,7 @@ function ensureWeek(){
   }
   state.quests.stats=Object.assign({legendaryPulled:0,secretPulled:0,wowieStreak:0}, state.quests.stats);
   if(!state.quests.rewards) state.quests.rewards={};
-  state.quests.questIds.forEach(id=>{ state.quests.rewards[id]=3; });
+  state.quests.questIds.forEach(id=>{ state.quests.rewards[id]=1; });
   if(state.quests.weekStart!==ws){
     state.quests=freshQuestWeek(ws); save();
     renderQuests();
