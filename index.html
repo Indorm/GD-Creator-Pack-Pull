@@ -2376,7 +2376,7 @@ const DISCORD_CLIENT_ID = "1579479276078497886";
 const TEMP_DISABLE_LOGIN_GATE = true;
 /* Game version — bump this AND version.txt on every deploy so open games notice the update,
    show the top banner, refresh, and update automatically. */
-const GAME_VERSION = "1.168.0";
+const GAME_VERSION = "1.169.0";
 let updateCheckStarted=false, updateReloading=false;
 async function checkForGameUpdate(){
   if(updateReloading) return null;
@@ -5007,6 +5007,7 @@ function confirmDetailSell(){
     m.listings.unshift({id:uid(), sellerId:"me", sellerName:myMarketName(), mine:true, cardId:card.id, variant:copy.variant||null, price:price, uid:copy.uid, createdAt:now});
     detailSellMode=null; save();
     toast("Listed "+card.name+(copy.variant?(" ("+variantLabel(copy.variant)+")"):"")+" in the Market Shop for "+fmtOrbs(price)+" orbs.");
+    if(processInstantOrderMatches(Date.now()) && currentDetailId) renderDetail(currentDetailId, currentDetailVariant);
   } else {
     if(!["Mythical","Apex","Exotic"].includes(card.rarity)){ toast("Only Mythical, Apex and Exotic cards can be auctioned."); return; }
     const start=Math.floor(Number(($("detailAuctionStartInput")||{}).value)||0);
@@ -6597,6 +6598,7 @@ function listSelectedForSale(){
   ensureMarket().listings.unshift({id:uid(), sellerId:"me", sellerName:myMarketName(), mine:true, cardId:card.id, variant:copy.variant||null, price:price, uid:copy.uid, createdAt:Date.now()});
   save(); marketTab="shop";
   toast("Listed "+card.name+" in the Shop for "+fmtOrbs(price)+" orbs. It stays there until someone buys it or you cancel.");
+  processInstantOrderMatches(Date.now());
   renderMarket(); renderHUD(); renderCollection();
 }
 function listSelectedForAuction(){
@@ -7480,6 +7482,49 @@ function settleExpiredAuctions(now){
   }
   return changed;
 }
+function processInstantOrderMatches(now){
+  const m=ensureMarket(); let changed=false;
+  /* A listing instantly fills the earliest open order whose price covers the listing price */
+  const listings=m.listings.filter(l=>!l.mine).slice().sort((a,b)=>((a.createdAt||0)-(b.createdAt||0)));
+  for(const l of listings){
+    if(!m.listings.some(x=>x.id===l.id)) continue;
+    const card=CARD_BY_ID[l.cardId]; if(!card) continue;
+    const orders=m.orders.filter(o=>(o.status==="open"||o.status==="awaiting") && o.cardId===l.cardId && sameVariantList(o.variant||null,l.variant||null) && (o.price||0)>=l.price).sort((a,b)=>((a.createdAt||0)-(b.createdAt||0)));
+    if(!orders.length) continue;
+    if((state.orbs||0)<l.price) continue;
+    const o=orders[0];
+    state.orbs=Math.max(0,(state.orbs||0)-l.price);
+    m.listings=m.listings.filter(x=>x.id!==l.id);
+    state.collection.push({uid:uid(), cardId:l.cardId, pulledAt:now, variant:l.variant||null});
+    if(l.uid && String(l.uid).indexOf("sim-")===0 && !(m.consumedSimUids||[]).includes(l.uid)) m.consumedSimUids.push(l.uid);
+    recordRecentSale(l.cardId, l.variant||null, l.price);
+    o.bought=(Math.floor(Number(o.bought)||0))+1;
+    const remainingQty=Math.max(1,Math.floor(Number(o.qty)||1));
+    if(remainingQty>1){ o.qty=remainingQty-1; o.currentTarget=null; o.status="open"; o.responseAt=0; o.nextAttemptAt=now+800; }
+    else { o.status="done"; o.completedAt=now; o.currentTarget=null; }
+    changed=true;
+    playSound("quest");
+    toast("@"+(l.sellerName||"A player")+" listed "+card.name+" for "+fmtOrbs(l.price)+" orbs - instantly sold to your order!");
+  }
+  /* My listing instantly sells to a pending incoming order whose price covers my listing price */
+  const inc=m.incoming;
+  if(inc){
+    const l=m.listings.find(x=>x.mine && x.cardId===inc.cardId && sameVariantList(x.variant||null,inc.variant||null) && (inc.price||0)>=x.price);
+    if(l){
+      const card=CARD_BY_ID[l.cardId];
+      m.listings=m.listings.filter(x=>x.id!==l.id);
+      addOrbs(l.price); state.totalSold=(state.totalSold||0)+1;
+      bumpQuestStats(s=>{ s.sold++; });
+      recordRecentSale(l.cardId, l.variant||null, l.price);
+      closeIncomingOffer("accepted");
+      changed=true;
+      playSound("quest");
+      toast("@"+(inc.buyerName||"A player")+" instantly bought your "+(card?card.name:"card")+" listing for "+fmtOrbs(l.price)+" orbs!");
+    }
+  }
+  if(changed){ save(); renderHUD(); renderTop10(); renderRecentPulls(); }
+  return changed;
+}
 function processMarketOrders(now){
   const m=ensureMarket(); let changed=false;
   for(let i=m.orders.length-1;i>=0;i--){
@@ -7559,6 +7604,7 @@ function tickMarket(){
     const now=Date.now();
     let changed=false;
     if(settleExpiredAuctions(now)) changed=true;
+    if(processInstantOrderMatches(now)) changed=true;
     if(processMarketOrders(now)) changed=true;
     if(m.incoming) updateOrderOfferCountdown();
     if(now-(m.lastIncomingCheck||0)>=20000){
