@@ -2403,7 +2403,7 @@ const DISCORD_CLIENT_ID = "1579479276078497886";
 const TEMP_DISABLE_LOGIN_GATE = true;
 /* Game version — bump this AND version.txt on every deploy so open games notice the update,
    show the top banner, refresh, and update automatically. */
-const GAME_VERSION = "1.186.0";
+const GAME_VERSION = "1.187.0";
 let updateCheckStarted=false, updateReloading=false;
 async function checkForGameUpdate(){
   if(updateReloading) return null;
@@ -2436,10 +2436,10 @@ function backendBase(){ return ((window.PACKPULL_BACKEND_URL||BACKEND_DEFAULT_BA
 /* ================= DATA ================= */
 const RARITY_INFO = {
   Common:    {rank:1, chance:64.8554548,color:"#94a3b8", pts:10},
-  Uncommon:  {rank:2, chance:25,  color:"#22c55e", pts:20},
-  Rare:      {rank:3, chance:6.6666667,color:"#3b82f6", pts:35},
-  Epic:      {rank:4, chance:2, color:"#a855f7", pts:55},
-  Legendary: {rank:5, chance:1.1111111,   color:"#f59e0b", pts:100},
+  Uncommon:  {rank:2, chance:25,  color:"#22c55e", pts:40},
+  Rare:      {rank:3, chance:6.6666667,color:"#3b82f6", pts:65},
+  Epic:      {rank:4, chance:2, color:"#a855f7", pts:100},
+  Legendary: {rank:5, chance:1.1111111,   color:"#f59e0b", pts:150},
   Mythical:  {rank:6, chance:0.1333333, color:"#c026d3", pts:100},
   Apex:      {rank:7, chance:0.1254341,color:"#ef4444", pts:200},
   Secret:    {rank:8, chance:0.1,color:"#fde047", pts:150},
@@ -2450,9 +2450,9 @@ const POOLS = {
   Uncommon: ["MindCap","Blueskii","iMist","JonathanGD","CherryTeam","ZenthicAlpha","IcEDcave","Doggie","GrenadeOfTacos","Etzer","Wulzy","spu7nix","YunHaSeu14","Roadbose","Mineber","ZelLink","Jghost","LordVaderCraft","TrickGMD","Neiro","Chill Guy","Xtra8nuggies","TotalGD","Hover","TatoX3","DailyDoseGD","Kolzaru","Bolyarb","PimtoGD","Vidish","Mariner","theitha","Pukklez","Ironodude","Qalli","Anoosy","Exiled_Shade","RippyDoggy","WrongWay98","Jynxi","Androxma","Yngvarr","Ario M","Quackbu","Topi","SpaceUK","Giron","Denni Raw","Vortrox Live"],
   Rare: ["Iris","TripLash","ItsHybrid","MercuryGD","Royen","TCD","Conix","EndLevel","Neptune","Manix648","Dorami","JamAttack","Rafer","Neigefeu","Experience D","Destriv","DemiShio","GeoGD","Vealt","Snacckless","ItsExtinct","EVW","Dewbbs","Diamond","Npesta","Taiago","Apple GD","Rybertrion","Dj Nate","PureL","Aceabase","ZoinkLive","KingSammeLive","Vortrox","Nacho21","Twonium","Conix2","CHOOONK"],
   Epic: ["zLevii","a6","Paliermu","Sogak","dovvin_","Bimms","Vision","Sharkified","ChopBlox","TheGoldenBo","iliLaserili","NLshorty","turtl"],
-  Legendary: ["AirBound","akunakun","Cursed","Ryamu","Exen","Neomarbilan","OniLink","Unarwhall","ITZkiba","Serponge","AbstractDark","Bli","Knobbelboy","Mercury","Zimnyte","f3lixsram","Carminus","Zeronium","Greafer","Vit12","NanGD","Denni","Avrae","Apunch","Zoink","Ren241","Wisbee","garbag","MostDefinitelyAlbert"],
+  Legendary: ["AirBound","akunakun","Cursed","Ryamu","Exen","Neomarbilan","OniLink","Unarwhall","ITZkiba","Serponge","AbstractDark","Bli","Knobbelboy","Mercury","Zimnyte","f3lixsram","Carminus","Zeronium","Greafer","Vit12","Denni","Avrae","Apunch","Zoink","Ren241","Wisbee","garbag","MostDefinitelyAlbert"],
   Mythical: ["Amplitron","SyQual","GDnacho","NineDice","insxne97","CairoX","Robtop","TheRealSailent","CDmusic","SrGuillester","Votchi","KingSammelot","Wpopoff","Xander","AudieoVisual","ROZE","Brian cheese","Thnnder"],
-  Apex: ["Michigun","Fnm04","Para","Zephronox","PersonHuman42"],
+  Apex: ["Michigun","Fnm04","Para","Zephronox","PersonHuman42","NanGD"],
   Secret: ["12 Year old Zoink","Indorm","Hybrid","Dweller","Wooting"],
   Exotic: ["The purgatori","CuLuC"]
 };
@@ -2785,10 +2785,14 @@ function initialsFor(name){
 /* Per-card points overrides (cards not listed use their rarity's points) */
 const CARD_PTS_OVERRIDES = {
   "The purgatori":2450,
-  "Michigun":1045, "CuLuC":925, "Para":865, "Fnm04":750,
+  "Michigun":1045, "CuLuC":1550, "Para":865, "Fnm04":750, "Brian cheese":400,
   "Amplitron":535, "SyQual":425, "GDnacho":380, "NineDice":365, "insxne97":350,
   "CairoX":335, "Robtop":320, "TheRealSailent":310, "CDmusic":300, "SrGuillester":285,
-  "Votchi":270, "KingSammelot":255, "Wpopoff":245, "Xander":230
+  "Votchi":270, "KingSammelot":255, "Wpopoff":245, "Xander":230,
+  /* Cards-tab points-ranking #27-#30 -> 210pts; #160-#164 Commons -> 35pts; #165-#175 Commons -> 20pts */
+  "akunakun":210, "Cursed":210, "Ryamu":210, "Exen":210,
+  "SDslayer":35, "Krmal":35, "Funnygame":35, "Viprin":35, "Mulpan":35,
+  "Xaro":20, "Jeyzor":20, "Lemon":20, "Darnoc":20, "TriAxis":20, "Sohn9024":20, "TheRealSalad":20, "Minesap":20, "Zepheron":20, "Galofuf":20, "Lithifusion":20
 };
 const CARDS = [];
 Object.keys(POOLS).forEach(rarity=>{
@@ -3181,7 +3185,7 @@ function loadState(){
     if(raw){ const s = JSON.parse(raw); if(s && Array.isArray(s.collection)){
       const st=Object.assign(defaultState(), s);
       /* cards that changed rarity keep their copies under the new card id */
-      const ID_REMAP={"12-year-old-zoink-rare":"12-year-old-zoink-secret","greafer-uncommon":"greafer-legendary","indorm-apex":"indorm-secret","kingsammelot-rare":"kingsammelot-mythical","presta-mythical":"presta-common","loltad-legendary":"loltad-common","sillow-rare":"sillow-common","wpopoff-common":"wpopoff-mythical","the-purgatori-mythical":"the-purgatori-exotic","zenicalpha-uncommon":"zenthicalpha-uncommon","trusta-secret":"trusta-common","trusta-exotic":"trusta-common","kingsammelive-special":"kingsammelive-rare","vortrox-special":"vortrox-rare","zoinklive-special":"zoinklive-rare","rippydoggy-special":"rippydoggy-uncommon","merring-special":"merring-common","feat-special":"feat-common","paxl-special":"paxl-common","jynxi-special":"jynxi-uncommon","wrongway98-special":"wrongway98-uncommon","fakedenni-legendary":"denni-legendary","diamondgmd-rare":"diamond-rare","vortrox-common":"vortrox-rare","ren241-rare":"ren241-legendary","bimms-common":"bimms-epic","culuc-apex":"culuc-exotic","kiruu-common":"o-d-e-s-s-a-common"};
+      const ID_REMAP={"12-year-old-zoink-rare":"12-year-old-zoink-secret","greafer-uncommon":"greafer-legendary","indorm-apex":"indorm-secret","kingsammelot-rare":"kingsammelot-mythical","presta-mythical":"presta-common","loltad-legendary":"loltad-common","sillow-rare":"sillow-common","wpopoff-common":"wpopoff-mythical","the-purgatori-mythical":"the-purgatori-exotic","zenicalpha-uncommon":"zenthicalpha-uncommon","trusta-secret":"trusta-common","trusta-exotic":"trusta-common","kingsammelive-special":"kingsammelive-rare","vortrox-special":"vortrox-rare","zoinklive-special":"zoinklive-rare","rippydoggy-special":"rippydoggy-uncommon","merring-special":"merring-common","feat-special":"feat-common","paxl-special":"paxl-common","jynxi-special":"jynxi-uncommon","wrongway98-special":"wrongway98-uncommon","fakedenni-legendary":"denni-legendary","diamondgmd-rare":"diamond-rare","vortrox-common":"vortrox-rare","ren241-rare":"ren241-legendary","bimms-common":"bimms-epic","culuc-apex":"culuc-exotic","kiruu-common":"o-d-e-s-s-a-common","nangd-legendary":"nangd-apex"};
       (st.collection||[]).forEach(inst=>{ if(ID_REMAP[inst.cardId]) inst.cardId=ID_REMAP[inst.cardId]; });
       if(Array.isArray(st.favorites)) st.favorites=st.favorites.map(id=>ID_REMAP[id]||id);
       if(Array.isArray(st.duelDeckIds)) st.duelDeckIds=st.duelDeckIds.map(id=>ID_REMAP[id]||id);
@@ -5832,7 +5836,7 @@ async function initBackendSave(){
         if(payload && payload.exists && payload.save && Array.isArray(payload.save.collection)){
           const merged=Object.assign(defaultState(), payload.save);
           merged.discord=state.discord;
-          const SPECIAL_REMAP={"kingsammelive-special":"kingsammelive-rare","vortrox-special":"vortrox-rare","zoinklive-special":"zoinklive-rare","rippydoggy-special":"rippydoggy-uncommon","merring-special":"merring-common","feat-special":"feat-common","paxl-special":"paxl-common","jynxi-special":"jynxi-uncommon","wrongway98-special":"wrongway98-uncommon","fakedenni-legendary":"denni-legendary","diamondgmd-rare":"diamond-rare","vortrox-common":"vortrox-rare","ren241-rare":"ren241-legendary","bimms-common":"bimms-epic","culuc-apex":"culuc-exotic","kiruu-common":"o-d-e-s-s-a-common"};
+          const SPECIAL_REMAP={"kingsammelive-special":"kingsammelive-rare","vortrox-special":"vortrox-rare","zoinklive-special":"zoinklive-rare","rippydoggy-special":"rippydoggy-uncommon","merring-special":"merring-common","feat-special":"feat-common","paxl-special":"paxl-common","jynxi-special":"jynxi-uncommon","wrongway98-special":"wrongway98-uncommon","fakedenni-legendary":"denni-legendary","diamondgmd-rare":"diamond-rare","vortrox-common":"vortrox-rare","ren241-rare":"ren241-legendary","bimms-common":"bimms-epic","culuc-apex":"culuc-exotic","kiruu-common":"o-d-e-s-s-a-common","nangd-legendary":"nangd-apex"};
           if(merged.favorites) merged.favorites=merged.favorites.map(id=>SPECIAL_REMAP[id]||id);
           merged.collection=(merged.collection||[])
             .map(inst=>({...inst, cardId:SPECIAL_REMAP[inst.cardId]||inst.cardId}))
